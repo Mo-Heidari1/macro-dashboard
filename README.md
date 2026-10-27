@@ -63,8 +63,8 @@ Per-file details are in [`data/README.md`](data/README.md).
 
 - **Treasury yields:** compared cell by cell with Treasury.gov's own yield
   curve files for 1990–2026: 21,874 nominal and 6,555 TIPS values, 0
-  mismatches. Rows added since were checked the same way (416 Treasury values,
-  and 26 Fed Funds values against FRED), also with 0 mismatches. The checks
+  mismatches. Rows added since were checked the same way (464 Treasury values,
+  and 29 Fed Funds values against FRED), also with 0 mismatches. The checks
   found and fixed three problems in the stored history: TIPS yields missing
   for 2026, a 3-month series that had come from a different rate on 228 weekly
   dates, and one weekly snapshot holding a stale close.
