@@ -7,6 +7,7 @@ Data lives in one folder per dataset, plus a local folder:
 - data/yields/  Treasury yields history (committed)
 - data/ism/     ISM Manufacturing history and sector rankings (committed,
                 with attribution)
+- data/recessions/  FRED USREC recession months for chart shading (committed)
 - data/local/   restricted data and source workbooks (git-ignored)
 Each module names its folder in config.py (DATA_FOLDER).
 """
