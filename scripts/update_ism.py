@@ -82,7 +82,10 @@ def update(values: dict, cfg: ModuleType | None = None, csv_path: str | None = N
     history = history[
         history["Date"] != date
     ]  # dedupe: drop existing row for this month, if any
-    history = pd.concat([history, pd.DataFrame([new_row])], ignore_index=True)
+    # Sub-indices left blank stay NaN; dropping them from the one-row frame
+    # avoids pandas' deprecated all-NA dtype inference in concat.
+    new_frame = pd.DataFrame([new_row]).dropna(axis=1, how="all")
+    history = pd.concat([history, new_frame], ignore_index=True)
     history = history.sort_values("Date").reset_index(drop=True)
     history.to_csv(csv_path, index=False)
 

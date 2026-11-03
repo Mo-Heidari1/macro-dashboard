@@ -8,8 +8,15 @@ from streamlit.testing.v1 import AppTest
 from src.core import paths
 from src.core.signals import ZSCORE_NA_LABEL
 from src.modules.ism_manufacturing import config as ism_cfg
+from src.modules.ism_services import config as services_cfg
 
-PAGES = ["Home.py", "pages/1_Treasury_Yields.py", "pages/2_ISM_Manufacturing.py"]
+PAGES = [
+    "Home.py",
+    "pages/1_Treasury_Yields.py",
+    "pages/2_ISM_Manufacturing.py",
+    "pages/3_ISM_Services.py",
+]
+ISM_PAGES = ["pages/2_ISM_Manufacturing.py", "pages/3_ISM_Services.py"]
 
 
 def _run(page: str) -> AppTest:
@@ -37,7 +44,7 @@ def test_every_page_shows_as_of_and_source(page):
     assert "Source" in captions
 
 
-@pytest.mark.parametrize("page", ["Home.py", "pages/2_ISM_Manufacturing.py"])
+@pytest.mark.parametrize("page", ["Home.py", *ISM_PAGES])
 def test_no_sample_or_illustrative_labels(page):
     text = _text(_run(page))
     assert "Sample data" not in text
@@ -52,13 +59,11 @@ def test_ism_page_shows_attribution_and_zscore():
     float(z.value)
 
 
-def _ism_page(monkeypatch, env=None, secret=None) -> AppTest:
+def _ism_page(monkeypatch, env=None, secret=None, page=ISM_PAGES[0]) -> AppTest:
     monkeypatch.delenv(ism_cfg.DATA_ENTRY_FLAG, raising=False)
     if env is not None:
         monkeypatch.setenv(ism_cfg.DATA_ENTRY_FLAG, env)
-    at = AppTest.from_file(
-        os.path.join(paths.ROOT, "pages/2_ISM_Manufacturing.py"), default_timeout=120
-    )
+    at = AppTest.from_file(os.path.join(paths.ROOT, page), default_timeout=120)
     if secret is not None:
         at.secrets[ism_cfg.DATA_ENTRY_FLAG] = secret
     at.run()
@@ -66,21 +71,24 @@ def _ism_page(monkeypatch, env=None, secret=None) -> AppTest:
     return at
 
 
-def test_data_entry_form_hidden_by_default(monkeypatch):
-    at = _ism_page(monkeypatch)
+@pytest.mark.parametrize("page", ISM_PAGES)
+def test_data_entry_form_hidden_by_default(monkeypatch, page):
+    at = _ism_page(monkeypatch, page=page)
     assert not at.get("form")
     assert "Add This Month's Data" not in [t.label for t in at.tabs]
 
 
+@pytest.mark.parametrize("page", ISM_PAGES)
 @pytest.mark.parametrize("env, secret", [("true", None), (None, True), ("1", None)])
-def test_data_entry_form_shown_when_flag_set(monkeypatch, env, secret):
-    at = _ism_page(monkeypatch, env=env, secret=secret)
+def test_data_entry_form_shown_when_flag_set(monkeypatch, env, secret, page):
+    at = _ism_page(monkeypatch, env=env, secret=secret, page=page)
     assert at.get("form")
     assert "Add This Month's Data" in [t.label for t in at.tabs]
 
 
-def test_data_entry_flag_false_keeps_form_hidden(monkeypatch):
-    at = _ism_page(monkeypatch, env="false", secret=False)
+@pytest.mark.parametrize("page", ISM_PAGES)
+def test_data_entry_flag_false_keeps_form_hidden(monkeypatch, page):
+    at = _ism_page(monkeypatch, env="false", secret=False, page=page)
     assert not at.get("form")
 
 
@@ -109,3 +117,20 @@ def test_coloured_table_cells_set_their_own_text_colour(page):
         for rule in re.findall(r"\{([^}]*)\}", frame.proto.styler.styles):
             if "background-color" in rule:
                 assert re.search(r"(?<!background-)color\s*:", rule), rule
+
+
+def test_services_page_attribution_and_signal_row():
+    expected = (
+        "Source: ISM Services Report On Business (Institute for Supply "
+        "Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), "
+        "with historical data via Investing.com and Quandl."
+    )
+    assert f"Source: {services_cfg.SOURCE}" == expected
+    at = _run("pages/3_ISM_Services.py")
+    assert [t.value for t in at.title] == ["ISM Services PMI"]
+    assert expected in [c.value for c in at.caption]
+    metrics = {m.label: m.value for m in at.metric}
+    assert metrics["Services PMI"] == "54.0"
+    assert metrics["Regime"] == "Expansion"
+    assert metrics["Z-score vs 10y"] != ZSCORE_NA_LABEL
+    assert "Factory" not in _text(at)  # Services wording, not Manufacturing's
