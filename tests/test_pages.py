@@ -134,3 +134,10 @@ def test_services_page_attribution_and_signal_row():
     assert metrics["Regime"] == "Expansion"
     assert metrics["Z-score vs 10y"] != ZSCORE_NA_LABEL
     assert "Factory" not in _text(at)  # Services wording, not Manufacturing's
+
+
+def test_services_attribution_in_docs():
+    expected = f"Source: {services_cfg.SOURCE}"
+    for doc in ("README.md", "CLAUDE.md", os.path.join("data", "README.md")):
+        with open(os.path.join(paths.ROOT, doc), encoding="utf-8") as f:
+            assert expected in f.read(), doc
