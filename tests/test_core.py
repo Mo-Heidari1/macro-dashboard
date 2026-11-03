@@ -288,3 +288,18 @@ def test_status_cells_set_readable_text_colour(label):
 def test_other_cells_are_unstyled():
     assert charts.status_cell_css("N/A") == ""
     assert charts.status_cell_css(None) == ""
+
+
+def test_validate_signal_accepts_optional_gap_keys():
+    sig = _valid_signal(
+        expectations=70.0, current_conditions=80.0, gap=-10.0, gap_zscore=None
+    )
+    assert validate_signal(sig) == []
+
+
+@pytest.mark.parametrize(
+    "key", ["expectations", "current_conditions", "gap", "gap_zscore"]
+)
+def test_validate_signal_flags_non_float_gap_keys(key):
+    problems = validate_signal(_valid_signal(**{key: "high"}))
+    assert any(key in p for p in problems)
