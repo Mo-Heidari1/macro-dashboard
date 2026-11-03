@@ -41,6 +41,7 @@ src/
       config.py              # series IDs, thresholds, labels
 data/
   yields/                    # Treasury yields history (committed)
+  recessions/                # FRED USREC, for recession shading (committed)
   ism/                       # ISM history + sector rankings (committed, attributed)
   <module>/                  # one folder per dataset; config.py sets DATA_FOLDER
   local/                     # restricted data and source workbooks (git-ignored)
@@ -62,9 +63,11 @@ tests/                       # pytest, one test file per module
 7. **Secrets.** API keys come from `st.secrets` (with `os.environ` as a fallback for scripts).
    - Never print, log or commit keys.
    - `.streamlit/secrets.toml` must stay in `.gitignore`.
-8. **Restricted data stays out of git.** S&P Global/RatingDog PMI and NFIB history live in `data/local/` (git-ignored). Each such module must:
+8. **Restricted data stays out of git.** S&P Global/RatingDog PMI, NFIB and UMich consumer sentiment (UMCSI) history live in `data/local/` (git-ignored). Each such module must:
    - load `data/local/` if it exists, otherwise a small public-safe sample committed in its own `data/<module>/` folder
    - show a small "sample data" note when running on the sample.
+
+   **UMCSI has no sample** until UMich grants redistribution permission: no UMich values in git (data, tests, docs or commit messages). Its page shows a "licence pending" note when `data/local/` has no data, and the required UMich attribution whenever data is shown. Committed tests use synthetic data; tests on real values read `data/local/` and are skipped when it is missing.
 
    **ISM data is committed** (`data/ism/`) with this attribution on every page and in the README where it is shown: "Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Sep 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl." (update the end month as months are added). ISM industry comment text and source workbooks (`.xlsx`/`.xlsm`) are never committed; workbooks stay in `data/local/`.
 
@@ -108,7 +111,7 @@ Licence: **P** = public data, can be committed · **A** = committed with a full 
 | 3 | ISM Services | ✅ | manual entry from ISM releases | A | same structure as module 2; reuse its code |
 | 4 | Credit Spreads | ⬜ | FRED: BAMLC0A0CM (IG OAS), BAMLH0A0HYM2 (HY OAS) | P* | IG/HY OAS level, change, z-score, HY−IG differential |
 | 5 | Fed Policy & Liquidity | ⬜ | FRED: DFF, M2SL, WALCL | P | effective Fed Funds rate, M2 YoY, Fed balance sheet change, real policy rate |
-| 6 | Consumer Sentiment (UMCSI) | ⬜ | FRED: UMCSENT | P* | level, expectations vs current conditions |
+| 6 | Consumer Sentiment (UMCSI) | ✅ | UMich Surveys of Consumers (FRED UMCSENT as headline cross-check) | R | level, expectations vs current conditions |
 | 7 | Small Business (NFIB SBO) | ⬜ | manual entry from NFIB release | R | optimism index, hiring/capex plans |
 | 8 | Housing — Building Permits | ⬜ | FRED: PERMIT | P | level, YoY, 6m momentum |
 

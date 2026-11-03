@@ -483,3 +483,9 @@ def test_real_signal_is_valid(real):
     sig = calc.get_signal(real)
     assert validate_signal(sig, cfg.DIRECTION_LABELS, cfg.REGIME_LABELS) == []
     assert sig["zscore"] is not None and sig["gap_zscore"] is not None
+
+
+def test_attribution_in_docs():
+    for doc in ("README.md", os.path.join("data", "README.md")):
+        with open(os.path.join(paths.ROOT, doc), encoding="utf-8") as f:
+            assert cfg.ATTRIBUTION in f.read(), doc
