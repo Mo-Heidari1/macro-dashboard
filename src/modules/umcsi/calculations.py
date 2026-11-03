@@ -112,7 +112,9 @@ def add_month(df: pd.DataFrame, date, values: dict) -> pd.DataFrame:
     """Add or replace one month (dated the 1st) and return the sorted history."""
     date = pd.Timestamp(date).to_period("M").to_timestamp()
     row = pd.DataFrame([{"Date": date, **{c: values.get(c) for c in cfg.SERIES_COLS}}])
+    row = row.dropna(axis=1, how="all")  # an empty column would change dtypes
     out = pd.concat([df[df["Date"] != date], row], ignore_index=True)
+    out = out.reindex(columns=df.columns)
     return out.sort_values("Date").reset_index(drop=True)
 
 

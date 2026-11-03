@@ -183,7 +183,10 @@ STATUS_CELL_FILLS = {
 STATUS_CELL_TEXT = "#1a1a1a"
 
 
-def status_cell_css(value) -> str:
-    """Pandas Styler CSS for a status label cell; empty for any other value."""
-    fill = STATUS_CELL_FILLS.get(value)
+def status_cell_css(value, fills: dict | None = None) -> str:
+    """
+    Pandas Styler CSS for a status label cell; empty for any other value.
+    `fills` maps a module's own labels to colours (default STATUS_CELL_FILLS).
+    """
+    fill = (STATUS_CELL_FILLS if fills is None else fills).get(value)
     return f"background-color: {fill}; color: {STATUS_CELL_TEXT}" if fill else ""
