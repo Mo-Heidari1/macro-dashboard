@@ -1,10 +1,10 @@
 """
 Extraction: ISM source workbook (data/local/) -> committed CSVs in data/ism/.
 
-Full rebuild from the configured workbook (SOURCE_WORKBOOK):
-    python scripts/extract_ism.py
+Full rebuild from a module's configured workbook (SOURCE_WORKBOOK):
+    python scripts/extract_ism.py [--module manufacturing|services]
 Import specific months from a newer workbook, keeping everything else:
-    python scripts/extract_ism.py --workbook data/local/<file>.xlsx
+    python scripts/extract_ism.py --module services --workbook data/local/<file>.xlsx
         --months 2026-07,2026-08,2026-09 --report <folder>
 
 In --months mode the requested months are added (or replaced), revisions the
@@ -12,24 +12,23 @@ workbook made to months already stored are applied, and nothing is deleted;
 every revision and every difference not applied is printed and, with
 --report, saved as CSV.
 
-Produces the committed data files in data/ism/ (sector rankings only from
-SECTORS_START on; the workbook itself stays in data/local/, git-ignored):
-- ism_history.csv     wide format, one row per month, one column per
-                       sub-index (mirrors the 'Heat Map Summary' sheet shape).
-                       This is the file load_ism_history()
-                       reads.
-- ism_sectors.csv      long format: Date, Industry, Direction, Score
-                       (melted from the wide 'Sectors' sheet).
+Produces the module's committed data files in data/ism/ (sector rankings only
+from SECTORS_START on; the workbook itself stays in data/local/, git-ignored):
+- history CSV     wide format, one row per month, one column per sub-index.
+- sectors CSV     long format: Category, Date, Industry, Direction, Score
+                  (melted from the wide 'Sectors' sheet).
 
 Every sub-index sheet auto-fills future dates with blank values (autofill
 artifact in the source file) — we filter to rows where the value column is
-non-null rather than trusting max_row.
+non-null rather than trusting max_row. Cells listed in the config's
+BLANKED_CELLS (known errors in the workbook) are left empty.
 """
 
 import argparse
 import datetime
 import os
 import sys
+from types import ModuleType
 
 import openpyxl
 import pandas as pd
@@ -37,41 +36,11 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.core import paths
-from src.modules.ism_manufacturing import config as cfg
-from src.modules.ism_manufacturing.calculations import merge_months
+from src.modules.ism_common.calculations import merge_months
+from src.modules.ism_common.registry import DEFAULT, MODULES
 
-XLSX_PATH = paths.local_path(cfg.SOURCE_WORKBOOK)
-
-# sheet name -> (value column name in that sheet, output column name)
-SUBINDEX_SHEETS = {
-    "PMI": ("ISM Manufacturing Index", "PMI"),
-    "New Orders": ("New Orders", "New Orders"),
-    "Production": ("Production", "Production"),
-    "Employment": ("Employment", "Employment"),
-    "Deliveries": ("Deliveries", "Deliveries"),
-    "Inventories": ("Inventories", "Inventories"),
-    "Customer Inventories": ("Customers' Inventories", "Customer Inventories"),
-    "Prices": ("Prices", "Prices"),
-    "Order Backlog": ("Order Backlog", "Order Backlog"),
-    "Exports": ("Exports", "Exports"),
-    "Imports": ("Imports", "Imports"),
-}
-
-# Final column order, matching the Heat Map Summary sheet's shape.
-COLUMN_ORDER = [
-    "Date",
-    "PMI",
-    "New Orders",
-    "Production",
-    "Employment",
-    "Deliveries",
-    "Inventories",
-    "Customer Inventories",
-    "Prices",
-    "Order Backlog",
-    "Exports",
-    "Imports",
-]
+DEFAULT_MODULE = MODULES[DEFAULT]
+XLSX_PATH = paths.local_path(DEFAULT_MODULE.SOURCE_WORKBOOK)
 
 
 def extract_sheet(ws, value_col_name: str) -> pd.DataFrame:
@@ -90,41 +59,53 @@ def extract_sheet(ws, value_col_name: str) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=["Date", value_col_name])
 
 
-def extract_sectors(ws) -> pd.DataFrame:
+def sector_header(ws, r: int) -> tuple[int, list[int]] | None:
+    """
+    (label column, month columns) if row `r` is a Sectors block header: a
+    category label immediately left of the first month date. None otherwise.
+    """
+    date_cols = [
+        c
+        for c in range(2, ws.max_column + 1)
+        if isinstance(ws.cell(r, c).value, datetime.datetime)
+    ]
+    if not date_cols or ws.cell(r, date_cols[0] - 1).value is None:
+        return None
+    return date_cols[0] - 1, date_cols
+
+
+def extract_sectors(ws, cfg: ModuleType | None = None) -> pd.DataFrame:
     """
     Melt the Sectors sheet into a long DataFrame: Category, Date, Industry,
     Direction, Score.
 
     The sheet is NOT one flat industry table — it's a stack of sub-tables,
-    one per category (headline PMI plus each sub-index that ISM publishes
-    an industry breakdown for: New Orders, Production, Employment,
-    Deliveries, Inventories, Customer Inventories). Each sub-table starts
-    with a header row where column B holds the category label and month
-    dates sit above (Direction, Score) column pairs, followed by a blank
-    row, then its industry rows, ending at the next header row.
+    one per category (the headline plus each sub-index that ISM publishes an
+    industry breakdown for). Each sub-table starts with a header row where a
+    category label sits immediately left of the month dates (column B in the
+    Manufacturing workbook, column A in the Services one), and the dates sit
+    above (Direction, Score) column pairs; then its industry rows, labelled
+    in the same column, ending at the next header row.
 
     Month headers are read from every column, not every other column: the
     pairs can shift by one where a spacer column was left (e.g. after a
-    gap in the months), and a fixed C, E, G, ... step would skip them.
+    gap in the months), and a fixed every-other-column step would skip them.
     """
-    # Find every header row: col B has a label AND col C is a date.
-    headers = []  # (row, category, [(date, direction_col, score_col), ...])
+    cfg = cfg or DEFAULT_MODULE
+    headers = []  # (row, label_col, category, [(date, direction_col, score_col), ...])
     for r in range(1, ws.max_row + 1):
-        label = ws.cell(r, 2).value
-        first = ws.cell(r, 3).value
-        if label is not None and isinstance(first, datetime.datetime):
-            months = [
-                (pd.Timestamp(ws.cell(r, c).value), c, c + 1)
-                for c in range(3, ws.max_column + 1)
-                if isinstance(ws.cell(r, c).value, datetime.datetime)
-            ]
-            headers.append((r, label, months))
+        found = sector_header(ws, r)
+        if found is None:
+            continue
+        label_col, date_cols = found
+        months = [(pd.Timestamp(ws.cell(r, c).value), c, c + 1) for c in date_cols]
+        headers.append((r, label_col, ws.cell(r, label_col).value, months))
 
     records = []
-    for i, (start_row, category, months) in enumerate(headers):
+    for i, (start_row, label_col, category, months) in enumerate(headers):
         end_row = headers[i + 1][0] - 1 if i + 1 < len(headers) else ws.max_row
         for r in range(start_row + 1, end_row + 1):
-            industry = ws.cell(r, 2).value
+            industry = ws.cell(r, label_col).value
             if industry is None:
                 continue
             for date, dcol, scol in months:
@@ -136,47 +117,43 @@ def extract_sectors(ws) -> pd.DataFrame:
     out = pd.DataFrame(
         records, columns=["Category", "Date", "Industry", "Direction", "Score"]
     )
-    out["Category"] = out["Category"].replace(CATEGORY_LABEL_MAP)
+    out["Category"] = out["Category"].replace(cfg.SECTOR_LABELS)
     return out
 
 
-# Normalize the sheet's section labels to the same names used elsewhere
-# (COLUMN_ORDER / SUBINDEX_SHEETS) so callers can match on one vocabulary.
-CATEGORY_LABEL_MAP = {
-    "ISM Manufacturing": "PMI",
-    "NEW ORDERS": "New Orders",
-    "PRODUCTION": "Production",
-    "EMPLOYMENT": "Employment",
-    "DELIVERIES": "Deliveries",
-    "INVENTORIES": "Inventories",
-    "CUSTOMER INVENTORIES": "Customer Inventories",
-}
-
-
-def extract_workbook(path: str) -> tuple[pd.DataFrame, pd.DataFrame]:
+def extract_workbook(
+    path: str, cfg: ModuleType | None = None
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(history, sectors) extracted from an ISM workbook's cached values."""
+    cfg = cfg or DEFAULT_MODULE
     wb = openpyxl.load_workbook(path, data_only=True)
     merged = None
-    for sheet_name, (value_col, out_col) in SUBINDEX_SHEETS.items():
+    for sheet_name, (value_col, out_col) in cfg.WORKBOOK_SHEETS.items():
         df = extract_sheet(wb[sheet_name], value_col)
         df = df.rename(columns={value_col: out_col})
         merged = df if merged is None else merged.merge(df, on="Date", how="outer")
-    history = merged.sort_values("Date").reset_index(drop=True)[COLUMN_ORDER]
-    return history, extract_sectors(wb["Sectors"])
+    history = merged.sort_values("Date").reset_index(drop=True)
+    history = history[["Date"] + cfg.SUBINDEX_COLS]
+    for col, month in cfg.BLANKED_CELLS:
+        history.loc[history["Date"] == pd.Timestamp(month), col] = float("nan")
+    return history, extract_sectors(wb["Sectors"], cfg)
 
 
 def main():
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument("--workbook", default=XLSX_PATH)
+    parser.add_argument("--module", choices=sorted(MODULES), default=DEFAULT)
+    parser.add_argument("--workbook", default=None)
     parser.add_argument("--months", default=None, help="e.g. 2026-07,2026-08")
     parser.add_argument(
         "--report", default=None, help="folder for the merge report CSVs"
     )
     args = parser.parse_args()
+    cfg = MODULES[args.module]
+    workbook = args.workbook or paths.local_path(cfg.SOURCE_WORKBOOK)
 
-    history, sectors = extract_workbook(args.workbook)
+    history, sectors = extract_workbook(workbook, cfg)
     # Only rankings from SECTORS_START on are ever written (and committed).
     sectors = sectors[sectors["Date"] >= pd.Timestamp(cfg.SECTORS_START)]
     history_path = paths.dataset_path(cfg.DATA_FOLDER, cfg.HISTORY_FILE)
@@ -187,7 +164,7 @@ def main():
         current_h = pd.read_csv(history_path, parse_dates=["Date"])
         current_s = pd.read_csv(sectors_path, parse_dates=["Date"])
         history, report_h = merge_months(
-            current_h, history, ["Date"], COLUMN_ORDER[1:], months
+            current_h, history, ["Date"], cfg.SUBINDEX_COLS, months
         )
         sectors, report_s = merge_months(
             current_s,
@@ -207,7 +184,8 @@ def main():
             if args.report:
                 os.makedirs(args.report, exist_ok=True)
                 rep.to_csv(
-                    os.path.join(args.report, f"ism_import_{name}.csv"), index=False
+                    os.path.join(args.report, f"{cfg.PAGE_KEY}_import_{name}.csv"),
+                    index=False,
                 )
 
     os.makedirs(paths.dataset_dir(cfg.DATA_FOLDER), exist_ok=True)

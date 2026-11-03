@@ -26,6 +26,7 @@ It is a public portfolio project for trading and research job applications. That
 ```
 Home.py                      # landing page: macro regime scorecard + links to modules
 pages/                       # one file per module: N_Module_Name.py (UI only)
+ui/                          # shared Streamlit renderers used by several pages (e.g. ism_page.py)
 src/
   core/
     paths.py                 # all paths, built from __file__
@@ -34,6 +35,7 @@ src/
     charts.py                # shared plotly chart builders and theme
     signals.py               # standard signal schema (see "Signal convention")
   modules/
+    ism_common/              # shared ISM logic (Manufacturing + Services), driven by each module's config
     <module_name>/
       calculations.py        # pure functions: DataFrame in -> DataFrame out
       config.py              # series IDs, thresholds, labels
@@ -53,7 +55,7 @@ tests/                       # pytest, one test file per module
 3. **Pure calculations.** Calculation functions take a loaded DataFrame and return a clean DataFrame.
    - No global state.
    - No Streamlit calls inside `src/`.
-   - UI code lives only in `pages/` and `Home.py`.
+   - UI code lives in `pages/`, `ui/` and `Home.py`.
 4. **Validation.** Before any new calculation is trusted, validate it number by number against the source Excel cached values (or the official release). Report the comparison table. Never assume.
 5. **Data gaps.** Never assume the latest row is complete. Walk backward to the last fully populated row, and show its date ("as of") on the page.
 6. **Caching.** Cache every network fetch with `st.cache_data(ttl=...)`: daily data 6h, weekly 24h, monthly 24h. Because of rule 3, the fetchers in `src/core/loaders.py` stay Streamlit-free; apply the cache wrapper where they are called, in `pages/` or `Home.py`. If an API call fails, fall back to the last saved CSV and show a visible warning. The app must never crash because a source is down.
@@ -65,6 +67,8 @@ tests/                       # pytest, one test file per module
    - show a small "sample data" note when running on the sample.
 
    **ISM data is committed** (`data/ism/`) with this attribution on every page and in the README where it is shown: "Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Sep 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl." (update the end month as months are added). ISM industry comment text and source workbooks (`.xlsx`/`.xlsm`) are never committed; workbooks stay in `data/local/`.
+
+   **ISM Services data is committed** (`data/ism/`) on the same terms, with this attribution: "Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl." (update the end month as months are added). Its extreme flag is above 60 or below 45, unlike Manufacturing's 55/45, because the Services index sits higher (mean 54.5 since 2008); see `src/modules/ism_services/config.py`.
 9. **Behaviour-preserving refactors.** Any refactor must leave calculation outputs unchanged. Prove it with tests or a before/after comparison.
 
 ## Signal convention (every module)
@@ -101,7 +105,7 @@ Licence: **P** = public data, can be committed · **A** = committed with a full 
 |---|---|---|---|---|---|
 | 1 | Treasury Yields & Curve | ✅ | Treasury.gov, FRED | P | curve snapshot, 2s10s / 3m10y, real yields (DFII10), curve regime (bull/bear steepener/flattener) |
 | 2 | ISM Manufacturing | ✅ | manual entry from ISM releases | A | headline + components, new orders − inventories, sector breadth |
-| 3 | ISM Services | ⬜ | manual entry from ISM releases | A | same structure as module 2; reuse its code |
+| 3 | ISM Services | ✅ | manual entry from ISM releases | A | same structure as module 2; reuse its code |
 | 4 | Credit Spreads | ⬜ | FRED: BAMLC0A0CM (IG OAS), BAMLH0A0HYM2 (HY OAS) | P* | IG/HY OAS level, change, z-score, HY−IG differential |
 | 5 | Fed Policy & Liquidity | ⬜ | FRED: DFF, M2SL, WALCL | P | effective Fed Funds rate, M2 YoY, Fed balance sheet change, real policy rate |
 | 6 | Consumer Sentiment (UMCSI) | ⬜ | FRED: UMCSENT | P* | level, expectations vs current conditions |

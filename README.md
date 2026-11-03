@@ -1,7 +1,8 @@
 # Macro Dashboard
 
 A Streamlit dashboard that reads the US macro regime from the Treasury yield
-curve and the ISM Manufacturing PMI, with every number traced to its source.
+curve and the ISM Manufacturing and Services PMIs, with every number traced to
+its source.
 
 **Live app:** https://mo-macro-dashboard.streamlit.app
 
@@ -25,6 +26,14 @@ sub-index heatmap, which manufacturing industries are growing or contracting
 each month, and a reconstruction of the headline from its weighted
 components.
 
+**ISM Services PMI.** The same diffusion-index reading for the services
+sector, which accounts for most US output and employment, so it tracks the
+consumer-facing economy that manufacturing data can miss. The page shows the
+Services PMI (since 2008) and its ten sub-indices (since 1997), including
+Business Activity, Prices and Inventory Sentiment, the same heatmap and
+industry rankings, and a reconstruction of the headline from its four equally
+weighted components.
+
 **Home** sets the PMI against the 10-year yield, a cross-check between the
 growth signal and the rates market.
 
@@ -38,13 +47,15 @@ complete observation.
   the direction of the overall yield level: *bull steepener* (yields falling,
   front end faster), *bear steepener*, *bull flattener* or *bear flattener*.
   Moves within ±10bp count as range-bound.
-- **ISM regime.** The PMI's level against 50 is combined with its momentum
+- **ISM regime** (Manufacturing and Services). The PMI's level against 50 is
+  combined with its momentum
   (the latest three-month average against the prior three months) to give
   *Expansion*, *Slowdown*, *Contraction* or *Recovery*. Momentum within ±1.0
   point is treated as stable, and the prior month's direction carries
   forward, so the regime does not flip on noise. Readings above 55 or below
-  45 are flagged as extreme, and a note appears when the PMI has fallen at
-  least 1 point from its three-month high.
+  45 are flagged as extreme for Manufacturing; the Services index runs higher,
+  so its extreme flag is above 60 or below 45. A note appears when the PMI has
+  fallen at least 1 point from its three-month high.
 - **Z-score.** Each level is compared with its own trailing ten years, so a
   reading can be judged against its recent history rather than a fixed
   threshold.
@@ -56,6 +67,7 @@ complete observation.
 | U.S. Department of the Treasury | Daily par yield curve rates: nominal 1m–30y, real (TIPS) 5y–30y | Daily (weekly history before 2026) | Public U.S. government data |
 | FRED, Federal Reserve Bank of St. Louis | EFFR, effective Fed Funds rate | Daily | Subject to FRED's terms of use |
 | Institute for Supply Management | Manufacturing PMI and 10 sub-indices (1948 on); industries reporting growth or contraction (from April 2026) | Monthly | Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Sep 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
+| Institute for Supply Management | Services PMI (2008 on) and 10 sub-indices (1997 on); industries reporting growth or contraction (from January 2026) | Monthly | Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
 
 Per-file details are in [`data/README.md`](data/README.md).
 
@@ -68,11 +80,15 @@ Per-file details are in [`data/README.md`](data/README.md).
   found and fixed three problems in the stored history: TIPS yields missing
   for 2026, a 3-month series that had come from a different rate on 228 weekly
   dates, and one weekly snapshot holding a stale close.
-- **ISM:** compared with the cached values in the source workbook: 8,286
-  values across all 11 series and every month since 1948, 1,716 cells of the
-  workbook's own heat-map summary, and 432 industry rankings, with 0
-  mismatches.
-- **Calculations:** 170+ automated tests, including known values from the
+- **ISM Manufacturing:** compared with the cached values in the source
+  workbook: 8,286 values across all 11 series and every month since 1948,
+  1,716 cells of the workbook's own heat-map summary, and 432 industry
+  rankings, with 0 mismatches.
+- **ISM Services:** compared the same way: 3,701 values across all 11 series
+  and every month since 1997, 1,289 heat-map cells and 648 industry rankings,
+  with 0 mismatches. One workbook cell (December 2015 Exports, typed as 0) is
+  left blank on purpose.
+- **Calculations:** 210+ automated tests, including known values from the
   official releases, missing-data cases and the signal format.
 
 ## Architecture
@@ -84,9 +100,10 @@ data/yields/, data/ism/   committed CSVs (one folder per dataset)
 src/core/                 paths, loaders, shared maths, chart builders, signal schema
 src/modules/<indicator>/  config.py (series, thresholds, labels)
                           calculations.py (pure functions: DataFrame in, DataFrame out)
+src/modules/ism_common/   ISM logic shared by Manufacturing and Services
         │
         ▼
-Home.py, pages/           Streamlit UI only
+Home.py, pages/, ui/      Streamlit UI only (ui/ism_page.py draws both ISM pages)
 ```
 
 Every module's `get_signal()` returns the same record, so the landing page can
@@ -116,7 +133,7 @@ Dependencies are pinned for Python 3.12.
 
 Next modules, in build order: credit spreads (IG and HY option-adjusted
 spreads), Fed policy and liquidity (Fed Funds, M2, the Fed's balance sheet),
-CPI and PPI, the trade-weighted dollar, ISM Services, consumer sentiment,
+CPI and PPI, the trade-weighted dollar, consumer sentiment,
 building permits, euro-area benchmark yields, the EU Economic Sentiment
 Indicator, CFTC positioning, China PMIs, NFIB small-business optimism and a
 commodities basket. Once five or more modules report signals, the landing
