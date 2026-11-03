@@ -25,6 +25,7 @@ from src.core.transforms import (
     change_over,
     last_complete_row,
     last_valid,
+    momentum_trend,
     rolling_mean_change,
     zscore_last,
 )
@@ -143,21 +144,7 @@ def regime_history(df: pd.DataFrame, cfg: ModuleType) -> pd.DataFrame:
     out = df[["Date", col]].dropna().reset_index(drop=True)
     out = out.rename(columns={col: "level"})
     out["momentum"] = rolling_mean_change(out["level"], cfg.DIRECTION_WINDOW).round(4)
-    stables, trends, prior = [], [], None
-    for m in out["momentum"]:
-        stable = bool(pd.isna(m) or abs(m) <= cfg.DIRECTION_BAND)
-        if not stable:
-            trend = "rising" if m > 0 else "falling"
-        elif prior is not None:
-            trend = prior
-        else:
-            trend = "rising" if pd.isna(m) or m >= 0 else "falling"
-        stables.append(stable)
-        trends.append(trend)
-        if not pd.isna(m):  # months before momentum exists don't set a trend
-            prior = trend
-    out["stable"] = stables
-    out["trend"] = trends
+    out[["stable", "trend"]] = momentum_trend(out["momentum"], cfg.DIRECTION_BAND)
     out["regime"] = [
         pmi_regime(lv, t, cfg) for lv, t in zip(out["level"], out["trend"])
     ]

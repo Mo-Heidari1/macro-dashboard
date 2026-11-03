@@ -18,6 +18,7 @@ from src.core.signals import (
 from src.core.transforms import (
     change_over,
     last_complete_row,
+    momentum_trend,
     rolling_mean_change,
     row_on_or_before,
     zscore_last,
@@ -303,3 +304,31 @@ def test_validate_signal_accepts_optional_gap_keys():
 def test_validate_signal_flags_non_float_gap_keys(key):
     problems = validate_signal(_valid_signal(**{key: "high"}))
     assert any(key in p for p in problems)
+
+
+def test_momentum_trend_hysteresis():
+    """Outside the band the sign decides; inside it the prior trend carries."""
+    momentum = pd.Series([None, 0.5, -0.5, 3.0, 1.0, -1.9, -2.5, 0.0, 2.0])
+    out = momentum_trend(momentum, band=2.0)
+    assert out["trend"].tolist() == [
+        "rising",  # no momentum yet: counts as rising
+        "rising",  # first stable month, no prior: sign of +0.5
+        "rising",  # stable: carries the prior month's rising (not the sign)
+        "rising",
+        "rising",
+        "rising",
+        "falling",  # -2.5 leaves the band
+        "falling",
+        "falling",  # +2.0 is on the band edge: still stable
+    ]
+    assert out["stable"].tolist() == [
+        True,
+        True,
+        True,
+        False,
+        True,
+        True,
+        False,
+        True,
+        True,
+    ]
