@@ -27,6 +27,63 @@ DATA_ENTRY_FLAG = "ENABLE_DATA_ENTRY"
 # comment text and workbooks never are.
 SECTORS_START = "2026-04-01"
 
+# ---------- source workbook layout (read by scripts/) ----------
+# sheet -> (value column in that sheet, column in the CSV)
+WORKBOOK_SHEETS = {
+    "PMI": ("ISM Manufacturing Index", "PMI"),
+    "New Orders": ("New Orders", "New Orders"),
+    "Production": ("Production", "Production"),
+    "Employment": ("Employment", "Employment"),
+    "Deliveries": ("Deliveries", "Deliveries"),
+    "Inventories": ("Inventories", "Inventories"),
+    "Customer Inventories": ("Customers' Inventories", "Customer Inventories"),
+    "Prices": ("Prices", "Prices"),
+    "Order Backlog": ("Order Backlog", "Order Backlog"),
+    "Exports": ("Exports", "Exports"),
+    "Imports": ("Imports", "Imports"),
+}
+# Sectors sheet block labels -> category names used in the CSV
+SECTOR_LABELS = {
+    "ISM Manufacturing": "PMI",
+    "NEW ORDERS": "New Orders",
+    "PRODUCTION": "Production",
+    "EMPLOYMENT": "Employment",
+    "DELIVERIES": "Deliveries",
+    "INVENTORIES": "Inventories",
+    "CUSTOMER INVENTORIES": "Customer Inventories",
+}
+# Heat Map Summary column headers -> CSV columns (used only for validation)
+HEATMAP_LABELS = {
+    "PMI": "PMI",
+    "New Orders": "New Orders",
+    "Production": "Production",
+    "Employment": "Employment",
+    "Deliveries": "Deliveries",
+    "Inventories": "Inventories",
+    "Custom Inv": "Customer Inventories",
+    "Prices": "Prices",
+    "Ord Backlog": "Order Backlog",
+    "Exports": "Exports",
+    "Imports": "Imports",
+}
+# Workbook cells known to be wrong, left blank on import:
+# {(CSV column, "YYYY-MM-01"): reason}
+BLANKED_CELLS: dict = {}
+REPORT_NAME = "ISM Manufacturing Report on Business"  # used in update_ism.py prompts
+
+# ---------- page text (ui/ism_page.py) ----------
+PAGE_KEY = "ism"
+BROWSER_TITLE = "ISM Manufacturing — Macro Dashboard"
+PAGE_TITLE = "ISM Manufacturing Index"
+HEADLINE_LABEL = "Headline PMI"
+COMPOSITE_TITLE = "Reconstructing the headline PMI from its components"
+COMPOSITE_CAPTION = (
+    "ISM's official composite: New Orders 30% + Production 25% + Employment 20% "
+    "+ Supplier Deliveries 15% + Inventories 10%. The recomputed value won't match "
+    "exactly — ISM applies seasonal adjustment on top of this simple weighted sum — "
+    "but it should track closely, which is the point: it shows how the index is built."
+)
+
 # All 11 published series, headline first, in the same order as the
 # workbook's Heat Map Summary sheet.
 SUBINDEX_COLS = [

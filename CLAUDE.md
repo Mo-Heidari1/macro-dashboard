@@ -26,6 +26,7 @@ It is a public portfolio project for trading and research job applications. That
 ```
 Home.py                      # landing page: macro regime scorecard + links to modules
 pages/                       # one file per module: N_Module_Name.py (UI only)
+ui/                          # shared Streamlit renderers used by several pages (e.g. ism_page.py)
 src/
   core/
     paths.py                 # all paths, built from __file__
@@ -34,6 +35,7 @@ src/
     charts.py                # shared plotly chart builders and theme
     signals.py               # standard signal schema (see "Signal convention")
   modules/
+    ism_common/              # shared ISM logic (Manufacturing + Services), driven by each module's config
     <module_name>/
       calculations.py        # pure functions: DataFrame in -> DataFrame out
       config.py              # series IDs, thresholds, labels
@@ -53,7 +55,7 @@ tests/                       # pytest, one test file per module
 3. **Pure calculations.** Calculation functions take a loaded DataFrame and return a clean DataFrame.
    - No global state.
    - No Streamlit calls inside `src/`.
-   - UI code lives only in `pages/` and `Home.py`.
+   - UI code lives in `pages/`, `ui/` and `Home.py`.
 4. **Validation.** Before any new calculation is trusted, validate it number by number against the source Excel cached values (or the official release). Report the comparison table. Never assume.
 5. **Data gaps.** Never assume the latest row is complete. Walk backward to the last fully populated row, and show its date ("as of") on the page.
 6. **Caching.** Cache every network fetch with `st.cache_data(ttl=...)`: daily data 6h, weekly 24h, monthly 24h. Because of rule 3, the fetchers in `src/core/loaders.py` stay Streamlit-free; apply the cache wrapper where they are called, in `pages/` or `Home.py`. If an API call fails, fall back to the last saved CSV and show a visible warning. The app must never crash because a source is down.
