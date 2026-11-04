@@ -9,7 +9,7 @@ the series names, thresholds and labels; nothing here is module-specific.
 - sector_rankings(): growth/contraction/score per industry for a month
 - recompute_composite(): the headline rebuilt from its weighted components
 - regime_history() / get_signal(): quadrant regime with momentum hysteresis
-- merge_months(): import new months from a workbook extract
+- merge_months(): re-exported from src/core/monthly_import.py
 
 Data cadence: MONTHLY (one row per month), so only MoM and YoY are computed.
 """
@@ -19,11 +19,13 @@ from types import ModuleType
 import pandas as pd
 
 from src.core import paths
+from src.core.monthly_import import merge_months  # noqa: F401 (re-export)
 from src.core.signals import direction_label
 from src.core.transforms import (
     change_over,
     last_complete_row,
     last_valid,
+    momentum_trend,
     rolling_mean_change,
     zscore_last,
 )
@@ -142,21 +144,7 @@ def regime_history(df: pd.DataFrame, cfg: ModuleType) -> pd.DataFrame:
     out = df[["Date", col]].dropna().reset_index(drop=True)
     out = out.rename(columns={col: "level"})
     out["momentum"] = rolling_mean_change(out["level"], cfg.DIRECTION_WINDOW).round(4)
-    stables, trends, prior = [], [], None
-    for m in out["momentum"]:
-        stable = bool(pd.isna(m) or abs(m) <= cfg.DIRECTION_BAND)
-        if not stable:
-            trend = "rising" if m > 0 else "falling"
-        elif prior is not None:
-            trend = prior
-        else:
-            trend = "rising" if pd.isna(m) or m >= 0 else "falling"
-        stables.append(stable)
-        trends.append(trend)
-        if not pd.isna(m):  # months before momentum exists don't set a trend
-            prior = trend
-    out["stable"] = stables
-    out["trend"] = trends
+    out[["stable", "trend"]] = momentum_trend(out["momentum"], cfg.DIRECTION_BAND)
     out["regime"] = [
         pmi_regime(lv, t, cfg) for lv, t in zip(out["level"], out["trend"])
     ]
@@ -230,107 +218,3 @@ def get_signal(df: pd.DataFrame, cfg: ModuleType) -> dict:
         "market_read": market_read,
         "extreme": level > cfg.EXTREME_HIGH or level < cfg.EXTREME_LOW,
     }
-
-
-def merge_months(
-    current: pd.DataFrame,
-    incoming: pd.DataFrame,
-    keys: list[str],
-    value_cols: list[str],
-    months: list[pd.Timestamp],
-) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """
-    Merge a fresh workbook extract into the stored CSV.
-
-    - rows dated in `months` are taken from `incoming` (new or replaced)
-    - rows in both: cells the workbook revised (value -> different value,
-      or empty -> value) are applied; cells the workbook left empty are kept
-    - rows only in `current` are kept; earlier rows only in `incoming` are
-      not imported
-
-    Returns (merged, report). The report lists every applied revision and
-    every difference not applied: kind is one of "imported", "revised",
-    "kept: empty in workbook", "kept: not in workbook",
-    "skipped: earlier month not in CSV".
-    """
-    months = {pd.Timestamp(m) for m in months}
-    cur = current.set_index(keys)
-    inc = incoming.set_index(keys)
-    in_months = inc.index.get_level_values("Date").isin(list(months))
-    report = []
-
-    def key_dict(k):
-        return dict(zip(keys, k if isinstance(k, tuple) else (k,)))
-
-    for k in inc.index[in_months]:
-        report.append(
-            {
-                **key_dict(k),
-                "kind": "imported",
-                "column": None,
-                "csv": None,
-                "workbook": None,
-            }
-        )
-
-    merged = cur[~cur.index.get_level_values("Date").isin(list(months))].copy()
-    for k in merged.index.intersection(inc.index):
-        for col in value_cols:
-            old, new = merged.at[k, col], inc.at[k, col]
-            if pd.isna(new) and pd.isna(old):
-                continue
-            if pd.isna(new):
-                kind = "kept: empty in workbook"
-            elif pd.isna(old) or old != new:
-                kind = "revised"
-                merged.at[k, col] = new
-            else:
-                continue
-            report.append(
-                {
-                    **key_dict(k),
-                    "kind": kind,
-                    "column": col,
-                    "csv": old,
-                    "workbook": new,
-                }
-            )
-    for k in merged.index.difference(inc.index):
-        report.append(
-            {
-                **key_dict(k),
-                "kind": "kept: not in workbook",
-                "column": None,
-                "csv": None,
-                "workbook": None,
-            }
-        )
-    earlier_only = inc.index[~in_months].difference(cur.index)
-    for k in earlier_only:
-        report.append(
-            {
-                **key_dict(k),
-                "kind": "skipped: earlier month not in CSV",
-                "column": None,
-                "csv": None,
-                "workbook": None,
-            }
-        )
-
-    merged = pd.concat([merged, inc[in_months]]).reset_index()
-    # Keep the stored order: non-date keys in order of first appearance
-    # (sheet order), then by date.
-    rank = {
-        col: {
-            v: i
-            for i, v in enumerate(pd.unique(pd.concat([current[col], incoming[col]])))
-        }
-        for col in keys
-        if col != "Date"
-    }
-    merged = merged.sort_values(
-        keys, key=lambda s: s.map(rank[s.name]) if s.name in rank else s, kind="stable"
-    )
-    merged = merged[current.columns].reset_index(drop=True)
-    cols = keys + ["kind", "column", "csv", "workbook"]
-    return merged, pd.DataFrame(report, columns=cols)

@@ -1,8 +1,8 @@
 # Macro Dashboard
 
 A Streamlit dashboard that reads the US macro regime from the Treasury yield
-curve and the ISM Manufacturing and Services PMIs, with every number traced to
-its source.
+curve, the ISM Manufacturing and Services PMIs and University of Michigan
+consumer sentiment, with every number traced to its source.
 
 **Live app:** https://mo-macro-dashboard.streamlit.app
 
@@ -34,6 +34,16 @@ Business Activity, Prices and Inventory Sentiment, the same heatmap and
 industry rankings, and a reconstruction of the headline from its four equally
 weighted components.
 
+**Consumer Sentiment (University of Michigan).** Household confidence
+leads consumer spending, about two-thirds of US GDP. The page compares the
+sentiment index with its own trailing ten-year average, splits it into
+Expectations and Current Conditions, and tracks the gap between them, which
+shows whether households expect conditions to improve or worsen. Long charts
+shade US recessions. UMich asks dashboards that redistribute its data to
+request permission first; until that is granted, the data is kept out of the
+repository and the public app shows a "licence pending" note instead (the
+page works fully on a local copy).
+
 **Home** sets the PMI against the 10-year yield, a cross-check between the
 growth signal and the rates market.
 
@@ -56,6 +66,13 @@ complete observation.
   45 are flagged as extreme for Manufacturing; the Services index runs higher,
   so its extreme flag is above 60 or below 45. A note appears when the PMI has
   fallen at least 1 point from its three-month high.
+- **Consumer sentiment regime.** The index's level against its trailing
+  ten-year average is combined with the same three-month momentum to give
+  *Upbeat*, *Cooling*, *Depressed* or *Rebounding*. Sentiment is noisier than
+  the PMIs, so momentum within ±2.0 points counts as stable. A z-score of ±2
+  or more is flagged as extreme, and the market read notes the gap between
+  Expectations and Current Conditions when it is unusually wide or narrow
+  (±1.5 standard deviations) or when Expectations exceed Current Conditions.
 - **Z-score.** Each level is compared with its own trailing ten years, so a
   reading can be judged against its recent history rather than a fixed
   threshold.
@@ -65,9 +82,10 @@ complete observation.
 | Source | Series | Update frequency | Licence / attribution |
 |---|---|---|---|
 | U.S. Department of the Treasury | Daily par yield curve rates: nominal 1m–30y, real (TIPS) 5y–30y | Daily (weekly history before 2026) | Public U.S. government data |
-| FRED, Federal Reserve Bank of St. Louis | EFFR, effective Fed Funds rate | Daily | Subject to FRED's terms of use |
+| FRED, Federal Reserve Bank of St. Louis | EFFR, effective Fed Funds rate; USREC, NBER-based recession indicator (chart shading) | Daily; monthly | Subject to FRED's terms of use |
 | Institute for Supply Management | Manufacturing PMI and 10 sub-indices (1948 on); industries reporting growth or contraction (from April 2026) | Monthly | Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Sep 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
 | Institute for Supply Management | Services PMI (2008 on) and 10 sub-indices (1997 on); industries reporting growth or contraction (from January 2026) | Monthly | Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
+| University of Michigan, Surveys of Consumers | Index of Consumer Sentiment, Index of Consumer Expectations, Index of Current Economic Conditions (1978 on, final readings) | Monthly | Restricted: kept local, not redistributed until UMich grants permission. Surveys of Consumers, Survey Research Center, University of Michigan. Copyright © 1946–2026 The Regents of the University of Michigan. |
 
 Per-file details are in [`data/README.md`](data/README.md).
 
@@ -88,13 +106,21 @@ Per-file details are in [`data/README.md`](data/README.md).
   and every month since 1997, 1,289 heat-map cells and 648 industry rankings,
   with 0 mismatches. One workbook cell (December 2015 Exports, typed as 0) is
   left blank on purpose.
-- **Calculations:** 210+ automated tests, including known values from the
+- **Consumer sentiment:** compared cell by cell with UMich's published
+  final readings: 1,758 values (all three series, every month since 1978),
+  0 mismatches; the headline also matches FRED's UMCSENT for all 585 months
+  FRED carries (FRED runs a month behind). Five cells in the hand-kept source
+  workbook held preliminary mid-month readings and were replaced with the
+  finals.
+- **Calculations:** 280+ automated tests, including known values from the
   official releases, missing-data cases and the signal format.
 
 ## Architecture
 
 ```
-data/yields/, data/ism/   committed CSVs (one folder per dataset)
+data/yields/, data/ism/,  committed CSVs (one folder per dataset)
+data/recessions/
+data/local/               restricted data and source workbooks (git-ignored)
         │
         ▼
 src/core/                 paths, loaders, shared maths, chart builders, signal schema
@@ -127,14 +153,19 @@ the `FRED_API_KEY` environment variable or from `.streamlit/secrets.toml`:
 FRED_API_KEY = "your-key"
 ```
 
+The Consumer Sentiment page needs a local copy of the UMich data: download
+`tbmics.csv` and `tbmiccice.csv` from the
+[Surveys of Consumers tables](https://www.sca.isr.umich.edu/tables.html) into
+`data/local/` and run `python scripts/extract_umcsi.py --from-umich`. Without
+it the page shows the licence note.
+
 Dependencies are pinned for Python 3.12.
 
 ## Roadmap
 
 Next modules, in build order: credit spreads (IG and HY option-adjusted
 spreads), Fed policy and liquidity (Fed Funds, M2, the Fed's balance sheet),
-CPI and PPI, the trade-weighted dollar, consumer sentiment,
-building permits, euro-area benchmark yields, the EU Economic Sentiment
+CPI and PPI, the trade-weighted dollar, building permits, euro-area benchmark yields, the EU Economic Sentiment
 Indicator, CFTC positioning, China PMIs, NFIB small-business optimism and a
 commodities basket. Once five or more modules report signals, the landing
 page will combine them into a single regime scorecard.
@@ -143,8 +174,8 @@ page will combine them into a single regime scorecard.
 
 The code is released under the [MIT License](LICENSE). The data belongs to
 its sources (the U.S. Department of the Treasury, the Federal Reserve Bank of
-St. Louis and the Institute for Supply Management) and remains subject to
-their terms; see the attribution above.
+St. Louis, the Institute for Supply Management and the University of
+Michigan) and remains subject to their terms; see the attribution above.
 
 ---
 

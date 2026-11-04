@@ -91,3 +91,29 @@ def rolling_mean_change(series: pd.Series, window: int) -> pd.Series:
     """
     avg = series.rolling(window).mean()
     return avg - avg.shift(window)
+
+
+def momentum_trend(momentum: pd.Series, band: float) -> pd.DataFrame:
+    """
+    Trend with hysteresis from a momentum series, as columns "stable" and
+    "trend" ("rising" | "falling") on the same index:
+    - momentum outside ±band: trend = its sign
+    - inside the band (stable): the prior month's trend carries forward
+    - before any month has momentum, or a stable month with no prior trend:
+      the sign of the momentum, 0 or missing counting as rising
+    Months with missing momentum are stable and don't set the prior trend.
+    """
+    stables, trends, prior = [], [], None
+    for m in momentum:
+        stable = bool(pd.isna(m) or abs(m) <= band)
+        if not stable:
+            trend = "rising" if m > 0 else "falling"
+        elif prior is not None:
+            trend = prior
+        else:
+            trend = "rising" if pd.isna(m) or m >= 0 else "falling"
+        stables.append(stable)
+        trends.append(trend)
+        if not pd.isna(m):  # months before momentum exists don't set a trend
+            prior = trend
+    return pd.DataFrame({"stable": stables, "trend": trends}, index=momentum.index)

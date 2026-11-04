@@ -6,6 +6,11 @@ convention").
 Direction labels default to improving / deteriorating / flat; a module may
 override them in its config.py (e.g. steepening / flattening / flat for the
 yield curve) via DIRECTION_LABELS = {"up": ..., "down": ..., "flat": ...}.
+
+Optional keys: "extreme" (bool), and the survey-gap fields used by modules
+that split a headline into expectations and current conditions (e.g. UMCSI):
+"expectations", "current_conditions", "gap" (expectations minus current
+conditions) and "gap_zscore", each a float or None.
 """
 
 from typing import TypedDict
@@ -28,7 +33,8 @@ REQUIRED_KEYS = (
     "regime",
     "market_read",
 )
-OPTIONAL_KEYS = ("extreme",)
+GAP_KEYS = ("expectations", "current_conditions", "gap", "gap_zscore")
+OPTIONAL_KEYS = ("extreme", *GAP_KEYS)
 
 
 class Signal(TypedDict, total=False):
@@ -45,6 +51,10 @@ class Signal(TypedDict, total=False):
     regime: str
     market_read: str
     extreme: bool
+    expectations: float | None
+    current_conditions: float | None
+    gap: float | None
+    gap_zscore: float | None
 
 
 def direction_label(
@@ -108,4 +118,11 @@ def validate_signal(
             problems.append(f"{key} must be a non-empty string")
     if "extreme" in signal and not isinstance(signal["extreme"], bool):
         problems.append("extreme must be a bool")
+    for key in GAP_KEYS:
+        if (
+            key in signal
+            and signal[key] is not None
+            and not isinstance(signal[key], float)
+        ):
+            problems.append(f"{key} must be a float or None")
     return problems

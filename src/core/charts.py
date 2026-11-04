@@ -3,17 +3,41 @@ Shared Plotly figure builders. Pages pass in data and labels; layout choices
 live here so every page draws charts the same way.
 
 These builders reproduce the pre-refactor figures exactly (same traces, same
-layout). A shared visual theme and recession shading come in a later change.
+layout). Recession shading is opt-in (`shade_periods`), so figures that don't
+ask for it are unchanged. A shared visual theme comes in a later change.
 """
 
+import pandas as pd
 import plotly.graph_objects as go
 
 REFERENCE_LINE = {"line_dash": "dash", "line_color": "gray"}
+RECESSION_SHADE = {
+    "fillcolor": "gray",
+    "opacity": 0.2,
+    "line_width": 0,
+    "layer": "below",
+}
 
 
 def _layout(fig: go.Figure, **kwargs) -> go.Figure:
     """Apply layout settings, skipping any left as None."""
     fig.update_layout(**{k: v for k, v in kwargs.items() if v is not None})
+    return fig
+
+
+def add_shading(fig: go.Figure, periods, x_values) -> go.Figure:
+    """
+    Shade each (start, end) period as a grey band behind the traces, clipped
+    to the span of `x_values` so the bands never widen the x-axis.
+    """
+    x = pd.to_datetime(pd.Series(list(x_values))).dropna()
+    if x.empty:
+        return fig
+    lo, hi = x.min(), x.max()
+    for start, end in periods:
+        x0, x1 = max(pd.Timestamp(start), lo), min(pd.Timestamp(end), hi)
+        if x0 < x1:
+            fig.add_vrect(x0=x0, x1=x1, **RECESSION_SHADE)
     return fig
 
 
@@ -28,13 +52,19 @@ def line_chart(
     hline_annotation: str | None = None,
     title: str | None = None,
     margin_top: int = 20,
+    shade_periods: list | None = None,
 ) -> go.Figure:
-    """Single time-series line, with an optional dashed reference line."""
+    """
+    Single time-series line, with an optional dashed reference line and
+    optional shaded (start, end) periods such as recessions.
+    """
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=x, y=y, mode="lines", name=name))
     if hline is not None:
         extra = {"annotation_text": hline_annotation} if hline_annotation else {}
         fig.add_hline(y=hline, **REFERENCE_LINE, **extra)
+    if shade_periods:
+        add_shading(fig, shade_periods, x)
     return _layout(
         fig,
         height=height,
@@ -52,10 +82,13 @@ def multi_line_chart(
     xaxis_title: str | None = None,
     xaxis_type: str | None = None,
     margin_top: int = 20,
+    shade_periods: list | None = None,
+    hline: float | None = None,
 ) -> go.Figure:
     """
     Several lines on one axis. Each trace is a dict with x, y, name, and
-    optionally mode (default "lines") and dash.
+    optionally mode (default "lines") and dash. Optional: shaded (start, end)
+    periods on a date x-axis, and a dashed reference line.
     """
     fig = go.Figure()
     for t in traces:
@@ -65,6 +98,10 @@ def multi_line_chart(
                 x=t["x"], y=t["y"], mode=t.get("mode", "lines"), name=t["name"], **extra
             )
         )
+    if hline is not None:
+        fig.add_hline(y=hline, **REFERENCE_LINE)
+    if shade_periods:
+        add_shading(fig, shade_periods, [v for t in traces for v in t["x"]])
     return _layout(
         fig,
         height=height,
@@ -146,7 +183,10 @@ STATUS_CELL_FILLS = {
 STATUS_CELL_TEXT = "#1a1a1a"
 
 
-def status_cell_css(value) -> str:
-    """Pandas Styler CSS for a status label cell; empty for any other value."""
-    fill = STATUS_CELL_FILLS.get(value)
+def status_cell_css(value, fills: dict | None = None) -> str:
+    """
+    Pandas Styler CSS for a status label cell; empty for any other value.
+    `fills` maps a module's own labels to colours (default STATUS_CELL_FILLS).
+    """
+    fill = (STATUS_CELL_FILLS if fills is None else fills).get(value)
     return f"background-color: {fill}; color: {STATUS_CELL_TEXT}" if fill else ""

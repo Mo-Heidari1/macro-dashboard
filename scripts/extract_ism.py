@@ -36,7 +36,7 @@ import pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.core import paths
-from src.modules.ism_common.calculations import merge_months
+from src.core.monthly_import import merge_months
 from src.modules.ism_common.registry import DEFAULT, MODULES
 
 DEFAULT_MODULE = MODULES[DEFAULT]

@@ -2,6 +2,7 @@
 
 import os
 
+import pandas as pd
 import pytest
 from streamlit.testing.v1 import AppTest
 
@@ -141,3 +142,107 @@ def test_services_attribution_in_docs():
     for doc in ("README.md", "CLAUDE.md", os.path.join("data", "README.md")):
         with open(os.path.join(paths.ROOT, doc), encoding="utf-8") as f:
             assert expected in f.read(), doc
+
+
+# ---------- UMich Consumer Sentiment (licence R: data/local/ only) ----------
+
+UMCSI_PAGE = "pages/4_Consumer_Sentiment.py"
+
+
+def _umcsi_page(monkeypatch, tmp_path, with_data=True, env=None) -> AppTest:
+    """Run the UMCSI page with data/local/ pointed at tmp_path (synthetic data)."""
+    from test_umcsi import synthetic  # tests/ is on sys.path under pytest
+
+    monkeypatch.setattr(paths, "DATA_LOCAL", str(tmp_path))
+    monkeypatch.delenv(ism_cfg.DATA_ENTRY_FLAG, raising=False)
+    if env is not None:
+        monkeypatch.setenv(ism_cfg.DATA_ENTRY_FLAG, env)
+    if with_data:
+        synthetic(150).to_csv(tmp_path / "umcsi_history.csv", index=False)
+    at = AppTest.from_file(os.path.join(paths.ROOT, UMCSI_PAGE), default_timeout=120)
+    at.run()
+    assert not at.exception, [e.message for e in at.exception]
+    return at
+
+
+def test_umcsi_page_without_local_data_shows_licence_note_only(monkeypatch, tmp_path):
+    from src.modules.umcsi import config as umcsi_cfg
+
+    at = _umcsi_page(monkeypatch, tmp_path, with_data=False)
+    assert [i.value for i in at.info] == [umcsi_cfg.LICENCE_PENDING_NOTE]
+    assert not at.metric and not at.dataframe and not at.get("plotly_chart")
+    assert not at.get("form")
+    assert "Why it matters" in _text(at)
+
+
+def test_umcsi_page_shows_attribution_as_of_and_signal(monkeypatch, tmp_path):
+    from src.modules.umcsi import config as umcsi_cfg
+
+    attribution = (
+        "Surveys of Consumers, Survey Research Center, University of Michigan. "
+        "Copyright © 1946–2026 The Regents of the University of Michigan."
+    )
+    assert umcsi_cfg.ATTRIBUTION == attribution
+    at = _umcsi_page(monkeypatch, tmp_path)
+    captions = [c.value for c in at.caption]
+    assert f"Source: {umcsi_cfg.SOURCE}" in captions
+    assert attribution in " ".join(captions)
+    assert any(c.startswith("As of ") for c in captions)
+    metrics = {m.label: m.value for m in at.metric}
+    assert metrics["Regime"] in umcsi_cfg.REGIME_LABELS
+    assert metrics["Z-score vs 10y"] != ZSCORE_NA_LABEL
+    assert {"Expectations", "Current Conditions", "Gap z-score vs 10y"} <= set(metrics)
+    assert not at.info  # no licence note when local data exists
+
+
+def test_umcsi_charts_have_recession_shading(monkeypatch, tmp_path):
+    import json
+
+    at = _umcsi_page(monkeypatch, tmp_path)
+    charts_ = [json.loads(c.proto.spec) for c in at.get("plotly_chart")]
+    assert len(charts_) == 3
+    for spec in charts_:
+        assert any(s.get("layer") == "below" for s in spec["layout"].get("shapes", []))
+
+
+def test_umcsi_status_cells_set_their_own_text_colour(monkeypatch, tmp_path):
+    import re
+
+    at = _umcsi_page(monkeypatch, tmp_path)
+    styles = at.dataframe[0].proto.styler.styles
+    rules = [r for r in re.findall(r"\{([^}]*)\}", styles) if "background-color" in r]
+    assert rules
+    for rule in rules:
+        assert re.search(r"(?<!background-)color\s*:", rule), rule
+
+
+def test_umcsi_data_entry_hidden_by_default(monkeypatch, tmp_path):
+    at = _umcsi_page(monkeypatch, tmp_path)
+    assert not at.get("form")
+    assert "Add This Month's Data" not in [t.label for t in at.tabs]
+
+
+def test_umcsi_data_entry_saves_final_readings_only(monkeypatch, tmp_path):
+    at = _umcsi_page(monkeypatch, tmp_path, env="true")
+    assert at.get("form")
+    for box, value in zip(at.number_input, (50.0, 45.0, 55.0)):
+        box.set_value(value)
+    at.button[0].click().run()
+    assert at.error and "final" in at.error[0].value
+    saved = pd.read_csv(tmp_path / "umcsi_history.csv")
+    assert len(saved) == 150
+
+    at.checkbox[0].check()
+    for box, value in zip(at.number_input, (50.0, 45.0, 55.0)):
+        box.set_value(value)
+    at.button[0].click().run()
+    assert at.success
+    saved = pd.read_csv(tmp_path / "umcsi_history.csv")
+    assert len(saved) == 151
+    assert saved.iloc[-1][
+        ["Sentiment", "Expectations", "Current Conditions"]
+    ].tolist() == [
+        50.0,
+        45.0,
+        55.0,
+    ]
