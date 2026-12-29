@@ -39,6 +39,19 @@ def workbook() -> str:
     return path
 
 
+# Partial workbook with only the months after SOURCE_WORKBOOK (local only).
+UPDATE_WORKBOOK = "ISM Manufacturing Update Oct-Nov 2026.xlsx"
+UPDATE_MONTHS = ["2026-10-01", "2026-11-01"]
+
+
+@pytest.fixture(scope="module")
+def update_workbook() -> str:
+    path = paths.local_path(UPDATE_WORKBOOK)
+    if not os.path.exists(path):
+        pytest.skip("local update workbook not present")
+    return path
+
+
 def _script(name: str):
     import importlib.util
 
@@ -65,7 +78,10 @@ def _pmi_frame(values, start="2024-01-01") -> pd.DataFrame:
     "month, expected",
     [
         # Headline PMI as published in ISM's Manufacturing Report On Business;
-        # matched against the source workbook's cached values.
+        # matched against the source workbook's cached values (Oct-Nov 2026:
+        # the update workbook, checked against ISM's published reports).
+        ("2026-11-01", 55.4),
+        ("2026-10-01", 55.5),
         ("2026-09-01", 54.5),
         ("2026-08-01", 54.6),
         ("2026-07-01", 55.6),
@@ -85,11 +101,26 @@ def test_committed_history_matches_workbook(workbook, committed):
     validate = _script("validate_ism")
     series, bad = validate.compare_series(workbook, committed)
     assert series["mismatches"].sum() == 0 and not bad
-    assert (series["only in workbook"] == 0).all() and (
-        series["only in csv"] == 0
-    ).all()
+    assert (series["only in workbook"] == 0).all()
+    # the months after the workbook come from the update workbook (test below)
+    assert (series["only in csv"] == len(UPDATE_MONTHS)).all()
     cells, hm_bad, _ = validate.compare_heatmap(workbook, committed)
     assert cells > 0 and hm_bad == 0
+
+
+def test_update_workbook_months_match_committed_files(update_workbook, committed):
+    # Oct-Nov 2026: every series value and every sector row, read-only
+    validate = _script("validate_ism")
+    series, bad = validate.compare_series(update_workbook, committed)
+    assert series["mismatches"].sum() == 0 and not bad
+    assert (series["compared"] == len(UPDATE_MONTHS)).all()
+    assert (series["only in workbook"] == 0).all()
+    wb_s, months = validate.read_sectors(update_workbook)
+    assert all(m == pd.to_datetime(UPDATE_MONTHS).tolist() for m in months.values())
+    m = wb_s.merge(load_ism_sectors(), on=["Category", "Date", "Industry"], how="inner")
+    assert len(m) == len(wb_s) == 2 * 7 * 18
+    assert (m["Direction_x"] == m["Direction_y"]).all()
+    assert (m["Score_x"] == m["Score_y"]).all()
 
 
 def test_committed_sectors_match_workbook(workbook):
@@ -236,7 +267,9 @@ def test_signal_skips_month_without_headline():
 def test_signal_schema_on_committed_data(committed):
     sig = get_signal(committed)
     assert validate_signal(sig, cfg.DIRECTION_LABELS, cfg.REGIME_LABELS) == []
-    assert sig["as_of"] == "2026-09-01" and sig["level"] == 54.5
+    assert sig["as_of"] == "2026-11-01" and sig["level"] == 55.4
+    # 55.4 is above EXTREME_HIGH (55): flagged under the existing rule
+    assert sig["extreme"] is True
 
 
 def test_summary_yoy_uses_calendar_months_across_a_gap():
@@ -292,7 +325,7 @@ def test_committed_sectors_only_from_april_2026():
     ]
     assert sectors["Date"].min() >= pd.Timestamp(cfg.SECTORS_START)
     months = sorted(sectors["Date"].dt.strftime("%Y-%m").unique())
-    assert months == ["2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09"]
+    assert months == [f"2026-{m:02d}" for m in range(4, 12)]  # Apr-Nov 2026
     assert sectors.groupby("Date").size().eq(7 * 18).all()
 
 
@@ -302,7 +335,7 @@ def test_manual_entry_writes_committed_file(tmp_path, monkeypatch, committed):
     target = tmp_path / "ism_history.csv"
     committed.to_csv(target, index=False)
     monkeypatch.setattr(update_ism, "CSV_PATH", str(target))
-    values = {"Date": "2026-10-01", **{c: 50.0 for c in cfg.SUBINDEX_COLS}}
+    values = {"Date": "2026-12-01", **{c: 50.0 for c in cfg.SUBINDEX_COLS}}
     update_ism.update(values)
     update_ism.update({**values, "PMI": 51.2})  # same month again: replaces
     out = pd.read_csv(target, parse_dates=["Date"])
@@ -388,7 +421,7 @@ def test_extract_sectors_reads_headers_after_a_spacer_column():
 
 def test_market_read_notes_drop_from_three_month_peak(committed):
     # Jul-Sep 2026 published PMI: 55.6, 54.6, 54.5; momentum is rising.
-    sig = get_signal(committed)
+    sig = get_signal(committed[committed["Date"] <= "2026-09-01"])
     assert sig["market_read"].startswith(
         "3-month average rising, but off the July peak (55.6). "
     )
@@ -461,3 +494,33 @@ def test_small_pullback_keeps_plain_market_read():
     sig = get_signal(_pmi_frame([50, 50, 50, 54, 55.3, 55.0]))
     assert sig["regime"] == "Expansion"
     assert sig["market_read"] == cfg.MARKET_READ["Expansion"]
+
+
+def test_read_sheets_returns_values_read_only(tmp_path):
+    # the scripts read workbooks through read_sheets (openpyxl read-only mode,
+    # which streams values and never loads cell comments)
+    import datetime
+
+    from openpyxl import Workbook
+    from openpyxl.comments import Comment
+
+    from src.core.xlsx_values import read_sheets
+
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "PMI"
+    ws.append(["Date", "ISM Manufacturing Index"])
+    ws.append([datetime.datetime(2026, 11, 1), 55.4])
+    ws["B2"].comment = Comment("note", "author")
+    wb.create_sheet("Other")
+    path = tmp_path / "book.xlsx"
+    wb.save(path)
+
+    sheets = read_sheets(str(path), ["PMI"])
+    assert list(sheets) == ["PMI"]
+    pmi = sheets["PMI"]
+    assert (pmi.max_row, pmi.max_column) == (2, 2)
+    assert pmi.cell(2, 1).value == datetime.datetime(2026, 11, 1)
+    assert pmi.cell(2, 2).value == 55.4
+    assert pmi.cell(3, 1).value is None and pmi.cell(1, 9).value is None
+    assert not hasattr(pmi.cell(2, 2), "comment")

@@ -8,11 +8,13 @@ cached values.
 Reads the workbook with pandas.read_excel (independently of the extraction
 code) and compares, at 1 dp:
 - every month of every sub-index sheet with the module's history CSV
-- the Heat Map Summary sheet (months x series) with the same CSV
+- the Heat Map Summary sheet (months x series) with the same CSV, if the
+  workbook has one (a partial update workbook may not: skipped with a note)
 - every Sectors cell (Direction and Score) from SECTORS_START on with the
   module's sectors CSV, and lists which months each Sectors block has
 Cells listed in the config's BLANKED_CELLS (known workbook errors) are
-reported separately as deliberate differences.
+reported separately as deliberate differences. The workbook is only opened
+read-only, so cell comments are never read.
 Writes validation_<module>_series.csv, validation_<module>_sectors.csv,
 validation_<module>_mismatches.csv and validation_<module>_summary.txt.
 """
@@ -23,15 +25,16 @@ import os
 import sys
 from types import ModuleType
 
-import openpyxl
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.core import paths
+from src.core.xlsx_values import read_sheets
 from src.modules.ism_common.registry import DEFAULT, MODULES
 
 DEFAULT_MODULE = MODULES[DEFAULT]
+HEATMAP_SHEET = "Heat Map Summary"
 
 
 def compare_series(
@@ -69,10 +72,12 @@ def compare_heatmap(
     """
     (cells compared, mismatches, month range) for the Heat Map Summary sheet.
     The header row is the one with a "Month" cell; columns are mapped with
-    HEATMAP_LABELS. Error cells (#N/A) count as empty.
+    HEATMAP_LABELS. Error cells (#N/A) count as empty. Rows whose headline is
+    0 are skipped: they are autofill placeholders past the workbook's last
+    month (a diffusion index cannot be 0).
     """
     cfg = cfg or DEFAULT_MODULE
-    raw = pd.read_excel(xlsx, sheet_name="Heat Map Summary", header=None)
+    raw = pd.read_excel(xlsx, sheet_name=HEATMAP_SHEET, header=None)
     hits = [(r, c) for r in raw.index for c in raw.columns if raw.at[r, c] == "Month"]
     header_row, month_col = hits[0]
     labels = {
@@ -83,7 +88,8 @@ def compare_heatmap(
     body = raw.loc[header_row + 1 :]
     hm = body[list(labels)].rename(columns=labels).apply(pd.to_numeric, errors="coerce")
     hm.index = pd.to_datetime(body[month_col], errors="coerce")
-    hm = hm[hm.index.notna() & hm[cfg.SIGNAL_COL].notna()]
+    headline = hm[cfg.SIGNAL_COL]
+    hm = hm[hm.index.notna() & headline.notna() & (headline != 0)]
     series = list(labels.values())
     stored = csv.set_index("Date")[series]
     both = hm.index.intersection(stored.index)
@@ -97,7 +103,7 @@ def compare_heatmap(
 def read_sectors(xlsx: str, cfg: ModuleType | None = None) -> tuple[pd.DataFrame, dict]:
     """Every Sectors cell as Category/Date/Industry/Direction/Score, plus months per block."""
     cfg = cfg or DEFAULT_MODULE
-    ws = openpyxl.load_workbook(xlsx, data_only=True)["Sectors"]
+    ws = read_sheets(xlsx, ["Sectors"])["Sectors"]  # read-only: no comments
     starts = []  # (row, label column, month columns)
     for r in range(1, ws.max_row + 1):
         date_cols = [
@@ -151,7 +157,17 @@ def main():
         paths.dataset_path(cfg.DATA_FOLDER, cfg.HISTORY_FILE), parse_dates=["Date"]
     )
     series, bad = compare_series(workbook, csv, cfg)
-    hm_cells, hm_bad, hm_span = compare_heatmap(workbook, csv, cfg)
+    if HEATMAP_SHEET in pd.ExcelFile(workbook).sheet_names:
+        hm_cells, hm_bad, hm_span = compare_heatmap(workbook, csv, cfg)
+        heatmap_line = (
+            f"Heat Map Summary ({hm_span}) vs {cfg.HISTORY_FILE}: "
+            f"{hm_cells} cells, {hm_bad} mismatches"
+        )
+    else:
+        heatmap_line = (
+            f"Heat Map Summary: no such sheet in {os.path.basename(workbook)}, "
+            "comparison skipped"
+        )
 
     wb_s, months = read_sectors(workbook, cfg)
     wb_s = wb_s[wb_s["Date"] >= pd.Timestamp(cfg.SECTORS_START)]  # committed range only
@@ -209,10 +225,7 @@ def main():
         "Deliberately blanked workbook cells (counted as 'only in workbook'):",
         *(blanked or ["  none"]),
         "",
-        (
-            f"Heat Map Summary ({hm_span}) vs {cfg.HISTORY_FILE}: "
-            f"{hm_cells} cells, {hm_bad} mismatches"
-        ),
+        heatmap_line,
         "",
         (
             f"Sectors: {len(both)} rows in both, {len(sector_bad)} mismatching; "

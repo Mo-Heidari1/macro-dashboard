@@ -81,8 +81,8 @@ complete observation.
 |---|---|---|---|
 | U.S. Department of the Treasury | Daily par yield curve rates: nominal 1m–30y, real (TIPS) 5y–30y | Daily (weekly history before 2026) | Public U.S. government data |
 | FRED, Federal Reserve Bank of St. Louis | EFFR, effective Fed Funds rate; USREC, NBER-based recession indicator (chart shading) | Daily; monthly | Subject to FRED's terms of use |
-| Institute for Supply Management | Manufacturing PMI and 10 sub-indices (1948 on); industries reporting growth or contraction (from April 2026) | Monthly | Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Sep 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
-| Institute for Supply Management | Services PMI (2008 on) and 10 sub-indices (1997 on); industries reporting growth or contraction (from January 2026) | Monthly | Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
+| Institute for Supply Management | Manufacturing PMI and 10 sub-indices (1948 on); industries reporting growth or contraction (from April 2026) | Monthly | Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Nov 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
+| Institute for Supply Management | Services PMI (2008 on) and 10 sub-indices (1997 on); industries reporting growth or contraction (from January 2026) | Monthly | Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Nov 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
 | University of Michigan, Surveys of Consumers | Index of Consumer Sentiment, Index of Consumer Expectations, Index of Current Economic Conditions (1978 on, final readings) | Monthly | Published with permission from the University of Michigan. Source: University of Michigan, Surveys of Consumers. |
 
 Per-file details are in [`data/README.md`](data/README.md).

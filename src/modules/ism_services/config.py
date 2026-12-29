@@ -12,13 +12,16 @@ DIFFERS FROM MANUFACTURING below.
 DATA_FOLDER = "ism"
 HISTORY_FILE = "ism_services_history.csv"
 SECTORS_FILE = "ism_services_sectors.csv"
-SOURCE_WORKBOOK = "ISM_NonManufacturing_Index - updated.xlsx"  # through Jun 2026
+# Full workbook, through Jun 2026; Jul-Nov 2026 were added with --months from
+# the partial update workbook "ISM_Services_Jul-Nov-2026_extract.xlsx" (also
+# in data/local/), so a full rebuild from this file alone would drop them.
+SOURCE_WORKBOOK = "ISM_NonManufacturing_Index - updated.xlsx"
 LICENCE = "A"  # committed from public releases, with attribution
 # Attribution shown on the page as "Source: " + SOURCE (and quoted in the docs).
 # Update the end month when new months are added.
 SOURCE = (
     "ISM Services Report On Business (Institute for Supply Management). "
-    "Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), with historical data "
+    "Jul 1997–Nov 2026: ISM monthly releases (ismworld.org), with historical data "
     "via Investing.com and Quandl."
 )
 

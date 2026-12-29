@@ -9,13 +9,16 @@ Calculations read everything from here; nothing is hardcoded there.
 DATA_FOLDER = "ism"
 HISTORY_FILE = "ism_history.csv"
 SECTORS_FILE = "ism_sectors.csv"
-SOURCE_WORKBOOK = "ISM_Manufacturing_Index_Updated2.xlsx"  # through Sep 2026
+# Full workbook, through Sep 2026; Oct-Nov 2026 were added with --months from
+# the partial update workbook "ISM Manufacturing Update Oct-Nov 2026.xlsx"
+# (also in data/local/), so a full rebuild from this file alone would drop them.
+SOURCE_WORKBOOK = "ISM_Manufacturing_Index_Updated2.xlsx"
 LICENCE = "A"  # committed from public releases, with attribution
 # Attribution shown on the page as "Source: " + SOURCE (and quoted in the docs).
 # Update the end month when new months are added.
 SOURCE = (
     "ISM Manufacturing Report On Business (Institute for Supply Management). "
-    "1948–Sep 2026: ISM monthly releases (ismworld.org), with historical data "
+    "1948–Nov 2026: ISM monthly releases (ismworld.org), with historical data "
     "via Investing.com and Quandl."
 )
 
