@@ -274,3 +274,27 @@ def test_home_points_to_the_sidebar_without_naming_pages():
     text = _text(_run("Home.py"))
     assert "Use the sidebar to open any indicator page." in text
     assert "Treasury Yields or ISM Manufacturing" not in text
+
+
+def test_yield_curve_chart_labels_maturities_and_colours_each_date():
+    import json
+
+    from src.core import charts
+    from src.modules.treasury_yields import config as yields_cfg
+
+    at = _run("pages/1_Treasury_Yields.py")
+    specs = [json.loads(c.proto.spec) for c in at.get("plotly_chart")]
+    curve = next(s for s in specs if s["layout"].get("xaxis", {}).get("type") == "log")
+    axis = curve["layout"]["xaxis"]
+    assert axis["title"]["text"] == "Maturity"
+    assert axis["tickmode"] == "array"
+    assert axis["ticktext"] == yields_cfg.NOMINAL_TENORS  # every tenor is in the data
+    assert axis["tickvals"] == pytest.approx(
+        [yields_cfg.MATURITY_YEARS[t] for t in yields_cfg.NOMINAL_TENORS]
+    )
+    colours = [t["line"]["color"] for t in curve["data"]]
+    assert len(colours) == 3 and len(set(colours)) == 3
+    assert set(colours) <= set(charts.SERIES_COLORS.values())
+    for trace in curve["data"]:
+        assert trace["hovertemplate"] == "%{text}: %{y:.2f}%"
+        assert set(trace["text"]) <= set(yields_cfg.NOMINAL_TENORS)
