@@ -252,3 +252,10 @@ def test_umcsi_data_entry_saves_final_readings_only(monkeypatch, tmp_path):
         45.0,
         55.0,
     ]
+
+
+def test_home_subtitle_names_what_the_dashboard_covers():
+    subtitle = _run("Home.py").caption[0].value
+    for name in ("Treasury", "ISM Manufacturing", "Services", "University of Michigan"):
+        assert name in subtitle
+    assert "to come" not in subtitle  # no promise of future modules
