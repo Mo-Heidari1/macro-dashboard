@@ -7,36 +7,23 @@ inherited from another module); each is marked "NEW".
 """
 
 # ---------- data and licence ----------
-# Licence R (restricted): the University of Michigan's usage agreement
-# (data.sca.isr.umich.edu/agreement.php) asks anyone redistributing the data
-# via a dashboard to contact umsurvey@umich.edu first. Until permission is
-# granted, UMCSI data lives only in data/local/ (git-ignored): no committed
-# CSV, no sample file, no real values in committed tests. The public app
-# shows LICENCE_PENDING_NOTE instead of the data.
-LICENCE = "R"
-HISTORY_FILE = "umcsi_history.csv"  # data/local/ only
+# Licence P: published on the public dashboard with permission from the
+# University of Michigan (December 2026). The history is committed in
+# data/umcsi/ and holds UMich's final monthly readings only.
+LICENCE = "P"
+DATA_FOLDER = "umcsi"
+HISTORY_FILE = "umcsi_history.csv"
 SERIES_COLS = ["Sentiment", "Expectations", "Current Conditions"]
 START = "1978-01-01"  # monthly for all three series from here
 
-# Required attribution (UMich usage agreement), shown wherever data is shown.
-# Update the end year each January.
-ATTRIBUTION = (
-    "Surveys of Consumers, Survey Research Center, University of Michigan. "
-    "Copyright © 1946–2026 The Regents of the University of Michigan."
-)
-SOURCE = (
-    f"{ATTRIBUTION} Final monthly readings (preliminary mid-month readings are "
-    "never stored); headline cross-checked against FRED series UMCSENT."
-)
-LICENCE_PENDING_NOTE = (
-    "Licence pending: the University of Michigan asks dashboards that "
-    "redistribute its Surveys of Consumers data to request permission first. "
-    "Until that is granted, this page runs only on a local copy of the data, "
-    "so the public app shows no UMCSI values."
-)
+# The one source line shown on the page and quoted in the docs, as
+# "Source: " + SOURCE.
+SOURCE = "University of Michigan, Surveys of Consumers."
 
-# Source files (all kept in data/local/, read by scripts/):
-# - the hand-maintained workbook (Jan 1978 to Jun 2026)
+# Source files for scripts/ (git-ignored, in data/local/; the app never reads
+# them):
+# - the hand-maintained workbook (Jan 1978 to Jun 2026), an optional
+#   cross-check
 SOURCE_WORKBOOK = "my-UMCSI.xlsx"
 WORKBOOK_SHEET = "UMCSI-Exp-CC"
 WORKBOOK_COLUMNS = {  # workbook header -> CSV column
@@ -65,7 +52,7 @@ UMICH_URL = "https://www.sca.isr.umich.edu/files/{file}"
 FRED_SERIES = "UMCSENT"
 
 # The page's manual-entry form is shown only when this flag is true in
-# st.secrets or the environment, and only when local data exists.
+# st.secrets or the environment; visitors otherwise see charts only.
 DATA_ENTRY_FLAG = "ENABLE_DATA_ENTRY"
 
 # ---------- signal ----------

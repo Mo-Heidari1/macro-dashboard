@@ -1,9 +1,11 @@
 """
 Tests for the UMich Consumer Sentiment module.
 
-Licence R: no UMich values are committed, so these tests run on synthetic
-data. The checks against the real data read data/local/ and are skipped
-when it is missing (as in a clean clone).
+The calculation tests run on synthetic data. The real-data checks read the
+committed history (data/umcsi/, published with permission from the
+University of Michigan); the cross-checks against UMich's raw tables and
+the workbook read data/local/ and are skipped when those files are missing
+(as in a clean clone).
 """
 
 import importlib.util
@@ -408,10 +410,10 @@ def test_validate_compare_cells_statuses():
     assert cells["status"].tolist() == ["match", "mismatch", "stored only"]
 
 
-# ---------- licence R: nothing committed ----------
+# ---------- committed data ----------
 
 
-def test_no_umcsi_data_is_tracked_by_git():
+def test_only_the_history_csv_is_tracked():
     try:
         tracked = subprocess.run(
             ["git", "ls-files"],
@@ -423,23 +425,27 @@ def test_no_umcsi_data_is_tracked_by_git():
     except (OSError, subprocess.CalledProcessError):
         pytest.skip("git not available")
     data_files = [f for f in tracked if f.startswith("data/")]
-    names = [os.path.basename(f).lower() for f in data_files]
-    assert not any("umcsi" in n or n in cfg.UMICH_FILES for n in names), data_files
+    umcsi = [
+        f
+        for f in data_files
+        if "umcsi" in f.lower() or os.path.basename(f) in cfg.UMICH_FILES
+    ]
+    assert umcsi == [f"data/{cfg.DATA_FOLDER}/{cfg.HISTORY_FILE}"], umcsi
     assert not any(f.startswith("data/local/") for f in tracked)
-    assert cfg.LICENCE == "R"
+    assert not any(f.lower().endswith((".xlsx", ".xlsm")) for f in tracked)
+    assert cfg.LICENCE == "P"
 
 
-def test_history_lives_only_in_data_local():
-    assert os.path.dirname(calc.local_history_path()) == paths.DATA_LOCAL
+def test_history_lives_in_data_umcsi():
+    assert calc.history_path() == paths.dataset_path("umcsi", "umcsi_history.csv")
+    assert os.path.exists(calc.history_path())
 
 
-# ---------- real data (data/local/, skipped when missing) ----------
+# ---------- real data (committed CSV) ----------
 
 
 @pytest.fixture(scope="module")
 def real() -> pd.DataFrame:
-    if not calc.has_local_data():
-        pytest.skip("local UMCSI data not present (licence R)")
     return calc.load_history()
 
 
@@ -451,6 +457,27 @@ def umich() -> pd.DataFrame:
     return calc.parse_umich(
         {n: pd.read_csv(paths.local_path(n)) for n in cfg.UMICH_FILES}
     )
+
+
+def _row(df: pd.DataFrame, month: str) -> list[float]:
+    return df.loc[df["Date"] == pd.Timestamp(month), COLS].iloc[0].tolist()
+
+
+def test_real_first_row_known_values(real):
+    """Jan 1978, from UMich's published tables (tbmics.csv, tbmiccice.csv)."""
+    assert real["Date"].iloc[0] == pd.Timestamp("1978-01-01")
+    assert real[COLS].iloc[0].tolist() == [83.7, 75.7, 96.2]
+
+
+def test_real_last_published_row_known_values(real):
+    """Dec 2026, the last final month when the history was published."""
+    assert real["Date"].max() >= pd.Timestamp("2026-12-01")
+    assert _row(real, "2026-12-01") == [56.4, 58.7, 52.9]
+
+
+def test_real_month_count(real):
+    """588 months from Jan 1978 to Dec 2026, one row each."""
+    assert (real["Date"] <= pd.Timestamp("2026-12-01")).sum() == 588
 
 
 def test_real_history_matches_umich_finals(real, umich):
@@ -485,7 +512,9 @@ def test_real_signal_is_valid(real):
     assert sig["zscore"] is not None and sig["gap_zscore"] is not None
 
 
-def test_attribution_in_docs():
+def test_source_line_in_docs():
+    line = f"Source: {cfg.SOURCE}"
+    assert line == "Source: University of Michigan, Surveys of Consumers."
     for doc in ("README.md", os.path.join("data", "README.md")):
         with open(os.path.join(paths.ROOT, doc), encoding="utf-8") as f:
-            assert cfg.ATTRIBUTION in f.read(), doc
+            assert line in f.read(), doc
