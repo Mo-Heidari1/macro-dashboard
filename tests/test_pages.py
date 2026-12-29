@@ -96,7 +96,7 @@ def test_data_entry_flag_false_keeps_form_hidden(monkeypatch, page):
 def test_ism_attribution_is_exact():
     expected = (
         "Source: ISM Manufacturing Report On Business (Institute for Supply "
-        "Management). 1948\u2013Sep 2026: ISM monthly releases (ismworld.org), with "
+        "Management). 1948\u2013Nov 2026: ISM monthly releases (ismworld.org), with "
         "historical data via Investing.com and Quandl."
     )
     at = _run("pages/2_ISM_Manufacturing.py")
@@ -123,7 +123,7 @@ def test_coloured_table_cells_set_their_own_text_colour(page):
 def test_services_page_attribution_and_signal_row():
     expected = (
         "Source: ISM Services Report On Business (Institute for Supply "
-        "Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), "
+        "Management). Jul 1997–Nov 2026: ISM monthly releases (ismworld.org), "
         "with historical data via Investing.com and Quandl."
     )
     assert f"Source: {services_cfg.SOURCE}" == expected
@@ -131,7 +131,7 @@ def test_services_page_attribution_and_signal_row():
     assert [t.value for t in at.title] == ["ISM Services PMI"]
     assert expected in [c.value for c in at.caption]
     metrics = {m.label: m.value for m in at.metric}
-    assert metrics["Services PMI"] == "54.0"
+    assert metrics["Services PMI"] == "55.8"
     assert metrics["Regime"] == "Expansion"
     assert metrics["Z-score vs 10y"] != ZSCORE_NA_LABEL
     assert "Factory" not in _text(at)  # Services wording, not Manufacturing's

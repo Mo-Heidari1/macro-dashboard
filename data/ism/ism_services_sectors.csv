@@ -5,645 +5,1185 @@ Services PMI,2026-03-01,Management of Companies & Support Services,Growth,12
 Services PMI,2026-04-01,Management of Companies & Support Services,Growth,12
 Services PMI,2026-05-01,Management of Companies & Support Services,Growth,3
 Services PMI,2026-06-01,Management of Companies & Support Services,Contraction,-2
+Services PMI,2026-07-01,Management of Companies & Support Services,Growth,10
+Services PMI,2026-08-01,Management of Companies & Support Services,Contraction,-3
+Services PMI,2026-09-01,Management of Companies & Support Services,Contraction,-1
+Services PMI,2026-10-01,Management of Companies & Support Services,Growth,3
+Services PMI,2026-11-01,Management of Companies & Support Services,Contraction,-2
 Services PMI,2026-01-01,Wholesale Trade,Contraction,-1
 Services PMI,2026-02-01,Wholesale Trade,Growth,9
 Services PMI,2026-03-01,Wholesale Trade,Growth,13
 Services PMI,2026-04-01,Wholesale Trade,Growth,13
 Services PMI,2026-05-01,Wholesale Trade,Growth,17
 Services PMI,2026-06-01,Wholesale Trade,Growth,12
+Services PMI,2026-07-01,Wholesale Trade,Growth,11
+Services PMI,2026-08-01,Wholesale Trade,Growth,9
+Services PMI,2026-09-01,Wholesale Trade,Growth,13
+Services PMI,2026-10-01,Wholesale Trade,Growth,14
+Services PMI,2026-11-01,Wholesale Trade,Growth,15
 Services PMI,2026-01-01,Retail Trade,Growth,8
 Services PMI,2026-02-01,Retail Trade,Contraction,-3
 Services PMI,2026-03-01,Retail Trade,Contraction,-3
 Services PMI,2026-04-01,Retail Trade,Contraction,-1
 Services PMI,2026-05-01,Retail Trade,Growth,6
 Services PMI,2026-06-01,Retail Trade,Growth,8
+Services PMI,2026-07-01,Retail Trade,Growth,13
+Services PMI,2026-08-01,Retail Trade,Growth,6
+Services PMI,2026-09-01,Retail Trade,Growth,9
+Services PMI,2026-10-01,Retail Trade,Growth,12
+Services PMI,2026-11-01,Retail Trade,Growth,3
 Services PMI,2026-01-01,Health Care & Social Assistance,Growth,11
 Services PMI,2026-02-01,Health Care & Social Assistance,Growth,2
 Services PMI,2026-03-01,Health Care & Social Assistance,Neutral,0
 Services PMI,2026-04-01,Health Care & Social Assistance,Growth,2
 Services PMI,2026-05-01,Health Care & Social Assistance,Growth,1
 Services PMI,2026-06-01,Health Care & Social Assistance,Growth,5
+Services PMI,2026-07-01,Health Care & Social Assistance,Contraction,-2
+Services PMI,2026-08-01,Health Care & Social Assistance,Contraction,-1
+Services PMI,2026-09-01,Health Care & Social Assistance,Growth,2
+Services PMI,2026-10-01,Health Care & Social Assistance,Contraction,-1
+Services PMI,2026-11-01,Health Care & Social Assistance,Growth,7
 Services PMI,2026-01-01,Transportation & Warehousing,Contraction,-4
 Services PMI,2026-02-01,Transportation & Warehousing,Contraction,-1
 Services PMI,2026-03-01,Transportation & Warehousing,Growth,9
 Services PMI,2026-04-01,Transportation & Warehousing,Growth,4
 Services PMI,2026-05-01,Transportation & Warehousing,Growth,5
 Services PMI,2026-06-01,Transportation & Warehousing,Growth,11
+Services PMI,2026-07-01,Transportation & Warehousing,Growth,12
+Services PMI,2026-08-01,Transportation & Warehousing,Growth,2
+Services PMI,2026-09-01,Transportation & Warehousing,Growth,5
+Services PMI,2026-10-01,Transportation & Warehousing,Growth,15
+Services PMI,2026-11-01,Transportation & Warehousing,Growth,8
 Services PMI,2026-01-01,Finance & Insurance,Growth,1
 Services PMI,2026-02-01,Finance & Insurance,Growth,8
 Services PMI,2026-03-01,Finance & Insurance,Growth,11
 Services PMI,2026-04-01,Finance & Insurance,Growth,5
 Services PMI,2026-05-01,Finance & Insurance,Growth,4
 Services PMI,2026-06-01,Finance & Insurance,Growth,10
+Services PMI,2026-07-01,Finance & Insurance,Growth,1
+Services PMI,2026-08-01,Finance & Insurance,Contraction,-2
+Services PMI,2026-09-01,Finance & Insurance,Growth,4
+Services PMI,2026-10-01,Finance & Insurance,Growth,10
+Services PMI,2026-11-01,Finance & Insurance,Growth,4
 Services PMI,2026-01-01,Utilities,Growth,10
 Services PMI,2026-02-01,Utilities,Growth,7
 Services PMI,2026-03-01,Utilities,Growth,5
 Services PMI,2026-04-01,Utilities,Growth,6
 Services PMI,2026-05-01,Utilities,Growth,7
 Services PMI,2026-06-01,Utilities,Growth,2
+Services PMI,2026-07-01,Utilities,Growth,5
+Services PMI,2026-08-01,Utilities,Growth,3
+Services PMI,2026-09-01,Utilities,Growth,7
+Services PMI,2026-10-01,Utilities,Growth,5
+Services PMI,2026-11-01,Utilities,Growth,5
 Services PMI,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
 Services PMI,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Growth,11
 Services PMI,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
 Services PMI,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-3
 Services PMI,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Growth,12
 Services PMI,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Services PMI,2026-07-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Services PMI,2026-08-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-5
+Services PMI,2026-09-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Services PMI,2026-10-01,"Agriculture, Forestry, Fishing & Hunting",Growth,6
+Services PMI,2026-11-01,"Agriculture, Forestry, Fishing & Hunting",Growth,10
 Services PMI,2026-01-01,Information,Growth,7
 Services PMI,2026-02-01,Information,Growth,13
 Services PMI,2026-03-01,Information,Growth,1
 Services PMI,2026-04-01,Information,Growth,10
 Services PMI,2026-05-01,Information,Growth,13
 Services PMI,2026-06-01,Information,Growth,4
+Services PMI,2026-07-01,Information,Growth,9
+Services PMI,2026-08-01,Information,Growth,5
+Services PMI,2026-09-01,Information,Growth,6
+Services PMI,2026-10-01,Information,Growth,13
+Services PMI,2026-11-01,Information,Growth,1
 Services PMI,2026-01-01,"Professional, Scientific & Technical Services",Growth,4
 Services PMI,2026-02-01,"Professional, Scientific & Technical Services",Growth,6
 Services PMI,2026-03-01,"Professional, Scientific & Technical Services",Growth,2
 Services PMI,2026-04-01,"Professional, Scientific & Technical Services",Growth,7
 Services PMI,2026-05-01,"Professional, Scientific & Technical Services",Growth,10
 Services PMI,2026-06-01,"Professional, Scientific & Technical Services",Growth,6
+Services PMI,2026-07-01,"Professional, Scientific & Technical Services",Growth,2
+Services PMI,2026-08-01,"Professional, Scientific & Technical Services",Growth,4
+Services PMI,2026-09-01,"Professional, Scientific & Technical Services",Growth,1
+Services PMI,2026-10-01,"Professional, Scientific & Technical Services",Growth,2
+Services PMI,2026-11-01,"Professional, Scientific & Technical Services",Growth,6
 Services PMI,2026-01-01,Mining,Neutral,0
 Services PMI,2026-02-01,Mining,Growth,14
 Services PMI,2026-03-01,Mining,Growth,7
 Services PMI,2026-04-01,Mining,Growth,11
 Services PMI,2026-05-01,Mining,Growth,11
 Services PMI,2026-06-01,Mining,Growth,13
+Services PMI,2026-07-01,Mining,Growth,3
+Services PMI,2026-08-01,Mining,Growth,12
+Services PMI,2026-09-01,Mining,Contraction,-3
+Services PMI,2026-10-01,Mining,Neutral,0
+Services PMI,2026-11-01,Mining,Growth,14
 Services PMI,2026-01-01,Public Administration,Growth,3
 Services PMI,2026-02-01,Public Administration,Growth,3
 Services PMI,2026-03-01,Public Administration,Contraction,-1
 Services PMI,2026-04-01,Public Administration,Growth,1
 Services PMI,2026-05-01,Public Administration,Growth,9
 Services PMI,2026-06-01,Public Administration,Contraction,-1
+Services PMI,2026-07-01,Public Administration,Growth,6
+Services PMI,2026-08-01,Public Administration,Growth,1
+Services PMI,2026-09-01,Public Administration,Growth,10
+Services PMI,2026-10-01,Public Administration,Growth,1
+Services PMI,2026-11-01,Public Administration,Growth,9
 Services PMI,2026-01-01,Construction,Growth,9
 Services PMI,2026-02-01,Construction,Growth,5
 Services PMI,2026-03-01,Construction,Growth,6
 Services PMI,2026-04-01,Construction,Growth,9
 Services PMI,2026-05-01,Construction,Growth,14
 Services PMI,2026-06-01,Construction,Growth,3
+Services PMI,2026-07-01,Construction,Growth,8
+Services PMI,2026-08-01,Construction,Contraction,-4
+Services PMI,2026-09-01,Construction,Contraction,-2
+Services PMI,2026-10-01,Construction,Contraction,-2
+Services PMI,2026-11-01,Construction,Contraction,-3
 Services PMI,2026-01-01,Educational Services,Growth,2
 Services PMI,2026-02-01,Educational Services,Growth,1
 Services PMI,2026-03-01,Educational Services,Growth,8
 Services PMI,2026-04-01,Educational Services,Growth,3
 Services PMI,2026-05-01,Educational Services,Growth,2
 Services PMI,2026-06-01,Educational Services,Contraction,-3
+Services PMI,2026-07-01,Educational Services,Growth,4
+Services PMI,2026-08-01,Educational Services,Growth,7
+Services PMI,2026-09-01,Educational Services,Growth,8
+Services PMI,2026-10-01,Educational Services,Growth,4
+Services PMI,2026-11-01,Educational Services,Growth,2
 Services PMI,2026-01-01,"Real Estate, Rental & Leasing",Growth,5
 Services PMI,2026-02-01,"Real Estate, Rental & Leasing",Growth,12
 Services PMI,2026-03-01,"Real Estate, Rental & Leasing",Growth,3
 Services PMI,2026-04-01,"Real Estate, Rental & Leasing",Contraction,-2
 Services PMI,2026-05-01,"Real Estate, Rental & Leasing",Contraction,-1
 Services PMI,2026-06-01,"Real Estate, Rental & Leasing",Growth,1
+Services PMI,2026-07-01,"Real Estate, Rental & Leasing",Contraction,-1
+Services PMI,2026-08-01,"Real Estate, Rental & Leasing",Growth,11
+Services PMI,2026-09-01,"Real Estate, Rental & Leasing",Growth,12
+Services PMI,2026-10-01,"Real Estate, Rental & Leasing",Growth,8
+Services PMI,2026-11-01,"Real Estate, Rental & Leasing",Growth,12
 Services PMI,2026-01-01,Other Services,Contraction,-5
 Services PMI,2026-02-01,Other Services,Neutral,0
 Services PMI,2026-03-01,Other Services,Growth,4
 Services PMI,2026-04-01,Other Services,Growth,14
 Services PMI,2026-05-01,Other Services,Growth,16
 Services PMI,2026-06-01,Other Services,Growth,7
+Services PMI,2026-07-01,Other Services,Contraction,-3
+Services PMI,2026-08-01,Other Services,Neutral,0
+Services PMI,2026-09-01,Other Services,Growth,11
+Services PMI,2026-10-01,Other Services,Growth,9
+Services PMI,2026-11-01,Other Services,Growth,13
 Services PMI,2026-01-01,Accommodation & Food Services,Growth,6
 Services PMI,2026-02-01,Accommodation & Food Services,Growth,10
 Services PMI,2026-03-01,Accommodation & Food Services,Growth,10
 Services PMI,2026-04-01,Accommodation & Food Services,Growth,8
 Services PMI,2026-05-01,Accommodation & Food Services,Growth,8
 Services PMI,2026-06-01,Accommodation & Food Services,Growth,9
+Services PMI,2026-07-01,Accommodation & Food Services,Growth,7
+Services PMI,2026-08-01,Accommodation & Food Services,Growth,10
+Services PMI,2026-09-01,Accommodation & Food Services,Growth,3
+Services PMI,2026-10-01,Accommodation & Food Services,Growth,7
+Services PMI,2026-11-01,Accommodation & Food Services,Growth,11
 Services PMI,2026-01-01,"Arts, Entertainment & Recreation",Contraction,-2
 Services PMI,2026-02-01,"Arts, Entertainment & Recreation",Contraction,-2
 Services PMI,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
 Services PMI,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
 Services PMI,2026-05-01,"Arts, Entertainment & Recreation",Growth,15
 Services PMI,2026-06-01,"Arts, Entertainment & Recreation",Growth,14
+Services PMI,2026-07-01,"Arts, Entertainment & Recreation",Neutral,0
+Services PMI,2026-08-01,"Arts, Entertainment & Recreation",Growth,8
+Services PMI,2026-09-01,"Arts, Entertainment & Recreation",Neutral,0
+Services PMI,2026-10-01,"Arts, Entertainment & Recreation",Growth,11
+Services PMI,2026-11-01,"Arts, Entertainment & Recreation",Contraction,-1
 Business Activity,2026-01-01,Management of Companies & Support Services,Growth,8
 Business Activity,2026-02-01,Management of Companies & Support Services,Growth,3
 Business Activity,2026-03-01,Management of Companies & Support Services,Growth,8
 Business Activity,2026-04-01,Management of Companies & Support Services,Growth,14
 Business Activity,2026-05-01,Management of Companies & Support Services,Growth,4
 Business Activity,2026-06-01,Management of Companies & Support Services,Contraction,-3
-Business Activity,2026-01-01,Health Care & Social Assistance,Growth,10
-Business Activity,2026-02-01,Health Care & Social Assistance,Growth,1
-Business Activity,2026-03-01,Health Care & Social Assistance,Contraction,-2
-Business Activity,2026-04-01,Health Care & Social Assistance,Growth,3
-Business Activity,2026-05-01,Health Care & Social Assistance,Growth,1
-Business Activity,2026-06-01,Health Care & Social Assistance,Growth,2
-Business Activity,2026-01-01,Transportation & Warehousing,Contraction,-2
-Business Activity,2026-02-01,Transportation & Warehousing,Neutral,0
-Business Activity,2026-03-01,Transportation & Warehousing,Growth,11
-Business Activity,2026-04-01,Transportation & Warehousing,Growth,2
-Business Activity,2026-05-01,Transportation & Warehousing,Growth,7
-Business Activity,2026-06-01,Transportation & Warehousing,Growth,10
-Business Activity,2026-01-01,Information,Growth,7
-Business Activity,2026-02-01,Information,Growth,13
-Business Activity,2026-03-01,Information,Growth,4
-Business Activity,2026-04-01,Information,Growth,10
-Business Activity,2026-05-01,Information,Growth,10
-Business Activity,2026-06-01,Information,Growth,6
-Business Activity,2026-01-01,Retail Trade,Growth,5
-Business Activity,2026-02-01,Retail Trade,Contraction,-1
-Business Activity,2026-03-01,Retail Trade,Contraction,-3
-Business Activity,2026-04-01,Retail Trade,Neutral,0
-Business Activity,2026-05-01,Retail Trade,Contraction,-1
-Business Activity,2026-06-01,Retail Trade,Growth,12
-Business Activity,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Business Activity,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Growth,7
-Business Activity,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Business Activity,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Business Activity,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Growth,12
-Business Activity,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
-Business Activity,2026-01-01,Mining,Neutral,0
-Business Activity,2026-02-01,Mining,Growth,12
-Business Activity,2026-03-01,Mining,Neutral,0
-Business Activity,2026-04-01,Mining,Growth,11
-Business Activity,2026-05-01,Mining,Growth,11
-Business Activity,2026-06-01,Mining,Growth,8
+Business Activity,2026-07-01,Management of Companies & Support Services,Growth,11
+Business Activity,2026-08-01,Management of Companies & Support Services,Contraction,-1
+Business Activity,2026-09-01,Management of Companies & Support Services,Neutral,0
+Business Activity,2026-10-01,Management of Companies & Support Services,Growth,4
+Business Activity,2026-11-01,Management of Companies & Support Services,Growth,4
 Business Activity,2026-01-01,Wholesale Trade,Growth,2
 Business Activity,2026-02-01,Wholesale Trade,Growth,10
 Business Activity,2026-03-01,Wholesale Trade,Growth,10
 Business Activity,2026-04-01,Wholesale Trade,Growth,12
 Business Activity,2026-05-01,Wholesale Trade,Growth,14
 Business Activity,2026-06-01,Wholesale Trade,Growth,9
+Business Activity,2026-07-01,Wholesale Trade,Growth,7
+Business Activity,2026-08-01,Wholesale Trade,Growth,7
+Business Activity,2026-09-01,Wholesale Trade,Growth,6
+Business Activity,2026-10-01,Wholesale Trade,Growth,9
+Business Activity,2026-11-01,Wholesale Trade,Growth,8
+Business Activity,2026-01-01,Retail Trade,Growth,5
+Business Activity,2026-02-01,Retail Trade,Contraction,-1
+Business Activity,2026-03-01,Retail Trade,Contraction,-3
+Business Activity,2026-04-01,Retail Trade,Neutral,0
+Business Activity,2026-05-01,Retail Trade,Contraction,-1
+Business Activity,2026-06-01,Retail Trade,Growth,12
+Business Activity,2026-07-01,Retail Trade,Growth,13
+Business Activity,2026-08-01,Retail Trade,Growth,5
+Business Activity,2026-09-01,Retail Trade,Growth,10
+Business Activity,2026-10-01,Retail Trade,Growth,5
+Business Activity,2026-11-01,Retail Trade,Neutral,0
+Business Activity,2026-01-01,Health Care & Social Assistance,Growth,10
+Business Activity,2026-02-01,Health Care & Social Assistance,Growth,1
+Business Activity,2026-03-01,Health Care & Social Assistance,Contraction,-2
+Business Activity,2026-04-01,Health Care & Social Assistance,Growth,3
+Business Activity,2026-05-01,Health Care & Social Assistance,Growth,1
+Business Activity,2026-06-01,Health Care & Social Assistance,Growth,2
+Business Activity,2026-07-01,Health Care & Social Assistance,Neutral,0
+Business Activity,2026-08-01,Health Care & Social Assistance,Neutral,0
+Business Activity,2026-09-01,Health Care & Social Assistance,Growth,1
+Business Activity,2026-10-01,Health Care & Social Assistance,Neutral,0
+Business Activity,2026-11-01,Health Care & Social Assistance,Growth,7
+Business Activity,2026-01-01,Transportation & Warehousing,Contraction,-2
+Business Activity,2026-02-01,Transportation & Warehousing,Neutral,0
+Business Activity,2026-03-01,Transportation & Warehousing,Growth,11
+Business Activity,2026-04-01,Transportation & Warehousing,Growth,2
+Business Activity,2026-05-01,Transportation & Warehousing,Growth,7
+Business Activity,2026-06-01,Transportation & Warehousing,Growth,10
+Business Activity,2026-07-01,Transportation & Warehousing,Growth,8
+Business Activity,2026-08-01,Transportation & Warehousing,Growth,6
+Business Activity,2026-09-01,Transportation & Warehousing,Growth,8
+Business Activity,2026-10-01,Transportation & Warehousing,Growth,11
+Business Activity,2026-11-01,Transportation & Warehousing,Growth,12
 Business Activity,2026-01-01,Finance & Insurance,Growth,6
 Business Activity,2026-02-01,Finance & Insurance,Growth,9
 Business Activity,2026-03-01,Finance & Insurance,Growth,7
 Business Activity,2026-04-01,Finance & Insurance,Growth,5
 Business Activity,2026-05-01,Finance & Insurance,Growth,6
 Business Activity,2026-06-01,Finance & Insurance,Growth,11
-Business Activity,2026-01-01,"Professional, Scientific & Technical Services",Growth,1
-Business Activity,2026-02-01,"Professional, Scientific & Technical Services",Growth,5
-Business Activity,2026-03-01,"Professional, Scientific & Technical Services",Growth,2
-Business Activity,2026-04-01,"Professional, Scientific & Technical Services",Growth,4
-Business Activity,2026-05-01,"Professional, Scientific & Technical Services",Growth,9
-Business Activity,2026-06-01,"Professional, Scientific & Technical Services",Growth,4
+Business Activity,2026-07-01,Finance & Insurance,Growth,2
+Business Activity,2026-08-01,Finance & Insurance,Growth,2
+Business Activity,2026-09-01,Finance & Insurance,Growth,3
+Business Activity,2026-10-01,Finance & Insurance,Growth,12
+Business Activity,2026-11-01,Finance & Insurance,Growth,6
 Business Activity,2026-01-01,Utilities,Growth,11
 Business Activity,2026-02-01,Utilities,Growth,6
 Business Activity,2026-03-01,Utilities,Growth,3
 Business Activity,2026-04-01,Utilities,Growth,8
 Business Activity,2026-05-01,Utilities,Growth,3
 Business Activity,2026-06-01,Utilities,Growth,3
+Business Activity,2026-07-01,Utilities,Growth,3
+Business Activity,2026-08-01,Utilities,Growth,3
+Business Activity,2026-09-01,Utilities,Growth,5
+Business Activity,2026-10-01,Utilities,Growth,2
+Business Activity,2026-11-01,Utilities,Growth,2
+Business Activity,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Business Activity,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Growth,7
+Business Activity,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Business Activity,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Business Activity,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Growth,12
+Business Activity,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Business Activity,2026-07-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
+Business Activity,2026-08-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Business Activity,2026-09-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
+Business Activity,2026-10-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Business Activity,2026-11-01,"Agriculture, Forestry, Fishing & Hunting",Growth,9
+Business Activity,2026-01-01,Information,Growth,7
+Business Activity,2026-02-01,Information,Growth,13
+Business Activity,2026-03-01,Information,Growth,4
+Business Activity,2026-04-01,Information,Growth,10
+Business Activity,2026-05-01,Information,Growth,10
+Business Activity,2026-06-01,Information,Growth,6
+Business Activity,2026-07-01,Information,Growth,12
+Business Activity,2026-08-01,Information,Growth,8
+Business Activity,2026-09-01,Information,Growth,9
+Business Activity,2026-10-01,Information,Growth,10
+Business Activity,2026-11-01,Information,Neutral,0
+Business Activity,2026-01-01,"Professional, Scientific & Technical Services",Growth,1
+Business Activity,2026-02-01,"Professional, Scientific & Technical Services",Growth,5
+Business Activity,2026-03-01,"Professional, Scientific & Technical Services",Growth,2
+Business Activity,2026-04-01,"Professional, Scientific & Technical Services",Growth,4
+Business Activity,2026-05-01,"Professional, Scientific & Technical Services",Growth,9
+Business Activity,2026-06-01,"Professional, Scientific & Technical Services",Growth,4
+Business Activity,2026-07-01,"Professional, Scientific & Technical Services",Growth,1
+Business Activity,2026-08-01,"Professional, Scientific & Technical Services",Growth,4
+Business Activity,2026-09-01,"Professional, Scientific & Technical Services",Growth,2
+Business Activity,2026-10-01,"Professional, Scientific & Technical Services",Growth,1
+Business Activity,2026-11-01,"Professional, Scientific & Technical Services",Growth,5
+Business Activity,2026-01-01,Mining,Neutral,0
+Business Activity,2026-02-01,Mining,Growth,12
+Business Activity,2026-03-01,Mining,Neutral,0
+Business Activity,2026-04-01,Mining,Growth,11
+Business Activity,2026-05-01,Mining,Growth,11
+Business Activity,2026-06-01,Mining,Growth,8
+Business Activity,2026-07-01,Mining,Growth,9
+Business Activity,2026-08-01,Mining,Growth,12
+Business Activity,2026-09-01,Mining,Neutral,0
+Business Activity,2026-10-01,Mining,Neutral,0
+Business Activity,2026-11-01,Mining,Growth,13
 Business Activity,2026-01-01,Public Administration,Growth,4
 Business Activity,2026-02-01,Public Administration,Neutral,0
 Business Activity,2026-03-01,Public Administration,Contraction,-1
 Business Activity,2026-04-01,Public Administration,Neutral,0
 Business Activity,2026-05-01,Public Administration,Growth,5
 Business Activity,2026-06-01,Public Administration,Contraction,-2
-Business Activity,2026-01-01,"Arts, Entertainment & Recreation",Contraction,-1
-Business Activity,2026-02-01,"Arts, Entertainment & Recreation",Neutral,0
-Business Activity,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
-Business Activity,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
-Business Activity,2026-05-01,"Arts, Entertainment & Recreation",Growth,16
-Business Activity,2026-06-01,"Arts, Entertainment & Recreation",Growth,13
-Business Activity,2026-01-01,Educational Services,Growth,3
-Business Activity,2026-02-01,Educational Services,Growth,2
-Business Activity,2026-03-01,Educational Services,Growth,9
-Business Activity,2026-04-01,Educational Services,Growth,6
-Business Activity,2026-05-01,Educational Services,Growth,2
-Business Activity,2026-06-01,Educational Services,Neutral,0
+Business Activity,2026-07-01,Public Administration,Growth,6
+Business Activity,2026-08-01,Public Administration,Growth,1
+Business Activity,2026-09-01,Public Administration,Growth,11
+Business Activity,2026-10-01,Public Administration,Growth,3
+Business Activity,2026-11-01,Public Administration,Growth,11
 Business Activity,2026-01-01,Construction,Growth,9
 Business Activity,2026-02-01,Construction,Growth,4
 Business Activity,2026-03-01,Construction,Growth,1
 Business Activity,2026-04-01,Construction,Growth,9
 Business Activity,2026-05-01,Construction,Growth,13
 Business Activity,2026-06-01,Construction,Contraction,-1
+Business Activity,2026-07-01,Construction,Growth,5
+Business Activity,2026-08-01,Construction,Contraction,-3
+Business Activity,2026-09-01,Construction,Contraction,-1
+Business Activity,2026-10-01,Construction,Contraction,-2
+Business Activity,2026-11-01,Construction,Contraction,-2
+Business Activity,2026-01-01,Educational Services,Growth,3
+Business Activity,2026-02-01,Educational Services,Growth,2
+Business Activity,2026-03-01,Educational Services,Growth,9
+Business Activity,2026-04-01,Educational Services,Growth,6
+Business Activity,2026-05-01,Educational Services,Growth,2
+Business Activity,2026-06-01,Educational Services,Neutral,0
+Business Activity,2026-07-01,Educational Services,Growth,10
+Business Activity,2026-08-01,Educational Services,Growth,11
+Business Activity,2026-09-01,Educational Services,Growth,4
+Business Activity,2026-10-01,Educational Services,Growth,6
+Business Activity,2026-11-01,Educational Services,Growth,1
 Business Activity,2026-01-01,"Real Estate, Rental & Leasing",Neutral,0
 Business Activity,2026-02-01,"Real Estate, Rental & Leasing",Growth,11
 Business Activity,2026-03-01,"Real Estate, Rental & Leasing",Neutral,0
 Business Activity,2026-04-01,"Real Estate, Rental & Leasing",Growth,1
 Business Activity,2026-05-01,"Real Estate, Rental & Leasing",Neutral,0
 Business Activity,2026-06-01,"Real Estate, Rental & Leasing",Growth,1
-Business Activity,2026-01-01,Accommodation & Food Services,Neutral,0
-Business Activity,2026-02-01,Accommodation & Food Services,Growth,8
-Business Activity,2026-03-01,Accommodation & Food Services,Growth,6
-Business Activity,2026-04-01,Accommodation & Food Services,Growth,7
-Business Activity,2026-05-01,Accommodation & Food Services,Growth,8
-Business Activity,2026-06-01,Accommodation & Food Services,Growth,5
+Business Activity,2026-07-01,"Real Estate, Rental & Leasing",Growth,4
+Business Activity,2026-08-01,"Real Estate, Rental & Leasing",Growth,13
+Business Activity,2026-09-01,"Real Estate, Rental & Leasing",Growth,7
+Business Activity,2026-10-01,"Real Estate, Rental & Leasing",Contraction,-1
+Business Activity,2026-11-01,"Real Estate, Rental & Leasing",Growth,3
 Business Activity,2026-01-01,Other Services,Contraction,-3
 Business Activity,2026-02-01,Other Services,Neutral,0
 Business Activity,2026-03-01,Other Services,Growth,5
 Business Activity,2026-04-01,Other Services,Growth,13
 Business Activity,2026-05-01,Other Services,Growth,15
 Business Activity,2026-06-01,Other Services,Growth,7
+Business Activity,2026-07-01,Other Services,Contraction,-1
+Business Activity,2026-08-01,Other Services,Contraction,-2
+Business Activity,2026-09-01,Other Services,Growth,12
+Business Activity,2026-10-01,Other Services,Growth,7
+Business Activity,2026-11-01,Other Services,Growth,14
+Business Activity,2026-01-01,Accommodation & Food Services,Neutral,0
+Business Activity,2026-02-01,Accommodation & Food Services,Growth,8
+Business Activity,2026-03-01,Accommodation & Food Services,Growth,6
+Business Activity,2026-04-01,Accommodation & Food Services,Growth,7
+Business Activity,2026-05-01,Accommodation & Food Services,Growth,8
+Business Activity,2026-06-01,Accommodation & Food Services,Growth,5
+Business Activity,2026-07-01,Accommodation & Food Services,Neutral,0
+Business Activity,2026-08-01,Accommodation & Food Services,Growth,10
+Business Activity,2026-09-01,Accommodation & Food Services,Contraction,-3
+Business Activity,2026-10-01,Accommodation & Food Services,Growth,8
+Business Activity,2026-11-01,Accommodation & Food Services,Growth,10
+Business Activity,2026-01-01,"Arts, Entertainment & Recreation",Contraction,-1
+Business Activity,2026-02-01,"Arts, Entertainment & Recreation",Neutral,0
+Business Activity,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
+Business Activity,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
+Business Activity,2026-05-01,"Arts, Entertainment & Recreation",Growth,16
+Business Activity,2026-06-01,"Arts, Entertainment & Recreation",Growth,13
+Business Activity,2026-07-01,"Arts, Entertainment & Recreation",Neutral,0
+Business Activity,2026-08-01,"Arts, Entertainment & Recreation",Growth,9
+Business Activity,2026-09-01,"Arts, Entertainment & Recreation",Neutral,0
+Business Activity,2026-10-01,"Arts, Entertainment & Recreation",Growth,13
+Business Activity,2026-11-01,"Arts, Entertainment & Recreation",Contraction,-1
 New Orders,2026-01-01,Management of Companies & Support Services,Contraction,-2
 New Orders,2026-02-01,Management of Companies & Support Services,Growth,2
 New Orders,2026-03-01,Management of Companies & Support Services,Growth,12
 New Orders,2026-04-01,Management of Companies & Support Services,Growth,10
 New Orders,2026-05-01,Management of Companies & Support Services,Growth,7
 New Orders,2026-06-01,Management of Companies & Support Services,Contraction,-3
-New Orders,2026-01-01,Retail Trade,Growth,9
-New Orders,2026-02-01,Retail Trade,Contraction,-2
-New Orders,2026-03-01,Retail Trade,Contraction,-1
-New Orders,2026-04-01,Retail Trade,Neutral,0
-New Orders,2026-05-01,Retail Trade,Growth,5
-New Orders,2026-06-01,Retail Trade,Growth,1
-New Orders,2026-01-01,Health Care & Social Assistance,Growth,10
-New Orders,2026-02-01,Health Care & Social Assistance,Growth,1
-New Orders,2026-03-01,Health Care & Social Assistance,Growth,1
-New Orders,2026-04-01,Health Care & Social Assistance,Contraction,-1
-New Orders,2026-05-01,Health Care & Social Assistance,Contraction,-1
-New Orders,2026-06-01,Health Care & Social Assistance,Neutral,0
-New Orders,2026-01-01,Transportation & Warehousing,Contraction,-3
-New Orders,2026-02-01,Transportation & Warehousing,Neutral,0
-New Orders,2026-03-01,Transportation & Warehousing,Growth,11
-New Orders,2026-04-01,Transportation & Warehousing,Growth,5
-New Orders,2026-05-01,Transportation & Warehousing,Growth,6
-New Orders,2026-06-01,Transportation & Warehousing,Growth,10
+New Orders,2026-07-01,Management of Companies & Support Services,Growth,13
+New Orders,2026-08-01,Management of Companies & Support Services,Growth,5
+New Orders,2026-09-01,Management of Companies & Support Services,Growth,5
+New Orders,2026-10-01,Management of Companies & Support Services,Growth,6
+New Orders,2026-11-01,Management of Companies & Support Services,Growth,1
 New Orders,2026-01-01,Wholesale Trade,Contraction,-1
 New Orders,2026-02-01,Wholesale Trade,Growth,11
 New Orders,2026-03-01,Wholesale Trade,Growth,13
 New Orders,2026-04-01,Wholesale Trade,Growth,11
 New Orders,2026-05-01,Wholesale Trade,Growth,13
 New Orders,2026-06-01,Wholesale Trade,Growth,9
+New Orders,2026-07-01,Wholesale Trade,Growth,6
+New Orders,2026-08-01,Wholesale Trade,Growth,10
+New Orders,2026-09-01,Wholesale Trade,Growth,12
+New Orders,2026-10-01,Wholesale Trade,Growth,12
+New Orders,2026-11-01,Wholesale Trade,Growth,12
+New Orders,2026-01-01,Retail Trade,Growth,9
+New Orders,2026-02-01,Retail Trade,Contraction,-2
+New Orders,2026-03-01,Retail Trade,Contraction,-1
+New Orders,2026-04-01,Retail Trade,Neutral,0
+New Orders,2026-05-01,Retail Trade,Growth,5
+New Orders,2026-06-01,Retail Trade,Growth,1
+New Orders,2026-07-01,Retail Trade,Growth,11
+New Orders,2026-08-01,Retail Trade,Growth,8
+New Orders,2026-09-01,Retail Trade,Growth,11
+New Orders,2026-10-01,Retail Trade,Growth,7
+New Orders,2026-11-01,Retail Trade,Growth,7
+New Orders,2026-01-01,Health Care & Social Assistance,Growth,10
+New Orders,2026-02-01,Health Care & Social Assistance,Growth,1
+New Orders,2026-03-01,Health Care & Social Assistance,Growth,1
+New Orders,2026-04-01,Health Care & Social Assistance,Contraction,-1
+New Orders,2026-05-01,Health Care & Social Assistance,Contraction,-1
+New Orders,2026-06-01,Health Care & Social Assistance,Neutral,0
+New Orders,2026-07-01,Health Care & Social Assistance,Contraction,-1
+New Orders,2026-08-01,Health Care & Social Assistance,Growth,2
+New Orders,2026-09-01,Health Care & Social Assistance,Growth,7
+New Orders,2026-10-01,Health Care & Social Assistance,Growth,3
+New Orders,2026-11-01,Health Care & Social Assistance,Growth,11
+New Orders,2026-01-01,Transportation & Warehousing,Contraction,-3
+New Orders,2026-02-01,Transportation & Warehousing,Neutral,0
+New Orders,2026-03-01,Transportation & Warehousing,Growth,11
+New Orders,2026-04-01,Transportation & Warehousing,Growth,5
+New Orders,2026-05-01,Transportation & Warehousing,Growth,6
+New Orders,2026-06-01,Transportation & Warehousing,Growth,10
+New Orders,2026-07-01,Transportation & Warehousing,Growth,12
+New Orders,2026-08-01,Transportation & Warehousing,Growth,1
+New Orders,2026-09-01,Transportation & Warehousing,Growth,2
+New Orders,2026-10-01,Transportation & Warehousing,Growth,15
+New Orders,2026-11-01,Transportation & Warehousing,Growth,5
 New Orders,2026-01-01,Finance & Insurance,Growth,2
 New Orders,2026-02-01,Finance & Insurance,Growth,10
 New Orders,2026-03-01,Finance & Insurance,Growth,10
 New Orders,2026-04-01,Finance & Insurance,Growth,3
 New Orders,2026-05-01,Finance & Insurance,Growth,2
 New Orders,2026-06-01,Finance & Insurance,Growth,8
-New Orders,2026-01-01,Information,Growth,4
-New Orders,2026-02-01,Information,Growth,14
-New Orders,2026-03-01,Information,Growth,5
-New Orders,2026-04-01,Information,Growth,9
-New Orders,2026-05-01,Information,Growth,8
-New Orders,2026-06-01,Information,Growth,3
-New Orders,2026-01-01,Construction,Growth,6
-New Orders,2026-02-01,Construction,Growth,12
-New Orders,2026-03-01,Construction,Growth,3
-New Orders,2026-04-01,Construction,Growth,7
-New Orders,2026-05-01,Construction,Contraction,-2
-New Orders,2026-06-01,Construction,Contraction,-2
-New Orders,2026-01-01,Public Administration,Growth,5
-New Orders,2026-02-01,Public Administration,Growth,4
-New Orders,2026-03-01,Public Administration,Growth,2
-New Orders,2026-04-01,Public Administration,Growth,1
-New Orders,2026-05-01,Public Administration,Growth,10
-New Orders,2026-06-01,Public Administration,Neutral,0
-New Orders,2026-01-01,"Professional, Scientific & Technical Services",Growth,1
-New Orders,2026-02-01,"Professional, Scientific & Technical Services",Growth,5
-New Orders,2026-03-01,"Professional, Scientific & Technical Services",Growth,6
-New Orders,2026-04-01,"Professional, Scientific & Technical Services",Growth,6
-New Orders,2026-05-01,"Professional, Scientific & Technical Services",Growth,4
-New Orders,2026-06-01,"Professional, Scientific & Technical Services",Growth,4
-New Orders,2026-01-01,Mining,Neutral,0
-New Orders,2026-02-01,Mining,Growth,15
-New Orders,2026-03-01,Mining,Neutral,0
-New Orders,2026-04-01,Mining,Growth,12
-New Orders,2026-05-01,Mining,Neutral,0
-New Orders,2026-06-01,Mining,Growth,12
+New Orders,2026-07-01,Finance & Insurance,Growth,5
+New Orders,2026-08-01,Finance & Insurance,Growth,3
+New Orders,2026-09-01,Finance & Insurance,Growth,4
+New Orders,2026-10-01,Finance & Insurance,Growth,11
+New Orders,2026-11-01,Finance & Insurance,Growth,10
 New Orders,2026-01-01,Utilities,Growth,8
 New Orders,2026-02-01,Utilities,Growth,6
 New Orders,2026-03-01,Utilities,Growth,4
 New Orders,2026-04-01,Utilities,Growth,4
 New Orders,2026-05-01,Utilities,Growth,1
 New Orders,2026-06-01,Utilities,Growth,2
-New Orders,2026-01-01,Educational Services,Growth,3
-New Orders,2026-02-01,Educational Services,Growth,3
-New Orders,2026-03-01,Educational Services,Growth,9
-New Orders,2026-04-01,Educational Services,Growth,2
-New Orders,2026-05-01,Educational Services,Growth,3
-New Orders,2026-06-01,Educational Services,Contraction,-1
-New Orders,2026-01-01,Other Services,Contraction,-6
-New Orders,2026-02-01,Other Services,Growth,7
-New Orders,2026-03-01,Other Services,Growth,7
-New Orders,2026-04-01,Other Services,Growth,13
-New Orders,2026-05-01,Other Services,Growth,14
-New Orders,2026-06-01,Other Services,Growth,7
-New Orders,2026-01-01,Accommodation & Food Services,Neutral,0
-New Orders,2026-02-01,Accommodation & Food Services,Growth,9
-New Orders,2026-03-01,Accommodation & Food Services,Growth,8
-New Orders,2026-04-01,Accommodation & Food Services,Growth,8
-New Orders,2026-05-01,Accommodation & Food Services,Growth,12
-New Orders,2026-06-01,Accommodation & Food Services,Growth,5
+New Orders,2026-07-01,Utilities,Growth,1
+New Orders,2026-08-01,Utilities,Neutral,0
+New Orders,2026-09-01,Utilities,Growth,8
+New Orders,2026-10-01,Utilities,Growth,1
+New Orders,2026-11-01,Utilities,Growth,4
 New Orders,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Growth,7
 New Orders,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Growth,8
 New Orders,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
 New Orders,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
 New Orders,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Growth,9
 New Orders,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+New Orders,2026-07-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-3
+New Orders,2026-08-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+New Orders,2026-09-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+New Orders,2026-10-01,"Agriculture, Forestry, Fishing & Hunting",Growth,9
+New Orders,2026-11-01,"Agriculture, Forestry, Fishing & Hunting",Growth,8
+New Orders,2026-01-01,Information,Growth,4
+New Orders,2026-02-01,Information,Growth,14
+New Orders,2026-03-01,Information,Growth,5
+New Orders,2026-04-01,Information,Growth,9
+New Orders,2026-05-01,Information,Growth,8
+New Orders,2026-06-01,Information,Growth,3
+New Orders,2026-07-01,Information,Growth,8
+New Orders,2026-08-01,Information,Growth,4
+New Orders,2026-09-01,Information,Growth,3
+New Orders,2026-10-01,Information,Growth,10
+New Orders,2026-11-01,Information,Contraction,-2
+New Orders,2026-01-01,"Professional, Scientific & Technical Services",Growth,1
+New Orders,2026-02-01,"Professional, Scientific & Technical Services",Growth,5
+New Orders,2026-03-01,"Professional, Scientific & Technical Services",Growth,6
+New Orders,2026-04-01,"Professional, Scientific & Technical Services",Growth,6
+New Orders,2026-05-01,"Professional, Scientific & Technical Services",Growth,4
+New Orders,2026-06-01,"Professional, Scientific & Technical Services",Growth,4
+New Orders,2026-07-01,"Professional, Scientific & Technical Services",Growth,4
+New Orders,2026-08-01,"Professional, Scientific & Technical Services",Growth,6
+New Orders,2026-09-01,"Professional, Scientific & Technical Services",Growth,1
+New Orders,2026-10-01,"Professional, Scientific & Technical Services",Growth,4
+New Orders,2026-11-01,"Professional, Scientific & Technical Services",Growth,2
+New Orders,2026-01-01,Mining,Neutral,0
+New Orders,2026-02-01,Mining,Growth,15
+New Orders,2026-03-01,Mining,Neutral,0
+New Orders,2026-04-01,Mining,Growth,12
+New Orders,2026-05-01,Mining,Neutral,0
+New Orders,2026-06-01,Mining,Growth,12
+New Orders,2026-07-01,Mining,Growth,10
+New Orders,2026-08-01,Mining,Growth,13
+New Orders,2026-09-01,Mining,Neutral,0
+New Orders,2026-10-01,Mining,Neutral,0
+New Orders,2026-11-01,Mining,Growth,14
+New Orders,2026-01-01,Public Administration,Growth,5
+New Orders,2026-02-01,Public Administration,Growth,4
+New Orders,2026-03-01,Public Administration,Growth,2
+New Orders,2026-04-01,Public Administration,Growth,1
+New Orders,2026-05-01,Public Administration,Growth,10
+New Orders,2026-06-01,Public Administration,Neutral,0
+New Orders,2026-07-01,Public Administration,Growth,3
+New Orders,2026-08-01,Public Administration,Neutral,0
+New Orders,2026-09-01,Public Administration,Growth,10
+New Orders,2026-10-01,Public Administration,Growth,5
+New Orders,2026-11-01,Public Administration,Growth,6
+New Orders,2026-01-01,Construction,Growth,6
+New Orders,2026-02-01,Construction,Growth,12
+New Orders,2026-03-01,Construction,Growth,3
+New Orders,2026-04-01,Construction,Growth,7
+New Orders,2026-05-01,Construction,Contraction,-2
+New Orders,2026-06-01,Construction,Contraction,-2
+New Orders,2026-07-01,Construction,Growth,2
+New Orders,2026-08-01,Construction,Contraction,-1
+New Orders,2026-09-01,Construction,Contraction,-1
+New Orders,2026-10-01,Construction,Contraction,-1
+New Orders,2026-11-01,Construction,Contraction,-3
+New Orders,2026-01-01,Educational Services,Growth,3
+New Orders,2026-02-01,Educational Services,Growth,3
+New Orders,2026-03-01,Educational Services,Growth,9
+New Orders,2026-04-01,Educational Services,Growth,2
+New Orders,2026-05-01,Educational Services,Growth,3
+New Orders,2026-06-01,Educational Services,Contraction,-1
+New Orders,2026-07-01,Educational Services,Growth,7
+New Orders,2026-08-01,Educational Services,Growth,12
+New Orders,2026-09-01,Educational Services,Growth,6
+New Orders,2026-10-01,Educational Services,Growth,2
+New Orders,2026-11-01,Educational Services,Growth,3
 New Orders,2026-01-01,"Real Estate, Rental & Leasing",Contraction,-4
 New Orders,2026-02-01,"Real Estate, Rental & Leasing",Growth,13
 New Orders,2026-03-01,"Real Estate, Rental & Leasing",Growth,14
 New Orders,2026-04-01,"Real Estate, Rental & Leasing",Contraction,-2
 New Orders,2026-05-01,"Real Estate, Rental & Leasing",Neutral,0
 New Orders,2026-06-01,"Real Estate, Rental & Leasing",Growth,6
+New Orders,2026-07-01,"Real Estate, Rental & Leasing",Contraction,-2
+New Orders,2026-08-01,"Real Estate, Rental & Leasing",Growth,14
+New Orders,2026-09-01,"Real Estate, Rental & Leasing",Growth,13
+New Orders,2026-10-01,"Real Estate, Rental & Leasing",Growth,8
+New Orders,2026-11-01,"Real Estate, Rental & Leasing",Growth,13
+New Orders,2026-01-01,Other Services,Contraction,-6
+New Orders,2026-02-01,Other Services,Growth,7
+New Orders,2026-03-01,Other Services,Growth,7
+New Orders,2026-04-01,Other Services,Growth,13
+New Orders,2026-05-01,Other Services,Growth,14
+New Orders,2026-06-01,Other Services,Growth,7
+New Orders,2026-07-01,Other Services,Neutral,0
+New Orders,2026-08-01,Other Services,Growth,9
+New Orders,2026-09-01,Other Services,Growth,9
+New Orders,2026-10-01,Other Services,Growth,14
+New Orders,2026-11-01,Other Services,Growth,15
+New Orders,2026-01-01,Accommodation & Food Services,Neutral,0
+New Orders,2026-02-01,Accommodation & Food Services,Growth,9
+New Orders,2026-03-01,Accommodation & Food Services,Growth,8
+New Orders,2026-04-01,Accommodation & Food Services,Growth,8
+New Orders,2026-05-01,Accommodation & Food Services,Growth,12
+New Orders,2026-06-01,Accommodation & Food Services,Growth,5
+New Orders,2026-07-01,Accommodation & Food Services,Growth,9
+New Orders,2026-08-01,Accommodation & Food Services,Growth,7
+New Orders,2026-09-01,Accommodation & Food Services,Neutral,0
+New Orders,2026-10-01,Accommodation & Food Services,Neutral,0
+New Orders,2026-11-01,Accommodation & Food Services,Growth,9
 New Orders,2026-01-01,"Arts, Entertainment & Recreation",Contraction,-5
 New Orders,2026-02-01,"Arts, Entertainment & Recreation",Contraction,-1
 New Orders,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
 New Orders,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
 New Orders,2026-05-01,"Arts, Entertainment & Recreation",Growth,11
 New Orders,2026-06-01,"Arts, Entertainment & Recreation",Growth,11
+New Orders,2026-07-01,"Arts, Entertainment & Recreation",Neutral,0
+New Orders,2026-08-01,"Arts, Entertainment & Recreation",Growth,11
+New Orders,2026-09-01,"Arts, Entertainment & Recreation",Neutral,0
+New Orders,2026-10-01,"Arts, Entertainment & Recreation",Growth,13
+New Orders,2026-11-01,"Arts, Entertainment & Recreation",Contraction,-1
 Employment,2026-01-01,Management of Companies & Support Services,Contraction,-7
 Employment,2026-02-01,Management of Companies & Support Services,Neutral,0
 Employment,2026-03-01,Management of Companies & Support Services,Growth,4
 Employment,2026-04-01,Management of Companies & Support Services,Neutral,0
 Employment,2026-05-01,Management of Companies & Support Services,Contraction,-9
 Employment,2026-06-01,Management of Companies & Support Services,Neutral,0
+Employment,2026-07-01,Management of Companies & Support Services,Contraction,-2
+Employment,2026-08-01,Management of Companies & Support Services,Contraction,-6
+Employment,2026-09-01,Management of Companies & Support Services,Contraction,-8
+Employment,2026-10-01,Management of Companies & Support Services,Contraction,-7
+Employment,2026-11-01,Management of Companies & Support Services,Contraction,-5
 Employment,2026-01-01,Wholesale Trade,Contraction,-1
 Employment,2026-02-01,Wholesale Trade,Growth,5
 Employment,2026-03-01,Wholesale Trade,Growth,5
 Employment,2026-04-01,Wholesale Trade,Growth,6
 Employment,2026-05-01,Wholesale Trade,Growth,4
 Employment,2026-06-01,Wholesale Trade,Growth,4
-Employment,2026-01-01,Utilities,Neutral,0
-Employment,2026-02-01,Utilities,Growth,3
-Employment,2026-03-01,Utilities,Growth,2
-Employment,2026-04-01,Utilities,Growth,4
-Employment,2026-05-01,Utilities,Growth,3
-Employment,2026-06-01,Utilities,Contraction,-1
-Employment,2026-01-01,Finance & Insurance,Contraction,-5
-Employment,2026-02-01,Finance & Insurance,Neutral,0
-Employment,2026-03-01,Finance & Insurance,Growth,3
-Employment,2026-04-01,Finance & Insurance,Growth,1
-Employment,2026-05-01,Finance & Insurance,Contraction,-1
-Employment,2026-06-01,Finance & Insurance,Growth,5
+Employment,2026-07-01,Wholesale Trade,Growth,3
+Employment,2026-08-01,Wholesale Trade,Growth,4
+Employment,2026-09-01,Wholesale Trade,Growth,6
+Employment,2026-10-01,Wholesale Trade,Growth,1
+Employment,2026-11-01,Wholesale Trade,Growth,7
 Employment,2026-01-01,Retail Trade,Growth,2
 Employment,2026-02-01,Retail Trade,Contraction,-5
 Employment,2026-03-01,Retail Trade,Contraction,-2
 Employment,2026-04-01,Retail Trade,Contraction,-3
 Employment,2026-05-01,Retail Trade,Growth,5
 Employment,2026-06-01,Retail Trade,Growth,9
-Employment,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Employment,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Employment,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
-Employment,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Employment,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-8
-Employment,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-5
-Employment,2026-01-01,Public Administration,Contraction,-4
-Employment,2026-02-01,Public Administration,Growth,1
-Employment,2026-03-01,Public Administration,Contraction,-1
-Employment,2026-04-01,Public Administration,Contraction,-5
-Employment,2026-05-01,Public Administration,Contraction,-3
-Employment,2026-06-01,Public Administration,Contraction,-2
-Employment,2026-01-01,Educational Services,Contraction,-2
-Employment,2026-02-01,Educational Services,Contraction,-2
-Employment,2026-03-01,Educational Services,Neutral,0
-Employment,2026-04-01,Educational Services,Contraction,-1
-Employment,2026-05-01,Educational Services,Contraction,-5
-Employment,2026-06-01,Educational Services,Contraction,-3
+Employment,2026-07-01,Retail Trade,Growth,5
+Employment,2026-08-01,Retail Trade,Growth,2
+Employment,2026-09-01,Retail Trade,Growth,2
+Employment,2026-10-01,Retail Trade,Growth,5
+Employment,2026-11-01,Retail Trade,Growth,4
 Employment,2026-01-01,Health Care & Social Assistance,Growth,3
 Employment,2026-02-01,Health Care & Social Assistance,Contraction,-1
 Employment,2026-03-01,Health Care & Social Assistance,Neutral,0
 Employment,2026-04-01,Health Care & Social Assistance,Neutral,0
 Employment,2026-05-01,Health Care & Social Assistance,Contraction,-2
 Employment,2026-06-01,Health Care & Social Assistance,Growth,2
-Employment,2026-01-01,Construction,Growth,5
-Employment,2026-02-01,Construction,Neutral,0
-Employment,2026-03-01,Construction,Growth,1
-Employment,2026-04-01,Construction,Growth,8
-Employment,2026-05-01,Construction,Growth,6
-Employment,2026-06-01,Construction,Growth,8
-Employment,2026-01-01,Information,Contraction,-3
-Employment,2026-02-01,Information,Growth,2
-Employment,2026-03-01,Information,Contraction,-5
-Employment,2026-04-01,Information,Contraction,-2
-Employment,2026-05-01,Information,Growth,2
-Employment,2026-06-01,Information,Contraction,-4
-Employment,2026-01-01,Other Services,Contraction,-8
-Employment,2026-02-01,Other Services,Contraction,-3
-Employment,2026-03-01,Other Services,Neutral,0
-Employment,2026-04-01,Other Services,Growth,7
-Employment,2026-05-01,Other Services,Contraction,-7
-Employment,2026-06-01,Other Services,Neutral,0
+Employment,2026-07-01,Health Care & Social Assistance,Contraction,-5
+Employment,2026-08-01,Health Care & Social Assistance,Contraction,-3
+Employment,2026-09-01,Health Care & Social Assistance,Contraction,-5
+Employment,2026-10-01,Health Care & Social Assistance,Contraction,-6
+Employment,2026-11-01,Health Care & Social Assistance,Contraction,-2
 Employment,2026-01-01,Transportation & Warehousing,Contraction,-6
 Employment,2026-02-01,Transportation & Warehousing,Contraction,-4
 Employment,2026-03-01,Transportation & Warehousing,Contraction,-3
 Employment,2026-04-01,Transportation & Warehousing,Growth,5
 Employment,2026-05-01,Transportation & Warehousing,Contraction,-4
 Employment,2026-06-01,Transportation & Warehousing,Growth,3
+Employment,2026-07-01,Transportation & Warehousing,Growth,4
+Employment,2026-08-01,Transportation & Warehousing,Growth,3
+Employment,2026-09-01,Transportation & Warehousing,Growth,3
+Employment,2026-10-01,Transportation & Warehousing,Growth,6
+Employment,2026-11-01,Transportation & Warehousing,Growth,6
+Employment,2026-01-01,Finance & Insurance,Contraction,-5
+Employment,2026-02-01,Finance & Insurance,Neutral,0
+Employment,2026-03-01,Finance & Insurance,Growth,3
+Employment,2026-04-01,Finance & Insurance,Growth,1
+Employment,2026-05-01,Finance & Insurance,Contraction,-1
+Employment,2026-06-01,Finance & Insurance,Growth,5
+Employment,2026-07-01,Finance & Insurance,Contraction,-7
+Employment,2026-08-01,Finance & Insurance,Contraction,-7
+Employment,2026-09-01,Finance & Insurance,Contraction,-2
+Employment,2026-10-01,Finance & Insurance,Neutral,0
+Employment,2026-11-01,Finance & Insurance,Contraction,-3
+Employment,2026-01-01,Utilities,Neutral,0
+Employment,2026-02-01,Utilities,Growth,3
+Employment,2026-03-01,Utilities,Growth,2
+Employment,2026-04-01,Utilities,Growth,4
+Employment,2026-05-01,Utilities,Growth,3
+Employment,2026-06-01,Utilities,Contraction,-1
+Employment,2026-07-01,Utilities,Growth,7
+Employment,2026-08-01,Utilities,Growth,6
+Employment,2026-09-01,Utilities,Contraction,-3
+Employment,2026-10-01,Utilities,Growth,2
+Employment,2026-11-01,Utilities,Neutral,0
+Employment,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Employment,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Employment,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Employment,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Employment,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-8
+Employment,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-5
+Employment,2026-07-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Employment,2026-08-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-8
+Employment,2026-09-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-6
+Employment,2026-10-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Employment,2026-11-01,"Agriculture, Forestry, Fishing & Hunting",Growth,8
+Employment,2026-01-01,Information,Contraction,-3
+Employment,2026-02-01,Information,Growth,2
+Employment,2026-03-01,Information,Contraction,-5
+Employment,2026-04-01,Information,Contraction,-2
+Employment,2026-05-01,Information,Growth,2
+Employment,2026-06-01,Information,Contraction,-4
+Employment,2026-07-01,Information,Growth,2
+Employment,2026-08-01,Information,Contraction,-2
+Employment,2026-09-01,Information,Neutral,0
+Employment,2026-10-01,Information,Neutral,0
+Employment,2026-11-01,Information,Growth,1
 Employment,2026-01-01,"Professional, Scientific & Technical Services",Growth,1
 Employment,2026-02-01,"Professional, Scientific & Technical Services",Growth,4
 Employment,2026-03-01,"Professional, Scientific & Technical Services",Neutral,0
 Employment,2026-04-01,"Professional, Scientific & Technical Services",Growth,3
 Employment,2026-05-01,"Professional, Scientific & Technical Services",Growth,1
 Employment,2026-06-01,"Professional, Scientific & Technical Services",Growth,7
-Employment,2026-01-01,Accommodation & Food Services,Growth,4
-Employment,2026-02-01,Accommodation & Food Services,Growth,6
-Employment,2026-03-01,Accommodation & Food Services,Neutral,0
-Employment,2026-04-01,Accommodation & Food Services,Growth,2
-Employment,2026-05-01,Accommodation & Food Services,Contraction,-6
-Employment,2026-06-01,Accommodation & Food Services,Growth,6
+Employment,2026-07-01,"Professional, Scientific & Technical Services",Contraction,-1
+Employment,2026-08-01,"Professional, Scientific & Technical Services",Neutral,0
+Employment,2026-09-01,"Professional, Scientific & Technical Services",Growth,1
+Employment,2026-10-01,"Professional, Scientific & Technical Services",Neutral,0
+Employment,2026-11-01,"Professional, Scientific & Technical Services",Growth,2
 Employment,2026-01-01,Mining,Neutral,0
 Employment,2026-02-01,Mining,Growth,7
 Employment,2026-03-01,Mining,Neutral,0
 Employment,2026-04-01,Mining,Contraction,-6
 Employment,2026-05-01,Mining,Neutral,0
 Employment,2026-06-01,Mining,Neutral,0
+Employment,2026-07-01,Mining,Contraction,-8
+Employment,2026-08-01,Mining,Growth,5
+Employment,2026-09-01,Mining,Contraction,-7
+Employment,2026-10-01,Mining,Contraction,-4
+Employment,2026-11-01,Mining,Neutral,0
+Employment,2026-01-01,Public Administration,Contraction,-4
+Employment,2026-02-01,Public Administration,Growth,1
+Employment,2026-03-01,Public Administration,Contraction,-1
+Employment,2026-04-01,Public Administration,Contraction,-5
+Employment,2026-05-01,Public Administration,Contraction,-3
+Employment,2026-06-01,Public Administration,Contraction,-2
+Employment,2026-07-01,Public Administration,Growth,1
+Employment,2026-08-01,Public Administration,Neutral,0
+Employment,2026-09-01,Public Administration,Contraction,-1
+Employment,2026-10-01,Public Administration,Contraction,-1
+Employment,2026-11-01,Public Administration,Growth,5
+Employment,2026-01-01,Construction,Growth,5
+Employment,2026-02-01,Construction,Neutral,0
+Employment,2026-03-01,Construction,Growth,1
+Employment,2026-04-01,Construction,Growth,8
+Employment,2026-05-01,Construction,Growth,6
+Employment,2026-06-01,Construction,Growth,8
+Employment,2026-07-01,Construction,Growth,6
+Employment,2026-08-01,Construction,Growth,1
+Employment,2026-09-01,Construction,Contraction,-4
+Employment,2026-10-01,Construction,Contraction,-3
+Employment,2026-11-01,Construction,Neutral,0
+Employment,2026-01-01,Educational Services,Contraction,-2
+Employment,2026-02-01,Educational Services,Contraction,-2
+Employment,2026-03-01,Educational Services,Neutral,0
+Employment,2026-04-01,Educational Services,Contraction,-1
+Employment,2026-05-01,Educational Services,Contraction,-5
+Employment,2026-06-01,Educational Services,Contraction,-3
+Employment,2026-07-01,Educational Services,Contraction,-3
+Employment,2026-08-01,Educational Services,Contraction,-1
+Employment,2026-09-01,Educational Services,Growth,5
+Employment,2026-10-01,Educational Services,Contraction,-2
+Employment,2026-11-01,Educational Services,Growth,3
 Employment,2026-01-01,"Real Estate, Rental & Leasing",Neutral,0
 Employment,2026-02-01,"Real Estate, Rental & Leasing",Neutral,0
 Employment,2026-03-01,"Real Estate, Rental & Leasing",Contraction,-6
 Employment,2026-04-01,"Real Estate, Rental & Leasing",Contraction,-4
 Employment,2026-05-01,"Real Estate, Rental & Leasing",Contraction,-10
 Employment,2026-06-01,"Real Estate, Rental & Leasing",Growth,1
+Employment,2026-07-01,"Real Estate, Rental & Leasing",Contraction,-4
+Employment,2026-08-01,"Real Estate, Rental & Leasing",Contraction,-5
+Employment,2026-09-01,"Real Estate, Rental & Leasing",Growth,4
+Employment,2026-10-01,"Real Estate, Rental & Leasing",Growth,4
+Employment,2026-11-01,"Real Estate, Rental & Leasing",Contraction,-4
+Employment,2026-01-01,Other Services,Contraction,-8
+Employment,2026-02-01,Other Services,Contraction,-3
+Employment,2026-03-01,Other Services,Neutral,0
+Employment,2026-04-01,Other Services,Growth,7
+Employment,2026-05-01,Other Services,Contraction,-7
+Employment,2026-06-01,Other Services,Neutral,0
+Employment,2026-07-01,Other Services,Contraction,-6
+Employment,2026-08-01,Other Services,Contraction,-4
+Employment,2026-09-01,Other Services,Neutral,0
+Employment,2026-10-01,Other Services,Contraction,-5
+Employment,2026-11-01,Other Services,Contraction,-6
+Employment,2026-01-01,Accommodation & Food Services,Growth,4
+Employment,2026-02-01,Accommodation & Food Services,Growth,6
+Employment,2026-03-01,Accommodation & Food Services,Neutral,0
+Employment,2026-04-01,Accommodation & Food Services,Growth,2
+Employment,2026-05-01,Accommodation & Food Services,Contraction,-6
+Employment,2026-06-01,Accommodation & Food Services,Growth,6
+Employment,2026-07-01,Accommodation & Food Services,Neutral,0
+Employment,2026-08-01,Accommodation & Food Services,Growth,7
+Employment,2026-09-01,Accommodation & Food Services,Growth,7
+Employment,2026-10-01,Accommodation & Food Services,Growth,3
+Employment,2026-11-01,Accommodation & Food Services,Growth,9
 Employment,2026-01-01,"Arts, Entertainment & Recreation",Neutral,0
 Employment,2026-02-01,"Arts, Entertainment & Recreation",Neutral,0
 Employment,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
 Employment,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
 Employment,2026-05-01,"Arts, Entertainment & Recreation",Neutral,0
 Employment,2026-06-01,"Arts, Entertainment & Recreation",Neutral,0
-Deliveries,2026-01-01,Wholesale Trade,Contraction,-2
-Deliveries,2026-02-01,Wholesale Trade,Neutral,0
-Deliveries,2026-03-01,Wholesale Trade,Growth,9
-Deliveries,2026-04-01,Wholesale Trade,Growth,6
-Deliveries,2026-05-01,Wholesale Trade,Growth,10
-Deliveries,2026-06-01,Wholesale Trade,Growth,12
-Deliveries,2026-01-01,"Real Estate, Rental & Leasing",Growth,6
-Deliveries,2026-02-01,"Real Estate, Rental & Leasing",Growth,6
-Deliveries,2026-03-01,"Real Estate, Rental & Leasing",Growth,6
-Deliveries,2026-04-01,"Real Estate, Rental & Leasing",Growth,4
-Deliveries,2026-05-01,"Real Estate, Rental & Leasing",Growth,11
-Deliveries,2026-06-01,"Real Estate, Rental & Leasing",Contraction,-2
-Deliveries,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-3
-Deliveries,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Growth,9
-Deliveries,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Deliveries,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-1
-Deliveries,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Growth,14
-Deliveries,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Growth,14
+Employment,2026-07-01,"Arts, Entertainment & Recreation",Neutral,0
+Employment,2026-08-01,"Arts, Entertainment & Recreation",Neutral,0
+Employment,2026-09-01,"Arts, Entertainment & Recreation",Neutral,0
+Employment,2026-10-01,"Arts, Entertainment & Recreation",Neutral,0
+Employment,2026-11-01,"Arts, Entertainment & Recreation",Contraction,-1
 Deliveries,2026-01-01,Management of Companies & Support Services,Neutral,0
 Deliveries,2026-02-01,Management of Companies & Support Services,Growth,4
 Deliveries,2026-03-01,Management of Companies & Support Services,Neutral,0
 Deliveries,2026-04-01,Management of Companies & Support Services,Neutral,0
 Deliveries,2026-05-01,Management of Companies & Support Services,Growth,7
 Deliveries,2026-06-01,Management of Companies & Support Services,Growth,6
+Deliveries,2026-07-01,Management of Companies & Support Services,Neutral,0
+Deliveries,2026-08-01,Management of Companies & Support Services,Neutral,0
+Deliveries,2026-09-01,Management of Companies & Support Services,Growth,7
+Deliveries,2026-10-01,Management of Companies & Support Services,Growth,14
+Deliveries,2026-11-01,Management of Companies & Support Services,Neutral,0
+Deliveries,2026-01-01,Wholesale Trade,Contraction,-2
+Deliveries,2026-02-01,Wholesale Trade,Neutral,0
+Deliveries,2026-03-01,Wholesale Trade,Growth,9
+Deliveries,2026-04-01,Wholesale Trade,Growth,6
+Deliveries,2026-05-01,Wholesale Trade,Growth,10
+Deliveries,2026-06-01,Wholesale Trade,Growth,12
+Deliveries,2026-07-01,Wholesale Trade,Growth,8
+Deliveries,2026-08-01,Wholesale Trade,Growth,1
+Deliveries,2026-09-01,Wholesale Trade,Growth,5
+Deliveries,2026-10-01,Wholesale Trade,Growth,13
+Deliveries,2026-11-01,Wholesale Trade,Growth,7
 Deliveries,2026-01-01,Retail Trade,Neutral,0
 Deliveries,2026-02-01,Retail Trade,Neutral,0
 Deliveries,2026-03-01,Retail Trade,Neutral,0
 Deliveries,2026-04-01,Retail Trade,Neutral,0
 Deliveries,2026-05-01,Retail Trade,Neutral,0
 Deliveries,2026-06-01,Retail Trade,Neutral,0
-Deliveries,2026-01-01,"Professional, Scientific & Technical Services",Neutral,0
-Deliveries,2026-02-01,"Professional, Scientific & Technical Services",Growth,3
-Deliveries,2026-03-01,"Professional, Scientific & Technical Services",Growth,3
-Deliveries,2026-04-01,"Professional, Scientific & Technical Services",Growth,11
-Deliveries,2026-05-01,"Professional, Scientific & Technical Services",Growth,3
-Deliveries,2026-06-01,"Professional, Scientific & Technical Services",Growth,3
+Deliveries,2026-07-01,Retail Trade,Contraction,-2
+Deliveries,2026-08-01,Retail Trade,Neutral,0
+Deliveries,2026-09-01,Retail Trade,Contraction,-1
+Deliveries,2026-10-01,Retail Trade,Neutral,0
+Deliveries,2026-11-01,Retail Trade,Contraction,-2
 Deliveries,2026-01-01,Health Care & Social Assistance,Growth,1
 Deliveries,2026-02-01,Health Care & Social Assistance,Growth,2
 Deliveries,2026-03-01,Health Care & Social Assistance,Growth,1
 Deliveries,2026-04-01,Health Care & Social Assistance,Growth,9
 Deliveries,2026-05-01,Health Care & Social Assistance,Growth,8
 Deliveries,2026-06-01,Health Care & Social Assistance,Growth,11
-Deliveries,2026-01-01,Utilities,Contraction,-1
-Deliveries,2026-02-01,Utilities,Growth,1
-Deliveries,2026-03-01,Utilities,Growth,2
-Deliveries,2026-04-01,Utilities,Growth,2
-Deliveries,2026-05-01,Utilities,Growth,1
-Deliveries,2026-06-01,Utilities,Contraction,-1
-Deliveries,2026-01-01,Accommodation & Food Services,Neutral,0
-Deliveries,2026-02-01,Accommodation & Food Services,Neutral,0
-Deliveries,2026-03-01,Accommodation & Food Services,Growth,10
-Deliveries,2026-04-01,Accommodation & Food Services,Growth,7
-Deliveries,2026-05-01,Accommodation & Food Services,Neutral,0
-Deliveries,2026-06-01,Accommodation & Food Services,Growth,9
-Deliveries,2026-01-01,Mining,Neutral,0
-Deliveries,2026-02-01,Mining,Growth,8
-Deliveries,2026-03-01,Mining,Growth,11
-Deliveries,2026-04-01,Mining,Growth,13
-Deliveries,2026-05-01,Mining,Growth,13
-Deliveries,2026-06-01,Mining,Growth,13
-Deliveries,2026-01-01,Construction,Neutral,0
-Deliveries,2026-02-01,Construction,Neutral,0
-Deliveries,2026-03-01,Construction,Growth,8
-Deliveries,2026-04-01,Construction,Neutral,0
-Deliveries,2026-05-01,Construction,Growth,6
-Deliveries,2026-06-01,Construction,Growth,5
-Deliveries,2026-01-01,Other Services,Neutral,0
-Deliveries,2026-02-01,Other Services,Neutral,0
-Deliveries,2026-03-01,Other Services,Neutral,0
-Deliveries,2026-04-01,Other Services,Growth,10
-Deliveries,2026-05-01,Other Services,Growth,12
-Deliveries,2026-06-01,Other Services,Growth,10
+Deliveries,2026-07-01,Health Care & Social Assistance,Growth,5
+Deliveries,2026-08-01,Health Care & Social Assistance,Growth,3
+Deliveries,2026-09-01,Health Care & Social Assistance,Growth,8
+Deliveries,2026-10-01,Health Care & Social Assistance,Growth,4
+Deliveries,2026-11-01,Health Care & Social Assistance,Contraction,-3
 Deliveries,2026-01-01,Transportation & Warehousing,Growth,4
 Deliveries,2026-02-01,Transportation & Warehousing,Contraction,-2
 Deliveries,2026-03-01,Transportation & Warehousing,Growth,5
 Deliveries,2026-04-01,Transportation & Warehousing,Growth,1
 Deliveries,2026-05-01,Transportation & Warehousing,Growth,5
 Deliveries,2026-06-01,Transportation & Warehousing,Growth,7
-Deliveries,2026-01-01,Educational Services,Neutral,0
-Deliveries,2026-02-01,Educational Services,Neutral,0
-Deliveries,2026-03-01,Educational Services,Contraction,-1
-Deliveries,2026-04-01,Educational Services,Growth,5
-Deliveries,2026-05-01,Educational Services,Growth,2
-Deliveries,2026-06-01,Educational Services,Growth,1
-Deliveries,2026-01-01,Public Administration,Growth,3
-Deliveries,2026-02-01,Public Administration,Contraction,-1
-Deliveries,2026-03-01,Public Administration,Neutral,0
-Deliveries,2026-04-01,Public Administration,Growth,12
-Deliveries,2026-05-01,Public Administration,Growth,4
-Deliveries,2026-06-01,Public Administration,Growth,4
+Deliveries,2026-07-01,Transportation & Warehousing,Contraction,-1
+Deliveries,2026-08-01,Transportation & Warehousing,Contraction,-1
+Deliveries,2026-09-01,Transportation & Warehousing,Growth,1
+Deliveries,2026-10-01,Transportation & Warehousing,Neutral,0
+Deliveries,2026-11-01,Transportation & Warehousing,Contraction,-1
 Deliveries,2026-01-01,Finance & Insurance,Growth,2
 Deliveries,2026-02-01,Finance & Insurance,Growth,5
 Deliveries,2026-03-01,Finance & Insurance,Growth,4
 Deliveries,2026-04-01,Finance & Insurance,Growth,3
 Deliveries,2026-05-01,Finance & Insurance,Neutral,0
 Deliveries,2026-06-01,Finance & Insurance,Growth,2
+Deliveries,2026-07-01,Finance & Insurance,Growth,7
+Deliveries,2026-08-01,Finance & Insurance,Growth,6
+Deliveries,2026-09-01,Finance & Insurance,Growth,6
+Deliveries,2026-10-01,Finance & Insurance,Growth,1
+Deliveries,2026-11-01,Finance & Insurance,Neutral,0
+Deliveries,2026-01-01,Utilities,Contraction,-1
+Deliveries,2026-02-01,Utilities,Growth,1
+Deliveries,2026-03-01,Utilities,Growth,2
+Deliveries,2026-04-01,Utilities,Growth,2
+Deliveries,2026-05-01,Utilities,Growth,1
+Deliveries,2026-06-01,Utilities,Contraction,-1
+Deliveries,2026-07-01,Utilities,Growth,6
+Deliveries,2026-08-01,Utilities,Neutral,0
+Deliveries,2026-09-01,Utilities,Growth,10
+Deliveries,2026-10-01,Utilities,Growth,7
+Deliveries,2026-11-01,Utilities,Growth,1
+Deliveries,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-3
+Deliveries,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Growth,9
+Deliveries,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Deliveries,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-1
+Deliveries,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Growth,14
+Deliveries,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Growth,14
+Deliveries,2026-07-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Deliveries,2026-08-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Deliveries,2026-09-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Deliveries,2026-10-01,"Agriculture, Forestry, Fishing & Hunting",Growth,12
+Deliveries,2026-11-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
 Deliveries,2026-01-01,Information,Growth,5
 Deliveries,2026-02-01,Information,Growth,7
 Deliveries,2026-03-01,Information,Growth,7
 Deliveries,2026-04-01,Information,Growth,8
 Deliveries,2026-05-01,Information,Growth,9
 Deliveries,2026-06-01,Information,Growth,8
+Deliveries,2026-07-01,Information,Growth,2
+Deliveries,2026-08-01,Information,Growth,8
+Deliveries,2026-09-01,Information,Growth,4
+Deliveries,2026-10-01,Information,Growth,11
+Deliveries,2026-11-01,Information,Growth,5
+Deliveries,2026-01-01,"Professional, Scientific & Technical Services",Neutral,0
+Deliveries,2026-02-01,"Professional, Scientific & Technical Services",Growth,3
+Deliveries,2026-03-01,"Professional, Scientific & Technical Services",Growth,3
+Deliveries,2026-04-01,"Professional, Scientific & Technical Services",Growth,11
+Deliveries,2026-05-01,"Professional, Scientific & Technical Services",Growth,3
+Deliveries,2026-06-01,"Professional, Scientific & Technical Services",Growth,3
+Deliveries,2026-07-01,"Professional, Scientific & Technical Services",Growth,1
+Deliveries,2026-08-01,"Professional, Scientific & Technical Services",Growth,5
+Deliveries,2026-09-01,"Professional, Scientific & Technical Services",Growth,2
+Deliveries,2026-10-01,"Professional, Scientific & Technical Services",Growth,5
+Deliveries,2026-11-01,"Professional, Scientific & Technical Services",Growth,3
+Deliveries,2026-01-01,Mining,Neutral,0
+Deliveries,2026-02-01,Mining,Growth,8
+Deliveries,2026-03-01,Mining,Growth,11
+Deliveries,2026-04-01,Mining,Growth,13
+Deliveries,2026-05-01,Mining,Growth,13
+Deliveries,2026-06-01,Mining,Growth,13
+Deliveries,2026-07-01,Mining,Neutral,0
+Deliveries,2026-08-01,Mining,Growth,10
+Deliveries,2026-09-01,Mining,Neutral,0
+Deliveries,2026-10-01,Mining,Growth,10
+Deliveries,2026-11-01,Mining,Neutral,0
+Deliveries,2026-01-01,Public Administration,Growth,3
+Deliveries,2026-02-01,Public Administration,Contraction,-1
+Deliveries,2026-03-01,Public Administration,Neutral,0
+Deliveries,2026-04-01,Public Administration,Growth,12
+Deliveries,2026-05-01,Public Administration,Growth,4
+Deliveries,2026-06-01,Public Administration,Growth,4
+Deliveries,2026-07-01,Public Administration,Growth,3
+Deliveries,2026-08-01,Public Administration,Growth,4
+Deliveries,2026-09-01,Public Administration,Growth,3
+Deliveries,2026-10-01,Public Administration,Growth,6
+Deliveries,2026-11-01,Public Administration,Growth,2
+Deliveries,2026-01-01,Construction,Neutral,0
+Deliveries,2026-02-01,Construction,Neutral,0
+Deliveries,2026-03-01,Construction,Growth,8
+Deliveries,2026-04-01,Construction,Neutral,0
+Deliveries,2026-05-01,Construction,Growth,6
+Deliveries,2026-06-01,Construction,Growth,5
+Deliveries,2026-07-01,Construction,Growth,4
+Deliveries,2026-08-01,Construction,Growth,7
+Deliveries,2026-09-01,Construction,Growth,9
+Deliveries,2026-10-01,Construction,Growth,3
+Deliveries,2026-11-01,Construction,Neutral,0
+Deliveries,2026-01-01,Educational Services,Neutral,0
+Deliveries,2026-02-01,Educational Services,Neutral,0
+Deliveries,2026-03-01,Educational Services,Contraction,-1
+Deliveries,2026-04-01,Educational Services,Growth,5
+Deliveries,2026-05-01,Educational Services,Growth,2
+Deliveries,2026-06-01,Educational Services,Growth,1
+Deliveries,2026-07-01,Educational Services,Neutral,0
+Deliveries,2026-08-01,Educational Services,Growth,2
+Deliveries,2026-09-01,Educational Services,Neutral,0
+Deliveries,2026-10-01,Educational Services,Growth,2
+Deliveries,2026-11-01,Educational Services,Neutral,0
+Deliveries,2026-01-01,"Real Estate, Rental & Leasing",Growth,6
+Deliveries,2026-02-01,"Real Estate, Rental & Leasing",Growth,6
+Deliveries,2026-03-01,"Real Estate, Rental & Leasing",Growth,6
+Deliveries,2026-04-01,"Real Estate, Rental & Leasing",Growth,4
+Deliveries,2026-05-01,"Real Estate, Rental & Leasing",Growth,11
+Deliveries,2026-06-01,"Real Estate, Rental & Leasing",Contraction,-2
+Deliveries,2026-07-01,"Real Estate, Rental & Leasing",Neutral,0
+Deliveries,2026-08-01,"Real Estate, Rental & Leasing",Contraction,-2
+Deliveries,2026-09-01,"Real Estate, Rental & Leasing",Neutral,0
+Deliveries,2026-10-01,"Real Estate, Rental & Leasing",Growth,8
+Deliveries,2026-11-01,"Real Estate, Rental & Leasing",Growth,4
+Deliveries,2026-01-01,Other Services,Neutral,0
+Deliveries,2026-02-01,Other Services,Neutral,0
+Deliveries,2026-03-01,Other Services,Neutral,0
+Deliveries,2026-04-01,Other Services,Growth,10
+Deliveries,2026-05-01,Other Services,Growth,12
+Deliveries,2026-06-01,Other Services,Growth,10
+Deliveries,2026-07-01,Other Services,Growth,9
+Deliveries,2026-08-01,Other Services,Growth,9
+Deliveries,2026-09-01,Other Services,Neutral,0
+Deliveries,2026-10-01,Other Services,Growth,9
+Deliveries,2026-11-01,Other Services,Growth,6
+Deliveries,2026-01-01,Accommodation & Food Services,Neutral,0
+Deliveries,2026-02-01,Accommodation & Food Services,Neutral,0
+Deliveries,2026-03-01,Accommodation & Food Services,Growth,10
+Deliveries,2026-04-01,Accommodation & Food Services,Growth,7
+Deliveries,2026-05-01,Accommodation & Food Services,Neutral,0
+Deliveries,2026-06-01,Accommodation & Food Services,Growth,9
+Deliveries,2026-07-01,Accommodation & Food Services,Growth,10
+Deliveries,2026-08-01,Accommodation & Food Services,Neutral,0
+Deliveries,2026-09-01,Accommodation & Food Services,Growth,11
+Deliveries,2026-10-01,Accommodation & Food Services,Neutral,0
+Deliveries,2026-11-01,Accommodation & Food Services,Neutral,0
 Deliveries,2026-01-01,"Arts, Entertainment & Recreation",Neutral,0
 Deliveries,2026-02-01,"Arts, Entertainment & Recreation",Neutral,0
 Deliveries,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
 Deliveries,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
 Deliveries,2026-05-01,"Arts, Entertainment & Recreation",Neutral,0
 Deliveries,2026-06-01,"Arts, Entertainment & Recreation",Neutral,0
-Inventories,2026-01-01,"Arts, Entertainment & Recreation",Contraction,-9
-Inventories,2026-02-01,"Arts, Entertainment & Recreation",Neutral,0
-Inventories,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
-Inventories,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
-Inventories,2026-05-01,"Arts, Entertainment & Recreation",Neutral,0
-Inventories,2026-06-01,"Arts, Entertainment & Recreation",Neutral,0
-Inventories,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Growth,5
-Inventories,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Inventories,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Inventories,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
-Inventories,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
-Inventories,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
-Inventories,2026-01-01,Accommodation & Food Services,Contraction,-1
-Inventories,2026-02-01,Accommodation & Food Services,Growth,8
-Inventories,2026-03-01,Accommodation & Food Services,Growth,11
-Inventories,2026-04-01,Accommodation & Food Services,Growth,10
-Inventories,2026-05-01,Accommodation & Food Services,Growth,10
-Inventories,2026-06-01,Accommodation & Food Services,Neutral,0
-Inventories,2026-01-01,Retail Trade,Growth,1
-Inventories,2026-02-01,Retail Trade,Growth,6
-Inventories,2026-03-01,Retail Trade,Contraction,-3
-Inventories,2026-04-01,Retail Trade,Growth,4
-Inventories,2026-05-01,Retail Trade,Growth,5
-Inventories,2026-06-01,Retail Trade,Growth,2
-Inventories,2026-01-01,"Real Estate, Rental & Leasing",Contraction,-8
-Inventories,2026-02-01,"Real Estate, Rental & Leasing",Growth,7
-Inventories,2026-03-01,"Real Estate, Rental & Leasing",Growth,9
-Inventories,2026-04-01,"Real Estate, Rental & Leasing",Growth,7
-Inventories,2026-05-01,"Real Estate, Rental & Leasing",Growth,12
-Inventories,2026-06-01,"Real Estate, Rental & Leasing",Neutral,0
-Inventories,2026-01-01,Utilities,Growth,4
-Inventories,2026-02-01,Utilities,Growth,2
-Inventories,2026-03-01,Utilities,Growth,4
-Inventories,2026-04-01,Utilities,Growth,2
-Inventories,2026-05-01,Utilities,Growth,2
-Inventories,2026-06-01,Utilities,Contraction,-1
-Inventories,2026-01-01,Health Care & Social Assistance,Contraction,-2
-Inventories,2026-02-01,Health Care & Social Assistance,Contraction,-1
-Inventories,2026-03-01,Health Care & Social Assistance,Growth,2
-Inventories,2026-04-01,Health Care & Social Assistance,Contraction,-1
-Inventories,2026-05-01,Health Care & Social Assistance,Growth,4
-Inventories,2026-06-01,Health Care & Social Assistance,Growth,3
-Inventories,2026-01-01,Wholesale Trade,Contraction,-3
-Inventories,2026-02-01,Wholesale Trade,Growth,1
-Inventories,2026-03-01,Wholesale Trade,Growth,3
-Inventories,2026-04-01,Wholesale Trade,Growth,6
-Inventories,2026-05-01,Wholesale Trade,Growth,1
-Inventories,2026-06-01,Wholesale Trade,Growth,1
-Inventories,2026-01-01,Public Administration,Neutral,0
-Inventories,2026-02-01,Public Administration,Growth,5
-Inventories,2026-03-01,Public Administration,Growth,1
-Inventories,2026-04-01,Public Administration,Growth,5
-Inventories,2026-05-01,Public Administration,Growth,11
-Inventories,2026-06-01,Public Administration,Contraction,-2
-Inventories,2026-01-01,"Professional, Scientific & Technical Services",Growth,3
-Inventories,2026-02-01,"Professional, Scientific & Technical Services",Growth,3
-Inventories,2026-03-01,"Professional, Scientific & Technical Services",Growth,6
-Inventories,2026-04-01,"Professional, Scientific & Technical Services",Growth,9
-Inventories,2026-05-01,"Professional, Scientific & Technical Services",Growth,9
-Inventories,2026-06-01,"Professional, Scientific & Technical Services",Growth,5
-Inventories,2026-01-01,Educational Services,Growth,6
-Inventories,2026-02-01,Educational Services,Neutral,0
-Inventories,2026-03-01,Educational Services,Contraction,-1
-Inventories,2026-04-01,Educational Services,Growth,3
-Inventories,2026-05-01,Educational Services,Contraction,-1
-Inventories,2026-06-01,Educational Services,Contraction,-4
-Inventories,2026-01-01,Finance & Insurance,Neutral,0
-Inventories,2026-02-01,Finance & Insurance,Growth,9
-Inventories,2026-03-01,Finance & Insurance,Neutral,0
-Inventories,2026-04-01,Finance & Insurance,Contraction,-5
-Inventories,2026-05-01,Finance & Insurance,Contraction,-3
-Inventories,2026-06-01,Finance & Insurance,Contraction,-6
+Deliveries,2026-07-01,"Arts, Entertainment & Recreation",Neutral,0
+Deliveries,2026-08-01,"Arts, Entertainment & Recreation",Neutral,0
+Deliveries,2026-09-01,"Arts, Entertainment & Recreation",Neutral,0
+Deliveries,2026-10-01,"Arts, Entertainment & Recreation",Neutral,0
+Deliveries,2026-11-01,"Arts, Entertainment & Recreation",Neutral,0
 Inventories,2026-01-01,Management of Companies & Support Services,Contraction,-6
 Inventories,2026-02-01,Management of Companies & Support Services,Growth,4
 Inventories,2026-03-01,Management of Companies & Support Services,Growth,8
 Inventories,2026-04-01,Management of Companies & Support Services,Contraction,-3
 Inventories,2026-05-01,Management of Companies & Support Services,Growth,8
 Inventories,2026-06-01,Management of Companies & Support Services,Contraction,-3
-Inventories,2026-01-01,Information,Growth,2
-Inventories,2026-02-01,Information,Contraction,-2
-Inventories,2026-03-01,Information,Contraction,-2
-Inventories,2026-04-01,Information,Neutral,0
-Inventories,2026-05-01,Information,Growth,3
-Inventories,2026-06-01,Information,Growth,4
+Inventories,2026-07-01,Management of Companies & Support Services,Contraction,-2
+Inventories,2026-08-01,Management of Companies & Support Services,Growth,1
+Inventories,2026-09-01,Management of Companies & Support Services,Neutral,0
+Inventories,2026-10-01,Management of Companies & Support Services,Contraction,-1
+Inventories,2026-11-01,Management of Companies & Support Services,Neutral,0
+Inventories,2026-01-01,Wholesale Trade,Contraction,-3
+Inventories,2026-02-01,Wholesale Trade,Growth,1
+Inventories,2026-03-01,Wholesale Trade,Growth,3
+Inventories,2026-04-01,Wholesale Trade,Growth,6
+Inventories,2026-05-01,Wholesale Trade,Growth,1
+Inventories,2026-06-01,Wholesale Trade,Growth,1
+Inventories,2026-07-01,Wholesale Trade,Growth,2
+Inventories,2026-08-01,Wholesale Trade,Growth,5
+Inventories,2026-09-01,Wholesale Trade,Growth,3
+Inventories,2026-10-01,Wholesale Trade,Growth,1
+Inventories,2026-11-01,Wholesale Trade,Growth,4
+Inventories,2026-01-01,Retail Trade,Growth,1
+Inventories,2026-02-01,Retail Trade,Growth,6
+Inventories,2026-03-01,Retail Trade,Contraction,-3
+Inventories,2026-04-01,Retail Trade,Growth,4
+Inventories,2026-05-01,Retail Trade,Growth,5
+Inventories,2026-06-01,Retail Trade,Growth,2
+Inventories,2026-07-01,Retail Trade,Growth,1
+Inventories,2026-08-01,Retail Trade,Neutral,0
+Inventories,2026-09-01,Retail Trade,Contraction,-1
+Inventories,2026-10-01,Retail Trade,Growth,10
+Inventories,2026-11-01,Retail Trade,Growth,8
+Inventories,2026-01-01,Health Care & Social Assistance,Contraction,-2
+Inventories,2026-02-01,Health Care & Social Assistance,Contraction,-1
+Inventories,2026-03-01,Health Care & Social Assistance,Growth,2
+Inventories,2026-04-01,Health Care & Social Assistance,Contraction,-1
+Inventories,2026-05-01,Health Care & Social Assistance,Growth,4
+Inventories,2026-06-01,Health Care & Social Assistance,Growth,3
+Inventories,2026-07-01,Health Care & Social Assistance,Contraction,-1
+Inventories,2026-08-01,Health Care & Social Assistance,Growth,2
+Inventories,2026-09-01,Health Care & Social Assistance,Growth,1
+Inventories,2026-10-01,Health Care & Social Assistance,Neutral,0
+Inventories,2026-11-01,Health Care & Social Assistance,Growth,3
 Inventories,2026-01-01,Transportation & Warehousing,Contraction,-4
 Inventories,2026-02-01,Transportation & Warehousing,Contraction,-3
 Inventories,2026-03-01,Transportation & Warehousing,Growth,5
 Inventories,2026-04-01,Transportation & Warehousing,Growth,1
 Inventories,2026-05-01,Transportation & Warehousing,Growth,7
 Inventories,2026-06-01,Transportation & Warehousing,Neutral,0
-Inventories,2026-01-01,Construction,Contraction,-5
-Inventories,2026-02-01,Construction,Neutral,0
-Inventories,2026-03-01,Construction,Contraction,-4
-Inventories,2026-04-01,Construction,Contraction,-4
-Inventories,2026-05-01,Construction,Growth,6
-Inventories,2026-06-01,Construction,Contraction,-5
+Inventories,2026-07-01,Transportation & Warehousing,Growth,6
+Inventories,2026-08-01,Transportation & Warehousing,Contraction,-1
+Inventories,2026-09-01,Transportation & Warehousing,Growth,4
+Inventories,2026-10-01,Transportation & Warehousing,Growth,9
+Inventories,2026-11-01,Transportation & Warehousing,Growth,9
+Inventories,2026-01-01,Finance & Insurance,Neutral,0
+Inventories,2026-02-01,Finance & Insurance,Growth,9
+Inventories,2026-03-01,Finance & Insurance,Neutral,0
+Inventories,2026-04-01,Finance & Insurance,Contraction,-5
+Inventories,2026-05-01,Finance & Insurance,Contraction,-3
+Inventories,2026-06-01,Finance & Insurance,Contraction,-6
+Inventories,2026-07-01,Finance & Insurance,Neutral,0
+Inventories,2026-08-01,Finance & Insurance,Contraction,-2
+Inventories,2026-09-01,Finance & Insurance,Neutral,0
+Inventories,2026-10-01,Finance & Insurance,Contraction,-3
+Inventories,2026-11-01,Finance & Insurance,Neutral,0
+Inventories,2026-01-01,Utilities,Growth,4
+Inventories,2026-02-01,Utilities,Growth,2
+Inventories,2026-03-01,Utilities,Growth,4
+Inventories,2026-04-01,Utilities,Growth,2
+Inventories,2026-05-01,Utilities,Growth,2
+Inventories,2026-06-01,Utilities,Contraction,-1
+Inventories,2026-07-01,Utilities,Growth,4
+Inventories,2026-08-01,Utilities,Growth,6
+Inventories,2026-09-01,Utilities,Neutral,0
+Inventories,2026-10-01,Utilities,Growth,3
+Inventories,2026-11-01,Utilities,Growth,2
+Inventories,2026-01-01,"Agriculture, Forestry, Fishing & Hunting",Growth,5
+Inventories,2026-02-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Inventories,2026-03-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Inventories,2026-04-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
+Inventories,2026-05-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
+Inventories,2026-06-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Inventories,2026-07-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Inventories,2026-08-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-4
+Inventories,2026-09-01,"Agriculture, Forestry, Fishing & Hunting",Contraction,-2
+Inventories,2026-10-01,"Agriculture, Forestry, Fishing & Hunting",Growth,8
+Inventories,2026-11-01,"Agriculture, Forestry, Fishing & Hunting",Neutral,0
+Inventories,2026-01-01,Information,Growth,2
+Inventories,2026-02-01,Information,Contraction,-2
+Inventories,2026-03-01,Information,Contraction,-2
+Inventories,2026-04-01,Information,Neutral,0
+Inventories,2026-05-01,Information,Growth,3
+Inventories,2026-06-01,Information,Growth,4
+Inventories,2026-07-01,Information,Neutral,0
+Inventories,2026-08-01,Information,Growth,4
+Inventories,2026-09-01,Information,Neutral,0
+Inventories,2026-10-01,Information,Neutral,0
+Inventories,2026-11-01,Information,Neutral,0
+Inventories,2026-01-01,"Professional, Scientific & Technical Services",Growth,3
+Inventories,2026-02-01,"Professional, Scientific & Technical Services",Growth,3
+Inventories,2026-03-01,"Professional, Scientific & Technical Services",Growth,6
+Inventories,2026-04-01,"Professional, Scientific & Technical Services",Growth,9
+Inventories,2026-05-01,"Professional, Scientific & Technical Services",Growth,9
+Inventories,2026-06-01,"Professional, Scientific & Technical Services",Growth,5
+Inventories,2026-07-01,"Professional, Scientific & Technical Services",Growth,3
+Inventories,2026-08-01,"Professional, Scientific & Technical Services",Growth,3
+Inventories,2026-09-01,"Professional, Scientific & Technical Services",Growth,7
+Inventories,2026-10-01,"Professional, Scientific & Technical Services",Growth,4
+Inventories,2026-11-01,"Professional, Scientific & Technical Services",Growth,1
 Inventories,2026-01-01,Mining,Contraction,-10
 Inventories,2026-02-01,Mining,Neutral,0
 Inventories,2026-03-01,Mining,Growth,10
 Inventories,2026-04-01,Mining,Contraction,-6
 Inventories,2026-05-01,Mining,Neutral,0
 Inventories,2026-06-01,Mining,Growth,6
+Inventories,2026-07-01,Mining,Growth,8
+Inventories,2026-08-01,Mining,Growth,8
+Inventories,2026-09-01,Mining,Neutral,0
+Inventories,2026-10-01,Mining,Neutral,0
+Inventories,2026-11-01,Mining,Neutral,0
+Inventories,2026-01-01,Public Administration,Neutral,0
+Inventories,2026-02-01,Public Administration,Growth,5
+Inventories,2026-03-01,Public Administration,Growth,1
+Inventories,2026-04-01,Public Administration,Growth,5
+Inventories,2026-05-01,Public Administration,Growth,11
+Inventories,2026-06-01,Public Administration,Contraction,-2
+Inventories,2026-07-01,Public Administration,Neutral,0
+Inventories,2026-08-01,Public Administration,Neutral,0
+Inventories,2026-09-01,Public Administration,Growth,9
+Inventories,2026-10-01,Public Administration,Contraction,-2
+Inventories,2026-11-01,Public Administration,Contraction,-1
+Inventories,2026-01-01,Construction,Contraction,-5
+Inventories,2026-02-01,Construction,Neutral,0
+Inventories,2026-03-01,Construction,Contraction,-4
+Inventories,2026-04-01,Construction,Contraction,-4
+Inventories,2026-05-01,Construction,Growth,6
+Inventories,2026-06-01,Construction,Contraction,-5
+Inventories,2026-07-01,Construction,Contraction,-3
+Inventories,2026-08-01,Construction,Growth,9
+Inventories,2026-09-01,Construction,Growth,2
+Inventories,2026-10-01,Construction,Growth,7
+Inventories,2026-11-01,Construction,Growth,5
+Inventories,2026-01-01,Educational Services,Growth,6
+Inventories,2026-02-01,Educational Services,Neutral,0
+Inventories,2026-03-01,Educational Services,Contraction,-1
+Inventories,2026-04-01,Educational Services,Growth,3
+Inventories,2026-05-01,Educational Services,Contraction,-1
+Inventories,2026-06-01,Educational Services,Contraction,-4
+Inventories,2026-07-01,Educational Services,Growth,7
+Inventories,2026-08-01,Educational Services,Growth,7
+Inventories,2026-09-01,Educational Services,Growth,5
+Inventories,2026-10-01,Educational Services,Growth,2
+Inventories,2026-11-01,Educational Services,Contraction,-2
+Inventories,2026-01-01,"Real Estate, Rental & Leasing",Contraction,-8
+Inventories,2026-02-01,"Real Estate, Rental & Leasing",Growth,7
+Inventories,2026-03-01,"Real Estate, Rental & Leasing",Growth,9
+Inventories,2026-04-01,"Real Estate, Rental & Leasing",Growth,7
+Inventories,2026-05-01,"Real Estate, Rental & Leasing",Growth,12
+Inventories,2026-06-01,"Real Estate, Rental & Leasing",Neutral,0
+Inventories,2026-07-01,"Real Estate, Rental & Leasing",Neutral,0
+Inventories,2026-08-01,"Real Estate, Rental & Leasing",Growth,10
+Inventories,2026-09-01,"Real Estate, Rental & Leasing",Growth,6
+Inventories,2026-10-01,"Real Estate, Rental & Leasing",Growth,5
+Inventories,2026-11-01,"Real Estate, Rental & Leasing",Growth,7
 Inventories,2026-01-01,Other Services,Contraction,-7
 Inventories,2026-02-01,Other Services,Neutral,0
 Inventories,2026-03-01,Other Services,Growth,7
 Inventories,2026-04-01,Other Services,Growth,8
 Inventories,2026-05-01,Other Services,Contraction,-4
 Inventories,2026-06-01,Other Services,Contraction,-7
+Inventories,2026-07-01,Other Services,Growth,9
+Inventories,2026-08-01,Other Services,Contraction,-3
+Inventories,2026-09-01,Other Services,Growth,8
+Inventories,2026-10-01,Other Services,Growth,6
+Inventories,2026-11-01,Other Services,Growth,6
+Inventories,2026-01-01,Accommodation & Food Services,Contraction,-1
+Inventories,2026-02-01,Accommodation & Food Services,Growth,8
+Inventories,2026-03-01,Accommodation & Food Services,Growth,11
+Inventories,2026-04-01,Accommodation & Food Services,Growth,10
+Inventories,2026-05-01,Accommodation & Food Services,Growth,10
+Inventories,2026-06-01,Accommodation & Food Services,Neutral,0
+Inventories,2026-07-01,Accommodation & Food Services,Growth,5
+Inventories,2026-08-01,Accommodation & Food Services,Growth,11
+Inventories,2026-09-01,Accommodation & Food Services,Neutral,0
+Inventories,2026-10-01,Accommodation & Food Services,Neutral,0
+Inventories,2026-11-01,Accommodation & Food Services,Growth,10
+Inventories,2026-01-01,"Arts, Entertainment & Recreation",Contraction,-9
+Inventories,2026-02-01,"Arts, Entertainment & Recreation",Neutral,0
+Inventories,2026-03-01,"Arts, Entertainment & Recreation",Neutral,0
+Inventories,2026-04-01,"Arts, Entertainment & Recreation",Neutral,0
+Inventories,2026-05-01,"Arts, Entertainment & Recreation",Neutral,0
+Inventories,2026-06-01,"Arts, Entertainment & Recreation",Neutral,0
+Inventories,2026-07-01,"Arts, Entertainment & Recreation",Neutral,0
+Inventories,2026-08-01,"Arts, Entertainment & Recreation",Contraction,-5
+Inventories,2026-09-01,"Arts, Entertainment & Recreation",Neutral,0
+Inventories,2026-10-01,"Arts, Entertainment & Recreation",Contraction,-4
+Inventories,2026-11-01,"Arts, Entertainment & Recreation",Neutral,0

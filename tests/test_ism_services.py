@@ -42,6 +42,19 @@ def workbook() -> str:
     return path
 
 
+# Partial workbook with only the months after SOURCE_WORKBOOK (local only).
+UPDATE_WORKBOOK = "ISM_Services_Jul-Nov-2026_extract.xlsx"
+UPDATE_MONTHS = ["2026-07-01", "2026-08-01", "2026-09-01", "2026-10-01", "2026-11-01"]
+
+
+@pytest.fixture(scope="module")
+def update_workbook() -> str:
+    path = paths.local_path(UPDATE_WORKBOOK)
+    if not os.path.exists(path):
+        pytest.skip("local update workbook not present")
+    return path
+
+
 def _script(name: str):
     spec = importlib.util.spec_from_file_location(
         name, os.path.join(paths.ROOT, "scripts", f"{name}.py")
@@ -65,6 +78,14 @@ def _frame(values, start="2024-01-01") -> pd.DataFrame:
 @pytest.mark.parametrize(
     "month, col, expected",
     [
+        # Oct-Nov 2026 as published in ISM's Services Report On Business
+        ("2026-11-01", HEADLINE, 55.8),
+        ("2026-11-01", "Business Activity", 59.4),
+        ("2026-11-01", "New Orders", 61.9),
+        ("2026-11-01", "Employment", 48.9),
+        ("2026-11-01", "Deliveries", 52.9),
+        ("2026-11-01", "Prices", 68.5),
+        ("2026-10-01", HEADLINE, 54.5),
         ("2026-06-01", HEADLINE, 54.0),
         ("2026-05-01", HEADLINE, 54.5),
         ("2026-02-01", HEADLINE, 56.1),
@@ -81,9 +102,9 @@ def test_known_values(committed, month, col, expected):
 def test_committed_history_shape(committed):
     assert list(committed.columns) == ["Date"] + cfg.SUBINDEX_COLS
     assert committed["Date"].min() == pd.Timestamp("1997-07-01")
-    assert committed["Date"].max() == pd.Timestamp("2026-06-01")
+    assert committed["Date"].max() == pd.Timestamp("2026-11-01")
     assert committed["Date"].is_monotonic_increasing and committed["Date"].is_unique
-    months = pd.date_range("1997-07-01", "2026-06-01", freq="MS")
+    months = pd.date_range("1997-07-01", "2026-11-01", freq="MS")
     assert list(committed["Date"]) == list(months)  # no missing months
 
 
@@ -130,8 +151,8 @@ def test_composite_tracks_published_headline(committed):
 def test_summary_and_classify(committed):
     s = summary_table(committed).set_index("Sub-Index")
     assert list(s.index) == cfg.SUBINDEX_COLS
-    assert s.loc[HEADLINE, "Current"] == 54.0 and s.loc[HEADLINE, "Status"] == "Growth"
-    assert s.loc[HEADLINE, "MoM"] == pytest.approx(-0.5)
+    assert s.loc[HEADLINE, "Current"] == 55.8 and s.loc[HEADLINE, "Status"] == "Growth"
+    assert s.loc[HEADLINE, "MoM"] == pytest.approx(1.3)
     assert (classify(50.0), classify(49.9), classify(np.nan)) == (
         "Neutral",
         "Contraction",
@@ -142,7 +163,7 @@ def test_summary_and_classify(committed):
 # ---------- sectors ----------
 
 
-def test_committed_sectors_only_jan_to_jun_2026():
+def test_committed_sectors_from_jan_2026():
     sectors = load_services_sectors()
     assert list(sectors.columns) == [
         "Category",
@@ -153,7 +174,7 @@ def test_committed_sectors_only_jan_to_jun_2026():
     ]
     assert sectors["Date"].min() >= pd.Timestamp(cfg.SECTORS_START)
     months = sorted(sectors["Date"].dt.strftime("%Y-%m").unique())
-    assert months == ["2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06"]
+    assert months == [f"2026-{m:02d}" for m in range(1, 12)]  # Jan-Nov 2026
     assert sorted(sectors["Category"].unique()) == sorted(cfg.SECTOR_LABELS.values())
     assert sectors.groupby("Date").size().eq(6 * 18).all()
     ranked = sector_rankings(sectors, "2026-06-01")
@@ -168,8 +189,8 @@ def test_signal_schema_and_current_reading(committed):
     assert validate_signal(sig, cfg.DIRECTION_LABELS, cfg.REGIME_LABELS) == []
     assert (sig["indicator"], sig["as_of"], sig["level"]) == (
         "ISM Services PMI",
-        "2026-06-01",
-        54.0,
+        "2026-11-01",
+        55.8,
     )
     assert (sig["regime"], sig["direction"], sig["extreme"]) == (
         "Expansion",
@@ -259,12 +280,13 @@ def test_extract_reads_services_sector_layout():
 
 
 def test_monthly_import_adds_new_months_without_touching_history(committed):
-    july = committed.iloc[[-1]].copy()
-    july["Date"] = pd.Timestamp("2026-07-01")
-    july[HEADLINE] = 52.0
-    incoming = pd.concat([committed, july], ignore_index=True)
+    new_month = committed["Date"].max() + pd.DateOffset(months=1)
+    nxt = committed.iloc[[-1]].copy()
+    nxt["Date"] = new_month
+    nxt[HEADLINE] = 52.0
+    incoming = pd.concat([committed, nxt], ignore_index=True)
     merged, report = merge_months(
-        committed, incoming, ["Date"], cfg.SUBINDEX_COLS, [pd.Timestamp("2026-07-01")]
+        committed, incoming, ["Date"], cfg.SUBINDEX_COLS, [new_month]
     )
     assert len(merged) == len(committed) + 1
     assert merged.iloc[-1][HEADLINE] == 52.0
@@ -275,7 +297,7 @@ def test_monthly_import_adds_new_months_without_touching_history(committed):
 def test_update_script_targets_services_file(tmp_path, committed):
     update_ism = _script("update_ism")
     args, module = update_ism.parse_args(
-        ["--module", "services", "--date", "2026-07-01", "--services-pmi", "52.4"]
+        ["--module", "services", "--date", "2026-12-01", "--services-pmi", "52.4"]
     )
     assert module is cfg and args.services_pmi == 52.4
     assert "business_activity" in update_ism.flag_names(cfg)
@@ -297,7 +319,8 @@ def test_committed_files_match_workbook(workbook, committed):
     assert only_wb.to_dict() == {
         c: int(c == "Exports") for c in cfg.SUBINDEX_COLS
     }  # just the blanked Dec 2015 cell
-    assert (series["only in csv"] == 0).all()
+    # the months after the workbook come from the update workbook (test below)
+    assert (series["only in csv"] == len(UPDATE_MONTHS)).all()
     cells, hm_bad, _ = validate.compare_heatmap(workbook, committed, cfg)
     assert cells > 1000 and hm_bad == 0
     wb_s, _ = validate.read_sectors(workbook, cfg)
@@ -308,11 +331,35 @@ def test_committed_files_match_workbook(workbook, committed):
     assert (m["Score_x"] == m["Score_y"]).all()
 
 
-def test_reextracting_workbook_reproduces_committed_files(workbook, committed):
+def test_reextracting_workbooks_reproduces_committed_files(
+    workbook, update_workbook, committed
+):
+    # the full workbook (to Jun 2026) plus the update workbook's Jul-Nov 2026,
+    # merged with merge_months exactly as imported, give the committed files
     extract_ism = _script("extract_ism")
+    months = pd.to_datetime(UPDATE_MONTHS).tolist()
+    start = pd.Timestamp(cfg.SECTORS_START)
     history, sectors = extract_ism.extract_workbook(workbook, cfg)
-    pd.testing.assert_frame_equal(history, committed)
-    sectors = sectors[sectors["Date"] >= pd.Timestamp(cfg.SECTORS_START)]
-    pd.testing.assert_frame_equal(
-        sectors.reset_index(drop=True), load_services_sectors()
+    new_history, new_sectors = extract_ism.extract_workbook(update_workbook, cfg)
+    history, _ = merge_months(history, new_history, ["Date"], cfg.SUBINDEX_COLS, months)
+    sectors, _ = merge_months(
+        sectors[sectors["Date"] >= start].reset_index(drop=True),
+        new_sectors[new_sectors["Date"] >= start],
+        ["Category", "Industry", "Date"],
+        ["Direction", "Score"],
+        months,
     )
+    pd.testing.assert_frame_equal(history, committed)
+    pd.testing.assert_frame_equal(sectors, load_services_sectors())
+
+
+def test_update_workbook_months_match_committed_files(update_workbook, committed):
+    validate = _script("validate_ism")
+    series, bad = validate.compare_series(update_workbook, committed, cfg)
+    assert series["mismatches"].sum() == 0 and not bad
+    assert (series["compared"] == len(UPDATE_MONTHS)).all()
+    wb_s, _ = validate.read_sectors(update_workbook, cfg)
+    m = wb_s.merge(load_services_sectors(), on=["Category", "Date", "Industry"])
+    assert len(m) == len(wb_s) == 5 * 6 * 18
+    assert (m["Direction_x"] == m["Direction_y"]).all()
+    assert (m["Score_x"] == m["Score_y"]).all()
