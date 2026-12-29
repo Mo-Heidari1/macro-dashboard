@@ -1,8 +1,9 @@
 """
-Extraction: UMich Consumer Sentiment sources (data/local/) -> the local-only
-history CSV data/local/umcsi_history.csv (licence R: never committed).
+Extraction: UMich Consumer Sentiment sources (data/local/) -> the committed
+history CSV data/umcsi/umcsi_history.csv (published with permission from the
+University of Michigan).
 
-Sources, both kept in data/local/:
+Sources, both kept in data/local/ (git-ignored):
 - the workbook (config SOURCE_WORKBOOK, sheet WORKBOOK_SHEET)
 - UMich's own monthly tables tbmics.csv and tbmiccice.csv (finals for all
   three series), downloaded from https://www.sca.isr.umich.edu/tables.html
@@ -74,7 +75,7 @@ def main(argv: list[str] | None = None) -> None:
     else:
         incoming = read_workbook(args.workbook or paths.local_path(cfg.SOURCE_WORKBOOK))
         source = "workbook"
-    out_path = args.out or calc.local_history_path()
+    out_path = args.out or calc.history_path()
 
     if args.months:
         months = [pd.Timestamp(m + "-01") for m in args.months.split(",")]

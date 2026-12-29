@@ -1,20 +1,20 @@
 """
-Validate the local UMCSI history cell by cell.
+Validate the committed UMCSI history cell by cell.
 
 Usage:
     python scripts/validate_umcsi.py [--report <folder>]
 
-Compares data/local/umcsi_history.csv with:
+Compares data/umcsi/umcsi_history.csv with:
 1. UMich's monthly tables (data/local/tbmics.csv, tbmiccice.csv): all three
    series, every month from Jan 1978
 2. FRED series UMCSENT: the headline (FRED is held one month behind UMich).
    Needs FRED_API_KEY in the environment or .streamlit/secrets.toml; skipped
    with a note if it is not set
-3. the workbook: lists every cell where the stored value differs from it
-   (the preliminary readings replaced by UMich finals)
+3. the workbook, if it is in data/local/: lists every cell where the stored
+   value differs from it (the preliminary readings replaced by UMich finals)
 
 Prints a summary table and the mismatches; with --report, saves both as
-CSV. Output stays local: the data is restricted (licence R).
+CSV.
 """
 
 import argparse
@@ -103,14 +103,6 @@ def main(argv: list[str] | None = None) -> None:
     stored = calc.load_history()
     tables = {n: pd.read_csv(paths.local_path(n)) for n in cfg.UMICH_FILES}
     umich = calc.parse_umich(tables)
-    raw_wb = pd.read_excel(
-        paths.local_path(cfg.SOURCE_WORKBOOK),
-        sheet_name=cfg.WORKBOOK_SHEET,
-        engine="openpyxl",
-    )
-    # The workbook as typed, preliminary cells included, to list the corrections.
-    workbook = calc.parse_workbook(raw_wb, blank_preliminary=False)
-
     results = {"UMich": compare_cells(stored, umich, cfg.SERIES_COLS)}
     try:
         fred = fetch_fred_series(
@@ -119,7 +111,16 @@ def main(argv: list[str] | None = None) -> None:
         results["FRED UMCSENT"] = compare_cells(stored, fred, ["Sentiment"])
     except MissingSecretError:
         print("FRED_API_KEY not set: FRED cross-check skipped.")
-    results["workbook"] = compare_cells(stored, workbook, cfg.SERIES_COLS)
+    workbook_path = paths.local_path(cfg.SOURCE_WORKBOOK)
+    if os.path.exists(workbook_path):
+        raw_wb = pd.read_excel(
+            workbook_path, sheet_name=cfg.WORKBOOK_SHEET, engine="openpyxl"
+        )
+        # The workbook as typed, preliminary cells included, to list the corrections.
+        workbook = calc.parse_workbook(raw_wb, blank_preliminary=False)
+        results["workbook"] = compare_cells(stored, workbook, cfg.SERIES_COLS)
+    else:
+        print("Workbook not in data/local/: workbook cross-check skipped.")
 
     summary = pd.concat(
         [summarise(c, ref) for ref, c in results.items()], ignore_index=True

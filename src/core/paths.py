@@ -8,6 +8,7 @@ Data lives in one folder per dataset, plus a local folder:
 - data/ism/     ISM Manufacturing history and sector rankings (committed,
                 with attribution)
 - data/recessions/  FRED USREC recession months for chart shading (committed)
+- data/umcsi/   UMich consumer sentiment history (committed, with permission)
 - data/local/   restricted data and source workbooks (git-ignored)
 Each module names its folder in config.py (DATA_FOLDER).
 """

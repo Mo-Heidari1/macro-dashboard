@@ -4,10 +4,9 @@ shading, Expectations vs Current Conditions and their gap, a summary
 table, and a monthly data-entry form (shown only when ENABLE_DATA_ENTRY is
 set).
 
-Data: University of Michigan Surveys of Consumers. Licence R: the data is
-read only from data/local/ (git-ignored); without it (as on the public
-app) the page shows a licence-pending note and no values. The required
-UMich attribution is shown wherever the data is.
+Data: University of Michigan, Surveys of Consumers (committed in
+data/umcsi/, published with permission); the source line (config SOURCE)
+is shown on the page.
 """
 
 import pandas as pd
@@ -22,10 +21,6 @@ from src.modules.umcsi import config as cfg
 st.set_page_config(page_title=cfg.BROWSER_TITLE, layout="wide")
 st.title(cfg.PAGE_TITLE)
 st.markdown(f"**Why it matters.** {cfg.WHY_IT_MATTERS}")
-
-if not calc.has_local_data():
-    st.info(cfg.LICENCE_PENDING_NOTE)
-    st.stop()
 
 df = calc.load_history()
 sig = calc.get_signal(df)
@@ -57,7 +52,7 @@ g4.metric("Gap z-score vs 10y", format_zscore(sig["gap_zscore"]))
 
 periods = recessions.recession_periods(recessions.load_recessions())
 
-# Manual entry writes the local data file, so it is off unless the
+# Manual entry changes the committed data file, so it is off unless the
 # ENABLE_DATA_ENTRY flag is set (st.secrets or environment).
 data_entry = flag_enabled(cfg.DATA_ENTRY_FLAG, st.secrets)
 tab_names = ["Overview", "Expectations vs Current Conditions"]
@@ -157,8 +152,8 @@ if data_entry:
         st.subheader("Add this month's final reading")
         st.caption(
             "UMich publishes a preliminary reading mid-month and the final at month-end; "
-            "only finals are stored. Figures are saved to the local data file "
-            f"(data/local/{cfg.HISTORY_FILE}), which is never committed."
+            "only finals are stored. Figures are saved to the committed data file "
+            f"(data/{cfg.DATA_FOLDER}/{cfg.HISTORY_FILE}), so commit it to publish them."
         )
         with st.form("umcsi_update_form"):
             next_month = (df["Date"].max() + pd.DateOffset(months=1)).replace(day=1)
@@ -187,9 +182,7 @@ if data_entry:
             else:
                 date = pd.Timestamp(report_date).replace(day=1)
                 history = calc.add_month(df, date, inputs)
-                history.to_csv(
-                    calc.local_history_path(), index=False, date_format="%Y-%m-%d"
-                )
+                history.to_csv(calc.history_path(), index=False, date_format="%Y-%m-%d")
                 st.success(
                     f"Saved {date:%B %Y}. Refresh the page to see it reflected everywhere."
                 )

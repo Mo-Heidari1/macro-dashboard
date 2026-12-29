@@ -1,6 +1,6 @@
 """
 Type in one month of UMich Consumer Sentiment (final reading) into the
-local-only history data/local/umcsi_history.csv.
+committed history data/umcsi/umcsi_history.csv.
 
 Usage:
     python scripts/update_umcsi.py --month 2026-11 --sentiment 50.0
@@ -59,7 +59,7 @@ def main(argv: list[str] | None = None) -> None:
     if bad:
         sys.exit(f"Not saved: {', '.join(bad)} outside {lo:g}-{hi:g}.")
 
-    path = args.out or calc.local_history_path()
+    path = args.out or calc.history_path()
     history = calc.load_history(path)
     history = calc.add_month(history, args.month + "-01", values)
     history.to_csv(path, index=False, date_format="%Y-%m-%d")

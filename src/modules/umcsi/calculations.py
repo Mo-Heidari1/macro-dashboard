@@ -10,11 +10,9 @@ come from config.py.
 - regime_history() / get_signal(): level vs its trailing 10-year average x
   momentum, with the same hysteresis as the ISM modules
 
-Data cadence: MONTHLY, from Jan 1978. Licence R: the data lives only in
-data/local/ (see config.py).
+Data cadence: MONTHLY, from Jan 1978. Committed in data/umcsi/ (published
+with permission from the University of Michigan; see config.py).
 """
-
-import os
 
 import pandas as pd
 
@@ -33,19 +31,14 @@ from src.modules.umcsi import config as cfg
 # ---------- loading and parsing ----------
 
 
-def local_history_path() -> str:
-    """Path of the local-only history CSV (data/local/umcsi_history.csv)."""
-    return paths.local_path(cfg.HISTORY_FILE)
-
-
-def has_local_data(path: str | None = None) -> bool:
-    """True when the local history CSV exists (never true on the public app)."""
-    return os.path.exists(path or local_history_path())
+def history_path() -> str:
+    """Path of the committed history CSV (data/umcsi/umcsi_history.csv)."""
+    return paths.dataset_path(cfg.DATA_FOLDER, cfg.HISTORY_FILE)
 
 
 def load_history(path: str | None = None) -> pd.DataFrame:
-    """Load the local monthly history, sorted by date. Raises if it is missing."""
-    df = pd.read_csv(path or local_history_path(), parse_dates=["Date"])
+    """Load the monthly history (default: the committed CSV), sorted by date."""
+    df = pd.read_csv(path or history_path(), parse_dates=["Date"])
     return df.sort_values("Date").reset_index(drop=True)
 
 
