@@ -252,3 +252,17 @@ def test_umcsi_data_entry_saves_final_readings_only(monkeypatch, tmp_path):
         45.0,
         55.0,
     ]
+
+
+def test_home_subtitle_names_what_the_dashboard_covers():
+    subtitle = _run("Home.py").caption[0].value
+    for name in ("Treasury", "ISM Manufacturing", "Services", "University of Michigan"):
+        assert name in subtitle
+    assert "to come" not in subtitle  # no promise of future modules
+
+
+def test_home_points_to_the_sidebar_without_naming_pages():
+    # a generic pointer, so it stays right as pages are added
+    text = _text(_run("Home.py"))
+    assert "Use the sidebar to open any indicator page." in text
+    assert "Treasury Yields or ISM Manufacturing" not in text

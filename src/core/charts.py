@@ -2,15 +2,26 @@
 Shared Plotly figure builders. Pages pass in data and labels; layout choices
 live here so every page draws charts the same way.
 
-These builders reproduce the pre-refactor figures exactly (same traces, same
-layout). Recession shading is opt-in (`shade_periods`), so figures that don't
-ask for it are unchanged. A shared visual theme comes in a later change.
+These builders reproduce the pre-refactor figures (same traces, same
+layout), except that dual_axis_chart sets its two series colours from
+SERIES_COLORS so the lines can be told apart. Recession shading is opt-in
+(`shade_periods`), so figures that don't ask for it are unchanged.
 """
 
 import pandas as pd
 import plotly.graph_objects as go
 
 REFERENCE_LINE = {"line_dash": "dash", "line_color": "gray"}
+# Series colours for charts that set them: the Okabe-Ito colour-blind-safe
+# palette. Orange and sky blue stay distinct for red-green colour blindness and
+# are bright enough to read on the dark Streamlit theme.
+SERIES_COLORS = {
+    "orange": "#E69F00",
+    "sky_blue": "#56B4E9",
+    "bluish_green": "#009E73",
+    "vermillion": "#D55E00",
+    "reddish_purple": "#CC79A7",
+}
 RECESSION_SHADE = {
     "fillcolor": "gray",
     "opacity": 0.2,
@@ -123,11 +134,25 @@ def dual_axis_chart(
     *,
     height: int,
     hline_left: float | None = None,
+    color_left: str = SERIES_COLORS["orange"],
+    color_right: str = SERIES_COLORS["sky_blue"],
 ) -> go.Figure:
-    """Two series on independent left/right y-axes, legend across the top."""
+    """
+    Two series on independent left/right y-axes, legend across the top. Each
+    series gets its own colour (default orange left, sky blue right), so the
+    lines stay apart instead of taking two blues from the theme palette.
+    """
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=x, y=y_left, name=name_left, yaxis="y1"))
-    fig.add_trace(go.Scatter(x=x, y=y_right, name=name_right, yaxis="y2"))
+    fig.add_trace(
+        go.Scatter(
+            x=x, y=y_left, name=name_left, yaxis="y1", line={"color": color_left}
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=x, y=y_right, name=name_right, yaxis="y2", line={"color": color_right}
+        )
+    )
     if hline_left is not None:
         fig.add_hline(y=hline_left, **REFERENCE_LINE, yref="y1")
     return _layout(

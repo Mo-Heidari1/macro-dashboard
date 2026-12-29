@@ -332,3 +332,29 @@ def test_momentum_trend_hysteresis():
         True,
         True,
     ]
+
+
+def test_dual_axis_chart_gives_each_series_its_own_colour():
+    # the Home chart's two lines were both theme blues; they now take two
+    # distinct colour-blind-safe colours, and the data passes through unchanged
+    x = pd.date_range("2026-01-01", periods=3, freq="MS")
+    fig = charts.dual_axis_chart(
+        x,
+        [50.0, 51.0, 52.0],
+        "ISM PMI",
+        "ISM PMI",
+        [4.0, 4.1, 4.2],
+        "10yr Yield %",
+        "10yr Yield %",
+        height=420,
+        hline_left=50,
+    )
+    left, right = fig.data
+    assert (left.line.color, right.line.color) == (
+        charts.SERIES_COLORS["orange"],
+        charts.SERIES_COLORS["sky_blue"],
+    )
+    assert left.line.color != right.line.color
+    assert list(left.y) == [50.0, 51.0, 52.0] and list(right.y) == [4.0, 4.1, 4.2]
+    assert (left.yaxis, right.yaxis) == ("y", "y2")
+    assert fig.layout.showlegend is not False and fig.layout.legend.orientation == "h"

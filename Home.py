@@ -21,7 +21,11 @@ from src.modules.treasury_yields.calculations import load_history
 
 st.set_page_config(page_title="Macro Dashboard", layout="wide")
 st.title("Macro Dashboard")
-st.caption("US Treasury yields + ISM Manufacturing Index — more indicators to come.")
+st.caption(
+    "Tracks US rates, business activity and consumer sentiment: the Treasury "
+    "yield curve, the ISM Manufacturing and Services PMIs, and University of "
+    "Michigan consumer sentiment."
+)
 
 yields_df = load_history()
 ism_df = load_ism_history()
@@ -80,5 +84,5 @@ else:
     st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
-st.markdown("**Pages:** use the sidebar to open Treasury Yields or ISM Manufacturing.")
+st.markdown("Use the sidebar to open any indicator page.")
 st.caption(f"Sources: {yields_cfg.SOURCE}; {ism_cfg.SOURCE}")
