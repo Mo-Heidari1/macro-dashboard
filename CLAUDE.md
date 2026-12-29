@@ -138,7 +138,7 @@ Licence: **P** = public data, can be committed · **A** = committed with a full 
 ### Positioning and markets
 | # | Module | Status | Source | Lic. | Key outputs |
 |---|---|---|---|---|---|
-| 14 | COT Positioning | ⬜ | CFTC annual files, Futures-and-Options-Combined report | P | net speculative position, 3y percentile, extremes flag (metals, energy) |
+| 14 | COT Positioning | ✅ | CFTC annual files, Disaggregated Futures-and-Options Combined report (public reporting API as cross-check) | P | managed-money net % OI, 3y percentile and z-score, crowded long/short flag (metals, energy); not in the Home regime scorecard |
 | 15 | Commodities | ⬜ | FRED and other public price series | P | cyclical basket (copper, oil), copper/gold ratio |
 
 \* FRED serves these under the source's licence terms. Check the history length and redistribution terms before committing raw CSVs (ICE BofA history on FRED is currently truncated). If in doubt, treat as R.

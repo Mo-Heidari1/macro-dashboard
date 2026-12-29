@@ -9,6 +9,7 @@ Data lives in one folder per dataset, plus a local folder:
                 with attribution)
 - data/recessions/  FRED USREC recession months for chart shading (committed)
 - data/umcsi/   UMich consumer sentiment history (committed, with permission)
+- data/cot/     CFTC Commitments of Traders positions (committed, public domain)
 - data/local/   restricted data and source workbooks (git-ignored)
 Each module names its folder in config.py (DATA_FOLDER).
 """
