@@ -144,55 +144,61 @@ def test_services_attribution_in_docs():
             assert expected in f.read(), doc
 
 
-# ---------- UMich Consumer Sentiment (licence R: data/local/ only) ----------
+# ---------- UMich Consumer Sentiment ----------
 
 UMCSI_PAGE = "pages/4_Consumer_Sentiment.py"
 
 
-def _umcsi_page(monkeypatch, tmp_path, with_data=True, env=None) -> AppTest:
-    """Run the UMCSI page with data/local/ pointed at tmp_path (synthetic data)."""
+def _umcsi_page(monkeypatch, tmp_path, synthetic_data=True, env=None) -> AppTest:
+    """
+    Run the UMCSI page: on synthetic data in tmp_path (the default, so the
+    form tests never touch the committed CSV), or on the committed history.
+    """
     from test_umcsi import synthetic  # tests/ is on sys.path under pytest
 
-    monkeypatch.setattr(paths, "DATA_LOCAL", str(tmp_path))
+    from src.modules.umcsi import calculations as umcsi_calc
+
     monkeypatch.delenv(ism_cfg.DATA_ENTRY_FLAG, raising=False)
     if env is not None:
         monkeypatch.setenv(ism_cfg.DATA_ENTRY_FLAG, env)
-    if with_data:
-        synthetic(150).to_csv(tmp_path / "umcsi_history.csv", index=False)
+    if synthetic_data:
+        path = tmp_path / "umcsi_history.csv"
+        synthetic(150).to_csv(path, index=False)
+        monkeypatch.setattr(umcsi_calc, "history_path", lambda: str(path))
     at = AppTest.from_file(os.path.join(paths.ROOT, UMCSI_PAGE), default_timeout=120)
     at.run()
     assert not at.exception, [e.message for e in at.exception]
     return at
 
 
-def test_umcsi_page_without_local_data_shows_licence_note_only(monkeypatch, tmp_path):
+def test_umcsi_page_runs_on_the_committed_data(monkeypatch, tmp_path):
+    from src.modules.umcsi import calculations as umcsi_calc
     from src.modules.umcsi import config as umcsi_cfg
 
-    at = _umcsi_page(monkeypatch, tmp_path, with_data=False)
-    assert [i.value for i in at.info] == [umcsi_cfg.LICENCE_PENDING_NOTE]
-    assert not at.metric and not at.dataframe and not at.get("plotly_chart")
-    assert not at.get("form")
-    assert "Why it matters" in _text(at)
+    at = _umcsi_page(monkeypatch, tmp_path, synthetic_data=False)
+    latest = umcsi_calc.load_history()["Date"].max()
+    captions = [c.value for c in at.caption]
+    assert any(c.startswith(f"As of {latest:%B %Y}") for c in captions)
+    assert not at.info  # no licence-pending note
+    metrics = {m.label: m.value for m in at.metric}
+    assert metrics["Regime"] in umcsi_cfg.REGIME_LABELS
+    assert len(at.get("plotly_chart")) == 3 and at.dataframe
 
 
-def test_umcsi_page_shows_attribution_as_of_and_signal(monkeypatch, tmp_path):
+def test_umcsi_page_shows_source_line_as_of_and_signal(monkeypatch, tmp_path):
     from src.modules.umcsi import config as umcsi_cfg
 
-    attribution = (
-        "Surveys of Consumers, Survey Research Center, University of Michigan. "
-        "Copyright © 1946–2026 The Regents of the University of Michigan."
-    )
-    assert umcsi_cfg.ATTRIBUTION == attribution
+    source = "Source: University of Michigan, Surveys of Consumers."
     at = _umcsi_page(monkeypatch, tmp_path)
     captions = [c.value for c in at.caption]
-    assert f"Source: {umcsi_cfg.SOURCE}" in captions
-    assert attribution in " ".join(captions)
+    assert f"Source: {umcsi_cfg.SOURCE}" == source
+    assert captions.count(source) == 1
     assert any(c.startswith("As of ") for c in captions)
     metrics = {m.label: m.value for m in at.metric}
     assert metrics["Regime"] in umcsi_cfg.REGIME_LABELS
     assert metrics["Z-score vs 10y"] != ZSCORE_NA_LABEL
     assert {"Expectations", "Current Conditions", "Gap z-score vs 10y"} <= set(metrics)
-    assert not at.info  # no licence note when local data exists
+    assert not at.info
 
 
 def test_umcsi_charts_have_recession_shading(monkeypatch, tmp_path):
