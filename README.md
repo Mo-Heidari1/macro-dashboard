@@ -39,10 +39,8 @@ leads consumer spending, about two-thirds of US GDP. The page compares the
 sentiment index with its own trailing ten-year average, splits it into
 Expectations and Current Conditions, and tracks the gap between them, which
 shows whether households expect conditions to improve or worsen. Long charts
-shade US recessions. UMich asks dashboards that redistribute its data to
-request permission first; until that is granted, the data is kept out of the
-repository and the public app shows a "licence pending" note instead (the
-page works fully on a local copy).
+shade US recessions. The data (final monthly readings since 1978) is
+published with permission from the University of Michigan. Source: University of Michigan, Surveys of Consumers.
 
 **Home** sets the PMI against the 10-year yield, a cross-check between the
 growth signal and the rates market.
@@ -85,7 +83,7 @@ complete observation.
 | FRED, Federal Reserve Bank of St. Louis | EFFR, effective Fed Funds rate; USREC, NBER-based recession indicator (chart shading) | Daily; monthly | Subject to FRED's terms of use |
 | Institute for Supply Management | Manufacturing PMI and 10 sub-indices (1948 on); industries reporting growth or contraction (from April 2026) | Monthly | Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Sep 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
 | Institute for Supply Management | Services PMI (2008 on) and 10 sub-indices (1997 on); industries reporting growth or contraction (from January 2026) | Monthly | Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
-| University of Michigan, Surveys of Consumers | Index of Consumer Sentiment, Index of Consumer Expectations, Index of Current Economic Conditions (1978 on, final readings) | Monthly | Restricted: kept local, not redistributed until UMich grants permission. Surveys of Consumers, Survey Research Center, University of Michigan. Copyright © 1946–2026 The Regents of the University of Michigan. |
+| University of Michigan, Surveys of Consumers | Index of Consumer Sentiment, Index of Consumer Expectations, Index of Current Economic Conditions (1978 on, final readings) | Monthly | Published with permission from the University of Michigan. Source: University of Michigan, Surveys of Consumers. |
 
 Per-file details are in [`data/README.md`](data/README.md).
 
@@ -107,11 +105,11 @@ Per-file details are in [`data/README.md`](data/README.md).
   with 0 mismatches. One workbook cell (December 2015 Exports, typed as 0) is
   left blank on purpose.
 - **Consumer sentiment:** compared cell by cell with UMich's published
-  final readings: 1,758 values (all three series, every month since 1978),
-  0 mismatches; the headline also matches FRED's UMCSENT for all 585 months
-  FRED carries (FRED runs a month behind). Five cells in the hand-kept source
-  workbook held preliminary mid-month readings and were replaced with the
-  finals.
+  final readings: 1,764 values (all three series, every month from January
+  1978 to December 2026), 0 mismatches; the headline also matches FRED's
+  UMCSENT for all 587 months FRED carries (FRED runs a month behind). Five
+  cells in the hand-kept source workbook held preliminary mid-month readings
+  and were replaced with the finals.
 - **Calculations:** 280+ automated tests, including known values from the
   official releases, missing-data cases and the signal format.
 
@@ -119,7 +117,8 @@ Per-file details are in [`data/README.md`](data/README.md).
 
 ```
 data/yields/, data/ism/,  committed CSVs (one folder per dataset)
-data/recessions/
+data/recessions/,
+data/umcsi/
 data/local/               restricted data and source workbooks (git-ignored)
         │
         ▼
@@ -153,11 +152,11 @@ the `FRED_API_KEY` environment variable or from `.streamlit/secrets.toml`:
 FRED_API_KEY = "your-key"
 ```
 
-The Consumer Sentiment page needs a local copy of the UMich data: download
-`tbmics.csv` and `tbmiccice.csv` from the
+To add new UMCSI months, download `tbmics.csv` and `tbmiccice.csv` from the
 [Surveys of Consumers tables](https://www.sca.isr.umich.edu/tables.html) into
-`data/local/` and run `python scripts/extract_umcsi.py --from-umich`. Without
-it the page shows the licence note.
+`data/local/`, run
+`python scripts/extract_umcsi.py --from-umich --months YYYY-MM`, then
+`python scripts/validate_umcsi.py`.
 
 Dependencies are pinned for Python 3.12.
 

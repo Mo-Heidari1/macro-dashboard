@@ -7,9 +7,11 @@ One folder per dataset. All stored data is CSV.
 | `data/yields/` | Treasury yields history (public data, full history) | Committed |
 | `data/ism/` | ISM Manufacturing and ISM Services history and sector rankings (with attribution) | Committed |
 | `data/recessions/` | US recession months for chart shading (public data) | Committed |
-| `data/local/` | Source workbooks and restricted data (UMich consumer sentiment); also an optional local override of `yields_history.csv` | Git-ignored, never committed |
+| `data/umcsi/` | UMich consumer sentiment history (published with permission) | Committed |
+| `data/local/` | Source workbooks and downloaded source tables (ISM workbooks, UMich tables); also an optional local override of `yields_history.csv` | Git-ignored, never committed |
 
-ISM data is read only from `data/ism/`. The Treasury loader uses
+ISM data is read only from `data/ism/` and UMCSI data only from
+`data/umcsi/`. The Treasury loader uses
 `data/local/yields_history.csv` if it exists, otherwise `data/yields/`
 (`src/core/paths.py`; each module's `config.py` sets `DATA_FOLDER`).
 Workbooks and ISM industry comment text are never committed.
@@ -24,6 +26,11 @@ Workbooks and ISM industry comment text are never committed.
 | `ism_services_sectors.csv` | `ism/` (committed) | industries reporting growth/contraction, ranked. Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Jun 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. | Committed with attribution (licence code A) | Monthly, Jan 2026 to Jun 2026 (6 categories) | Same format as the Manufacturing file. Only rows from `SECTORS_START` (2026-01) are committed. Industry comment text is never committed. |
 | `ISM_NonManufacturing_Index - updated.xlsx` | `local/` (git-ignored) | Source workbook for the ISM Services CSVs (through Jun 2026) | Never committed | — | Holds industry comments (Sep–Dec 2020) that stay local. |
 | `usrec.csv` | `recessions/` (committed, full history) | FRED series USREC (Federal Reserve Bank of St. Louis): NBER-based recession indicator, 1 = recession month | Public | Monthly, Dec 1854 onward | Used only to shade recessions on long US charts. Refreshed with `scripts/update_recessions.py`, which replaces the file (NBER dates turning points after the fact) and prints every changed month. Checked against the NBER chronology for the 2008–09 and 2020 recessions in `tests/test_recessions.py`. |
-| `umcsi_history.csv` | `local/` (git-ignored, never committed) | Sentiment, Expectations and Current Conditions (UMich Index of Consumer Sentiment, Index of Consumer Expectations, Index of Current Economic Conditions). Surveys of Consumers, Survey Research Center, University of Michigan. Copyright © 1946–2026 The Regents of the University of Michigan. | Restricted (licence code R): UMich's usage agreement asks dashboards that redistribute the data to request permission (umsurvey@umich.edu); until then it stays local and the public app shows a licence-pending note | Monthly, Jan 1978 onward, final readings only | Built with `scripts/extract_umcsi.py` (from UMich's tables with `--from-umich`, or the workbook; new months with `--months`) or typed in with `scripts/update_umcsi.py --final`. Validated cell by cell with `scripts/validate_umcsi.py` against UMich's tables (all three series) and FRED UMCSENT (headline). Five workbook cells that held preliminary readings (positions in config `PRELIMINARY_CELLS`) are replaced by UMich's finals. |
-| `tbmics.csv`, `tbmiccice.csv` | `local/` (git-ignored) | UMich's monthly tables (headline; Current Conditions ICC and Expectations ICE), downloaded from sca.isr.umich.edu/tables.html | Restricted, never committed | Monthly | Source and cross-check for `umcsi_history.csv`. |
+| `umcsi_history.csv` | `umcsi/` (committed) | Sentiment, Expectations and Current Conditions (UMich Index of Consumer Sentiment, Index of Consumer Expectations, Index of Current Economic Conditions). Source: University of Michigan, Surveys of Consumers. | Published with permission from the University of Michigan (licence code P) | Monthly, Jan 1978 to Dec 2026, final readings only | Built from UMich's tables with `scripts/extract_umcsi.py --from-umich` (new months with `--months`) or typed in with `scripts/update_umcsi.py --final`. Validated cell by cell with `scripts/validate_umcsi.py` against UMich's tables (all three series) and FRED UMCSENT (headline). Five workbook cells that held preliminary readings (positions in config `PRELIMINARY_CELLS`) are replaced by UMich's finals. |
+| `tbmics.csv`, `tbmiccice.csv` | `local/` (git-ignored) | UMich's monthly tables (headline; Current Conditions ICC and Expectations ICE), downloaded from sca.isr.umich.edu/tables.html | Source files, never committed | Monthly | Source and cross-check for `umcsi_history.csv`. |
 | `my-UMCSI.xlsx` | `local/` (git-ignored) | Hand-kept workbook, sheet UMCSI-Exp-CC (Jan 1978 to Jun 2026) | Never committed | — | Original source of the history; cross-checked by `scripts/validate_umcsi.py`. |
+
+UMich consumer sentiment data is published with permission from the
+University of Michigan (December 2026). Only UMich's final monthly readings
+are stored; the downloaded tables and the hand-kept workbook stay in
+`data/local/`.
