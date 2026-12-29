@@ -16,6 +16,7 @@ PAGES = [
     "pages/1_Treasury_Yields.py",
     "pages/2_ISM_Manufacturing.py",
     "pages/3_ISM_Services.py",
+    "pages/5_COT_Positioning.py",
 ]
 ISM_PAGES = ["pages/2_ISM_Manufacturing.py", "pages/3_ISM_Services.py"]
 
@@ -256,9 +257,16 @@ def test_umcsi_data_entry_saves_final_readings_only(monkeypatch, tmp_path):
 
 def test_home_subtitle_names_what_the_dashboard_covers():
     subtitle = _run("Home.py").caption[0].value
-    for name in ("Treasury", "ISM Manufacturing", "Services", "University of Michigan"):
+    for name in (
+        "Treasury",
+        "ISM Manufacturing",
+        "Services",
+        "University of Michigan",
+        "Commitments of Traders",
+    ):
         assert name in subtitle
     assert "to come" not in subtitle  # no promise of future modules
+    assert "rather than a macro regime" in subtitle  # positioning is no regime
 
 
 def test_home_points_to_the_sidebar_without_naming_pages():
