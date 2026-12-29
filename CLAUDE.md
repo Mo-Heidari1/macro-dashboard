@@ -17,7 +17,9 @@ It is a public portfolio project for trading and research job applications. That
 - Windows + Anaconda base environment (Python 3.12). Run with `python -m streamlit run Home.py` from that environment. Run tests with `python -m pytest`.
 - Deployed on Streamlit Community Cloud from the `main` branch. Code must therefore run on Linux too:
   - no Windows-only file paths
-  - every dependency listed in `requirements.txt`
+  - every dependency listed in `requirements.txt` (a full lock: every installed package pinned with `==`)
+- **Before every push**, build a fresh virtual environment from `requirements.txt` with the Anaconda Python 3.12 (`python -m venv <dir>`, then `<dir>/Scripts/python -m pip install -r requirements.txt`), and in it run `pip check`, `python -m pytest` and `python -m ruff check .`. The Anaconda environment does not match what Streamlit Cloud installs.
+  - This would have caught the December 2026 break: a fresh install pulled in pyarrow 27, which needs NumPy 2, and every table on the live app failed while the Anaconda tests passed.
 - Stack: Python 3.12, pandas, numpy, plotly, streamlit, requests, pytest.
 - Before adding any new dependency, explain why the existing stack can't do the job.
 
