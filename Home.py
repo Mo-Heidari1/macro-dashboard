@@ -24,7 +24,9 @@ st.title("Macro Dashboard")
 st.caption(
     "Tracks US rates, business activity and consumer sentiment: the Treasury "
     "yield curve, the ISM Manufacturing and Services PMIs, and University of "
-    "Michigan consumer sentiment."
+    "Michigan consumer sentiment. A separate page tracks speculative positioning "
+    "in energy and metals futures (CFTC Commitments of Traders), a market measure "
+    "rather than a macro regime."
 )
 
 yields_df = load_history()

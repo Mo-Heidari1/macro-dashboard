@@ -2,7 +2,8 @@
 
 A Streamlit dashboard that reads the US macro regime from the Treasury yield
 curve, the ISM Manufacturing and Services PMIs and University of Michigan
-consumer sentiment, with every number traced to its source.
+consumer sentiment, and tracks speculative positioning in energy and metals
+futures, with every number traced to its source.
 
 **Live app:** https://mo-macro-dashboard.streamlit.app
 
@@ -42,6 +43,16 @@ shows whether households expect conditions to improve or worsen. Long charts
 shade US recessions. The data (final monthly readings since 1978) is
 published with permission from the University of Michigan. Source: University of Michigan, Surveys of Consumers.
 
+**COT Positioning (CFTC Commitments of Traders).** How hedge funds and
+other money managers are positioned in 11 energy and metals futures markets
+(NYMEX WTI and Brent Last Day, heating oil, natural gas, gold, silver,
+platinum, palladium, copper, aluminium and steel). Their net position as a
+share of open interest shows how crowded a trade is: at a three-year extreme,
+news against the crowd tends to move prices further. The page ranks every
+market against its own trailing three years and charts each one with its
+10th and 90th percentile bands. Positioning is a market measure, not a macro
+regime, so it will not feed the planned regime scorecard. Source: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders, Disaggregated Futures-and-Options Combined reports (managed money positions), weekly.
+
 **Home** sets the PMI against the 10-year yield, a cross-check between the
 growth signal and the rates market.
 
@@ -71,9 +82,17 @@ complete observation.
   or more is flagged as extreme, and the market read notes the gap between
   Expectations and Current Conditions when it is unusually wide or narrow
   (±1.5 standard deviations) or when Expectations exceed Current Conditions.
-- **Z-score.** Each level is compared with its own trailing ten years, so a
-  reading can be judged against its recent history rather than a fixed
-  threshold.
+- **COT positioning.** Net % of open interest (managed-money longs minus
+  shorts) is ranked against its trailing 156 weeks: at or beyond the 90th
+  percentile is *crowded long*, at or below the 10th *crowded short*,
+  otherwise *neutral*. A market needs 104 weeks of data in that window, and
+  one where managed money averages under 10% of open interest is marked
+  *thin* and gets no crowded label. Direction is the four-week change (±2
+  percentage points counts as flat). CFTC has reported twice a week since
+  December 2026; the signal uses the latest report in each week.
+- **Z-score.** Each level is compared with its own trailing ten years (three
+  years for COT positioning), so a reading can be judged against its recent
+  history rather than a fixed threshold.
 
 ## Data sources
 
@@ -84,6 +103,7 @@ complete observation.
 | Institute for Supply Management | Manufacturing PMI and 10 sub-indices (1948 on); industries reporting growth or contraction (from April 2026) | Monthly | Source: ISM Manufacturing Report On Business (Institute for Supply Management). 1948–Nov 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
 | Institute for Supply Management | Services PMI (2008 on) and 10 sub-indices (1997 on); industries reporting growth or contraction (from January 2026) | Monthly | Source: ISM Services Report On Business (Institute for Supply Management). Jul 1997–Nov 2026: ISM monthly releases (ismworld.org), with historical data via Investing.com and Quandl. |
 | University of Michigan, Surveys of Consumers | Index of Consumer Sentiment, Index of Consumer Expectations, Index of Current Economic Conditions (1978 on, final readings) | Monthly | Published with permission from the University of Michigan. Source: University of Michigan, Surveys of Consumers. |
+| U.S. Commodity Futures Trading Commission | Commitments of Traders, Disaggregated Futures-and-Options Combined: open interest and managed-money longs and shorts, 11 energy and metals contracts (2006 on) | Weekly (twice weekly since December 2026) | Public domain. Source: U.S. Commodity Futures Trading Commission (CFTC), Commitments of Traders, Disaggregated Futures-and-Options Combined reports (managed money positions), weekly. |
 
 Per-file details are in [`data/README.md`](data/README.md).
 
@@ -110,6 +130,17 @@ Per-file details are in [`data/README.md`](data/README.md).
   UMCSENT for all 587 months FRED carries (FRED runs a month behind). Five
   cells in the hand-kept source workbook held preliminary mid-month readings
   and were replaced with the finals.
+- **COT positioning:** built from CFTC's own annual report files by fixed
+  contract code, and compared with them both ways: 32,070 values (10,690
+  market-reports, 2006 to December 2026), 0 mismatches; the same 32,070
+  values match CFTC's public reporting API. A hand-kept workbook was checked
+  separately against the contracts it used: 31,230 values, 0 mismatches, and
+  every one of its 10,410 market-weeks matched exactly one CFTC contract on
+  open interest, longs and shorts together. That check found that its
+  "WTI" was the ICE contract and that its Brent switched between two NYMEX
+  Brent contracts in 2011–2013; the stored history uses NYMEX WTI and Brent
+  Last Day throughout. Net % OI recomputed in code matches all 10,410 of the
+  workbook's formula values and the 275 on its summary sheet.
 - **Calculations:** 280+ automated tests, including known values from the
   official releases, missing-data cases and the signal format.
 
@@ -118,7 +149,7 @@ Per-file details are in [`data/README.md`](data/README.md).
 ```
 data/yields/, data/ism/,  committed CSVs (one folder per dataset)
 data/recessions/,
-data/umcsi/
+data/umcsi/, data/cot/
 data/local/               restricted data and source workbooks (git-ignored)
         │
         ▼
@@ -158,6 +189,11 @@ To add new UMCSI months, download `tbmics.csv` and `tbmiccice.csv` from the
 `python scripts/extract_umcsi.py --from-umich --months YYYY-MM`, then
 `python scripts/validate_umcsi.py`.
 
+To refresh the COT positioning history, run `python scripts/update_cot.py`
+(no key needed). It downloads CFTC's current annual report file, appends new
+reports, lists any value CFTC has revised, and runs
+`python scripts/validate_cot.py`.
+
 Dependencies are pinned for Python 3.12.
 
 ## Roadmap
@@ -165,7 +201,7 @@ Dependencies are pinned for Python 3.12.
 Next modules, in build order: credit spreads (IG and HY option-adjusted
 spreads), Fed policy and liquidity (Fed Funds, M2, the Fed's balance sheet),
 CPI and PPI, the trade-weighted dollar, building permits, euro-area benchmark yields, the EU Economic Sentiment
-Indicator, CFTC positioning, China PMIs, NFIB small-business optimism and a
+Indicator, China PMIs, NFIB small-business optimism and a
 commodities basket. Once five or more modules report signals, the landing
 page will combine them into a single regime scorecard.
 
@@ -173,8 +209,9 @@ page will combine them into a single regime scorecard.
 
 The code is released under the [MIT License](LICENSE). The data belongs to
 its sources (the U.S. Department of the Treasury, the Federal Reserve Bank of
-St. Louis, the Institute for Supply Management and the University of
-Michigan) and remains subject to their terms; see the attribution above.
+St. Louis, the Institute for Supply Management, the University of Michigan
+and the U.S. Commodity Futures Trading Commission) and remains subject to
+their terms; see the attribution above.
 
 ---
 
