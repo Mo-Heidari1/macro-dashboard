@@ -22,6 +22,12 @@ Every sub-index sheet auto-fills future dates with blank values (autofill
 artifact in the source file) — we filter to rows where the value column is
 non-null rather than trusting max_row. Cells listed in the config's
 BLANKED_CELLS (known errors in the workbook) are left empty.
+
+The workbook is opened read-only (cell values only): cell comments, which can
+hold ISM industry commentary, are never read.
+
+A partial workbook with only the new months (same sheets, plus a Sectors
+sheet) works with --months: stored rows it doesn't contain are kept.
 """
 
 import argparse
@@ -30,13 +36,13 @@ import os
 import sys
 from types import ModuleType
 
-import openpyxl
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from src.core import paths
 from src.core.monthly_import import merge_months
+from src.core.xlsx_values import read_sheets
 from src.modules.ism_common.registry import DEFAULT, MODULES
 
 DEFAULT_MODULE = MODULES[DEFAULT]
@@ -124,9 +130,12 @@ def extract_sectors(ws, cfg: ModuleType | None = None) -> pd.DataFrame:
 def extract_workbook(
     path: str, cfg: ModuleType | None = None
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """(history, sectors) extracted from an ISM workbook's cached values."""
+    """
+    (history, sectors) extracted from an ISM workbook's cached values. The
+    workbook is opened read-only, so cell comments are never loaded.
+    """
     cfg = cfg or DEFAULT_MODULE
-    wb = openpyxl.load_workbook(path, data_only=True)
+    wb = read_sheets(path, [*cfg.WORKBOOK_SHEETS, "Sectors"])
     merged = None
     for sheet_name, (value_col, out_col) in cfg.WORKBOOK_SHEETS.items():
         df = extract_sheet(wb[sheet_name], value_col)
