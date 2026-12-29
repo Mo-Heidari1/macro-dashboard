@@ -19,6 +19,7 @@ from src.modules.treasury_yields.calculations import (
 )
 from src.modules.treasury_yields.config import (
     CURVE_SNAPSHOT_LOOKBACK_DAYS,
+    MATURITY_YEARS,
     NOMINAL_TENORS,
     SOURCE,
     TENOR_COLS,
@@ -91,23 +92,32 @@ with tab_curve:
         options=list(available_dates.dt.strftime("%Y-%m-%d")),
         default=[d.strftime("%Y-%m-%d") for d in default_dates],
     )
-    traces = []
-    for d in picked:
+    # One colour-blind-safe colour per date (the palette repeats after five).
+    colors = list(charts.SERIES_COLORS.values())
+    traces, shown = [], set()
+    for i, d in enumerate(picked):
         curve = curve_on_date(df, date=d)
+        shown.update(curve["Tenor"])
         traces.append(
             {
                 "x": curve["Maturity (yrs)"],
                 "y": curve["Yield %"],
                 "name": d,
                 "mode": "lines+markers",
+                "color": colors[i % len(colors)],
+                "text": curve["Tenor"],
+                "hovertemplate": "%{text}: %{y:.2f}%",
             }
         )
+    # Log spacing, but ticks only at the maturities that are plotted.
+    ticks = [t for t in NOMINAL_TENORS if t in shown]
     fig = charts.multi_line_chart(
         traces,
         height=450,
-        xaxis_title="Maturity (years)",
+        xaxis_title="Maturity",
         yaxis_title="Yield %",
         xaxis_type="log",
+        xticks=([MATURITY_YEARS[t] for t in ticks], ticks),
     )
     st.plotly_chart(fig, use_container_width=True)
 

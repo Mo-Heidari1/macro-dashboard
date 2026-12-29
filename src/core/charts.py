@@ -95,15 +95,24 @@ def multi_line_chart(
     margin_top: int = 20,
     shade_periods: list | None = None,
     hline: float | None = None,
+    xticks: tuple[list, list] | None = None,
 ) -> go.Figure:
     """
     Several lines on one axis. Each trace is a dict with x, y, name, and
-    optionally mode (default "lines") and dash. Optional: shaded (start, end)
-    periods on a date x-axis, and a dashed reference line.
+    optionally mode (default "lines"), dash, color (line and markers), and
+    text with a hovertemplate. Optional: shaded (start, end) periods on a
+    date x-axis, a dashed reference line, and xticks = (values, labels):
+    only those x ticks are drawn, with no automatic or minor labels.
     """
     fig = go.Figure()
     for t in traces:
-        extra = {"line": {"dash": t["dash"]}} if t.get("dash") else {}
+        line = {k: t[k] for k in ("dash", "color") if t.get(k)}
+        extra = {"line": line} if line else {}
+        if t.get("color"):
+            extra["marker"] = {"color": t["color"]}
+        for key in ("text", "hovertemplate"):
+            if t.get(key) is not None:
+                extra[key] = t[key]
         fig.add_trace(
             go.Scatter(
                 x=t["x"], y=t["y"], mode=t.get("mode", "lines"), name=t["name"], **extra
@@ -113,6 +122,9 @@ def multi_line_chart(
         fig.add_hline(y=hline, **REFERENCE_LINE)
     if shade_periods:
         add_shading(fig, shade_periods, [v for t in traces for v in t["x"]])
+    if xticks is not None:
+        values, labels = xticks
+        fig.update_xaxes(tickmode="array", tickvals=list(values), ticktext=list(labels))
     return _layout(
         fig,
         height=height,

@@ -358,3 +358,37 @@ def test_dual_axis_chart_gives_each_series_its_own_colour():
     assert list(left.y) == [50.0, 51.0, 52.0] and list(right.y) == [4.0, 4.1, 4.2]
     assert (left.yaxis, right.yaxis) == ("y", "y2")
     assert fig.layout.showlegend is not False and fig.layout.legend.orientation == "h"
+
+
+def test_multi_line_chart_draws_only_the_given_x_ticks_and_colours():
+    # log axis with labelled ticks only (no automatic minor labels), and one
+    # colour per series; the data passes through unchanged
+    fig = charts.multi_line_chart(
+        [
+            {"x": [0.25, 1, 10], "y": [4.0, 4.1, 4.2], "name": "a", "color": "#E69F00"},
+            {"x": [0.25, 1, 10], "y": [3.0, 3.1, 3.2], "name": "b", "color": "#56B4E9"},
+        ],
+        height=300,
+        yaxis_title="Yield %",
+        xaxis_type="log",
+        xticks=([0.25, 1, 10], ["3mo", "1yr", "10yr"]),
+    )
+    axis = fig.layout.xaxis
+    assert axis.type == "log" and axis.tickmode == "array"
+    assert list(axis.tickvals) == [0.25, 1, 10]
+    assert list(axis.ticktext) == ["3mo", "1yr", "10yr"]
+    assert [t.line.color for t in fig.data] == ["#E69F00", "#56B4E9"]
+    assert [t.marker.color for t in fig.data] == ["#E69F00", "#56B4E9"]
+    assert list(fig.data[1].y) == [3.0, 3.1, 3.2]
+
+
+def test_multi_line_chart_defaults_are_unchanged():
+    # callers that pass no ticks or colours get the same figure as before
+    fig = charts.multi_line_chart(
+        [{"x": [1, 2], "y": [1.0, 2.0], "name": "a", "dash": "dot"}],
+        height=300,
+        yaxis_title="Index",
+    )
+    assert fig.layout.xaxis.tickmode is None and fig.layout.xaxis.ticktext is None
+    assert fig.data[0].line.color is None and fig.data[0].line.dash == "dot"
+    assert fig.data[0].marker.color is None and fig.data[0].hovertemplate is None
