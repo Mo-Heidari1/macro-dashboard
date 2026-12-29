@@ -84,5 +84,5 @@ else:
     st.plotly_chart(fig, use_container_width=True)
 
 st.divider()
-st.markdown("**Pages:** use the sidebar to open Treasury Yields or ISM Manufacturing.")
+st.markdown("Use the sidebar to open any indicator page.")
 st.caption(f"Sources: {yields_cfg.SOURCE}; {ism_cfg.SOURCE}")
